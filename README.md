@@ -1,6 +1,10 @@
 # SeniorDesignDataDriven
 
 
+About: This is our team repo, it currently does not contain any of Beal's files.
+We should clone his files into this repo and ensure we have access to his most recent 
+changes.
+
 
 ## Getting started
 
