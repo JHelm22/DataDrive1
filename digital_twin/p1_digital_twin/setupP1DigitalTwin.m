@@ -7,8 +7,8 @@ addpath('../p1/')
 addpath('../p1/_scripts/')
 
 % Load a data set that will be used to test the digital twin's performance
-%load("~/Documents/MATLAB/p1/data/P1_Testing_2024-07-26_PM/p1_MPU_9_2024-07-26_16-31-37.mat");    % A slaloming maneuver
-load("~/Documents/MATLAB/p1/data/P1_Testing_2024-07-26_PM/p1_MPU_10_2024-07-26_16-27-33.mat");    % A simple curve
+%load("../p1_data_files/p1_MPU_9_2024-07-26_16-31-37.mat");    % A slaloming maneuver
+load("../p1_data_files/p1_MPU_10_2024-07-26_16-27-33.mat");    % A simple curve
 
 % Once the data set is loaded, parse the variables to obtain real-world
 % signals in structures
