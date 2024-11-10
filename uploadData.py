@@ -9,7 +9,7 @@ import csv
 # Connect to MariaDB serve
 db_connection = mysql.connector.connect(
     host="134.82.181.6",   # e.g., "IP address or localhost, etc"
-    user="pi",                #User
+    user="'pi'@'wifi185-139.bucknell.edu",                #User
     password="datadriven",   # database password
     database="mock_remote"    # the database to insert the data
 )
