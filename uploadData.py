@@ -1,32 +1,37 @@
-import pymysql
+'''
+Script for uploading a CSV to a remote MariaDB database.
+'''
 
-# Connection parameters (change these to match your database)
-db_host = 'localhost'  # or 'localhost' if the server is on the Raspberry Pi
-db_user = 'alec'
-db_password = ''
-db_name = 'datadrive_db'
 
-# Connect to the MariaDB server
-connection = pymysql.connect(host=db_host,
-                               user=db_user,
-                               password=db_password,
-                               database=db_name)
+import mysql.connector
+import csv
 
-try:
-    # Create a cursor object to interact with the database
-    with connection.cursor() as cursor:
-        # SQL query to insert data
-        query = "INSERT INTO your_table (column1, column2) VALUES (%s, %s)"
-        values = ('value1', 'value2')  # Replace with the data you want to insert
-        
-        # Execute the query with the provided data
-        cursor.execute(query, values)
-        
-        # Commit the changes to the database
-        connection.commit()
+# Connect to your MariaDB server (replace with your credentials)
+db_connection = mysql.connector.connect(
+    host="remote_host_or_ip",   # e.g., "192.168.1.100" or "example.com"
+    user="your_username",       # e.g., "root"
+    password="your_password",   # your database password
+    database="your_database"    # the database where you want to insert the data
+)
 
-        print("Data inserted successfully.")
+cursor = db_connection.cursor()
 
-finally:
-    # Close the connection
-    connection.close()
+# Open the CSV file
+with open('/path/to/your/file.csv', 'r') as csv_file:
+    csv_reader = csv.reader(csv_file)
+    next(csv_reader)  # Skip the header row if your CSV has headers
+    for row in csv_reader:
+        # Assuming your table has columns column1, column2, column3, etc.
+        cursor.execute("""
+            INSERT INTO your_table (column1, column2, column3)
+            VALUES (%s, %s, %s)
+        """, row)
+
+# Commit the changes to the database
+db_connection.commit()
+
+# Close the connection
+cursor.close()
+db_connection.close()
+
+print("Data has been uploaded to the MariaDB database.")
