@@ -1,9 +1,11 @@
+# Connect laptop to mariadb
+
 import mariadb
 
 # Try connecting to the database
 try:
     conn = mariadb.connect(
-        host="",  # Replace with your MariaDB server
+        host="bd.eg.bucknell.edu ", 
         user="datadrive",         # Your MariaDB username
         password="oPheabiN3kaeselu",  # Your MariaDB password
         database="datadrive"  # The database name
@@ -20,3 +22,4 @@ try:
 except mariadb.Error as e:
     print(f"Error: {e}")
     
+    # Do we need to be on the VPN?
