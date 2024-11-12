@@ -3,10 +3,10 @@ import mariadb
 # Try connecting to the database
 try:
     conn = mariadb.connect(
-        host="new_server",  # Replace with your MariaDB server
-        user="pi",         # Your MariaDB username
-        password="datadriven",  # Your MariaDB password
-        database="mock_remote"  # The database name
+        host="",  # Replace with your MariaDB server
+        user="datadrive",         # Your MariaDB username
+        password="oPheabiN3kaeselu",  # Your MariaDB password
+        database="datadrive"  # The database name
     )
 
     cursor = conn.cursor()
@@ -19,3 +19,4 @@ try:
 
 except mariadb.Error as e:
     print(f"Error: {e}")
+    
