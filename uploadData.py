@@ -4,7 +4,7 @@ import csv
 # Connect to MariaDB server (use correct IP address or localhost)
 try:
     db_connection = mariadb.connect(
-        host="134.82.181.6",        # Replace with the IP address of your remote database server
+        host="",        # Replace with the IP address of your remote database server
         user="pi",                  # MariaDB user (use just the username, not the full domain)
         password="datadriven",      # Database password
         database="mock_remote"      # The database to insert the data
