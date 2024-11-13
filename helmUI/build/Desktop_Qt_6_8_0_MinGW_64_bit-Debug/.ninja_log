@@ -1,0 +1,9 @@
+# ninja log v6
+13	393	7526287808032156	testDataDrive_autogen/timestamp	99df0d7a1f3da3b1
+13	393	7526287808032156	testDataDrive_autogen/mocs_compilation.cpp	99df0d7a1f3da3b1
+13	393	7526287808032156	C:/Users/josep/Documents/testDataDrive/build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/testDataDrive_autogen/timestamp	99df0d7a1f3da3b1
+13	393	7526287808032156	C:/Users/josep/Documents/testDataDrive/build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/testDataDrive_autogen/mocs_compilation.cpp	99df0d7a1f3da3b1
+394	2323	7526287811855577	CMakeFiles/testDataDrive.dir/mainwindow.cpp.obj	dcba05bb76a95124
+1133	2942	7526274018264730	CMakeFiles/testDataDrive.dir/testDataDrive_autogen/mocs_compilation.cpp.obj	10563f46cc3a0fdd
+480	2781	7526281549244263	CMakeFiles/testDataDrive.dir/main.cpp.obj	a3baa42d2bdfad9d
+2323	2524	7526287831139215	testDataDrive.exe	488d51c7419beb99
