@@ -17,7 +17,10 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_pushButton_clicked()
 {
+    hide();
     SecondWindow secWind;
+    secWind.setModal(true);
+    secWind.exec();
 
 }
 
