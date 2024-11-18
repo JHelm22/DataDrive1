@@ -1,5 +1,3 @@
-import csv
-
 import mariadb
 from random import randint
 import json
@@ -7,6 +5,8 @@ import json
 import os
 from dotenv import load_dotenv
 
+def clear_table(cur):
+    pass
 
 def test_blob_insert(cur):
     sensor1 = [randint(0, 10) for x in range(10)]
@@ -35,57 +35,52 @@ def test_blob_retrieval(cur, list1, list2):
         response = cur.fetchall()
         response = response[0][0]
         payload = json.loads(response)
-        print(type(payload))
-        # for row in response:
-        # payload += json.load(response)
-        print(payload)
-        # assert blob_payload["sensor1"] == list1
-        # assert blob_payload["sensor2"] == list2
+        try:
+            assert payload["sensor1"] == list1
+        except:
+            print(f'list 1 did not match: \n{payload["sensor1"]}\n{list1}')
+        try:
+            assert payload["sensor2"] == list2
+        except:
+            print(f'list 2 did not match: \n{payload["sensor2"]} \n{list2}')
     except mariadb.Error as err:
         print(f"Error retrieving Blob!")
 
     print("Successfully retrieved blob")
 
-# Connect to MariaDB server (use correct IP address or localhost)
-try:
+
+def connect_db():
     load_dotenv()
-    db_connection = mariadb.connect(
+    return mariadb.connect(
         host=os.getenv("DB_HOST"),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME")
     )
 
+# Connect to MariaDB server (use correct IP address or localhost)
+try:
+    #establish connection, create cursor
+    db_connection = connect_db()
     cursor = db_connection.cursor()
+except mariadb.Error as err:
+    print(f"Error with the database connection or query: {err}")
+else:
     print("created cursor")
 
-    # Open the CSV file (ensure the path is correct and accessible)
     try:
-        '''/with open('/home/aws022/DataDriveTeamRepo/seniordesigndatadriven/MOCK_DATA.csv', 'r') as csv_file:
-            csv_reader = csv.reader(csv_file)
-            next(csv_reader)  # Skip the header row
-
-            # Loop through each row in the CSV and insert it into the database
-            for row in csv_reader:
-                try:
-                    cursor.execute("""
-                        INSERT INTO new_table (name, phone, address)
-                        VALUES (%s, %s, %s)
-                    """, row)
-        except mariadb.Error as err:
-            print(f"Error inserting row {row}: {err}")'''
-        try:
-            list1, list2 = test_blob_insert(cursor)
-            test_blob_retrieval(cursor, list1, list2)
-        except mariadb.Error as err:
-            print(f"{err}")
-
+        list1, list2 = test_blob_insert(cursor)
+        test_blob_retrieval(cursor, list1, list2)
+    except mariadb.Error as err:
+        print(f"{err}")
+    else:
         # Commit the changes to the database
-        db_connection.commit()
         print("Data has been uploaded to the MariaDB database.")
 
-    except FileNotFoundError:
-        print("Error: The specified CSV file was not found.")
+
+
+        db_connection.commit()
+
 
     finally:
         # Close the cursor and database connection
@@ -94,6 +89,5 @@ try:
         if db_connection:
             db_connection.close()
     
-except mariadb.Error as err:
-    print(f"Error with the database connection or query: {err}")
+
 
