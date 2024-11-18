@@ -1,11 +1,14 @@
 import mysql.connector
-
+import mariadb
+import os
+from dotenv import load_dotenv
 # Example of using mysql.connector to connect to a MariaDB database
-connection = mysql.connector.connect(
-    host="134.82.181.6",
-    user="datadrive",     
-    password="oPheabiN3kaeselu",
-    database="datadrive"
+load_dotenv()
+db_connection = mariadb.connect(
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME")
 )
 
 cursor = connection.cursor()
