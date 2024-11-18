@@ -1,6 +1,0 @@
-[submodule "p1"]
-	path = p1
-	url = git@github.com:cbealBU/p1.git
-[submodule "p1_digital_twin"]
-	path = p1_digital_twin
-	url = git@github.com:cbealBU/p1_digital_twin.git
