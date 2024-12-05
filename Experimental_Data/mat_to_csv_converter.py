@@ -34,41 +34,40 @@ def setup_directories():
     os.makedirs(input_directory, exist_ok=True)
     logging.info(f"Monitoring '{input_directory}' for new .mat files.")
 
-def flatten_mat_data(mat_data):
-    flat_data = {}
-    for key, value in mat_data.items():
-        if key.startswith("__"):
-            continue
-        if isinstance(value, dict):
-            nested_data = flatten_mat_data(value)
-            for nested_key, nested_value in nested_data.items():
-                flat_data[f"{key}_{nested_key}"] = nested_value
-        else:
-            flat_data[key] = value
-    return flat_data
+# List of keys to extract from the .mat file
+keys_to_extract = [
+    "rt_tout", "rt_Ignition", "rt_ControlPanel", "rt_spiBytesIn",
+    "rt_DriverInput", "rt_SteeringLeft", "rt_SteeringRight",
+    "rt_MotorLeft", "rt_MotorRight", "rt_IMU", "rt_WheelForceLeft",
+    "rt_WheelForceRight", "rt_MotorLeftSpeed", "rt_MotorLeftTorque",
+    "rt_MotorLeftCurrent", "rt_MotorLeftVoltage", "rt_MotorRightTorque",
+    "rt_MotorRightVoltage", "rt_MotorRightCurrent", "rt_MotorRightSpeed",
+    "rt_IMUaX", "rt_IMUaY", "rt_IMUaZ", "rt_IMUgX", "rt_IMUgY", "rt_IMUgZ"
+]
 
-def extract_kpis(df):
-    kpis = {}
-    if 'speed' in df.columns:
-        kpis['max_speed'] = df['speed'].max()
-    if 'acceleration' in df.columns:
-        kpis['max_acceleration'] = df['acceleration'].max()
-    logging.info(f"Extracted KPIs: {kpis}")
-    return kpis
+def extract_data(mat_data):
+    extracted_data = {}
+    for key in keys_to_extract:
+        if key in mat_data:
+            extracted_data[key] = mat_data[key].flatten()  # Flatten arrays for CSV compatibility
+        else:
+            logging.warning(f"Key '{key}' not found in .mat file.")
+            extracted_data[key] = None  # Placeholder for missing data
+    return extracted_data
 
 def process_file(filename):
     mat_file_path = os.path.join(input_directory, filename)
     try:
         logging.info(f"Processing '{mat_file_path}'")
         mat_data = scipy.io.loadmat(mat_file_path)
-        flat_data = flatten_mat_data(mat_data)
-        df = pd.DataFrame(flat_data)
-        extract_kpis(df)
+        extracted_data = extract_data(mat_data)
+        df = pd.DataFrame.from_dict(extracted_data, orient='index').transpose()  # Transpose for correct format
         csv_filename = os.path.join(output_directory, f"{os.path.splitext(filename)[0]}.csv")
-        df.to_csv(csv_filename, index=False)
+        df.to_list(csv_filename, index=False)
         logging.info(f"Saved CSV '{csv_filename}'")
+        df.head()
         # Insert into database
-        df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
+      ##  df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
         logging.info(f"Inserted data into database.")
         os.remove(mat_file_path)
         logging.info(f"Deleted original file '{mat_file_path}'.")
@@ -87,7 +86,6 @@ def monitor_directory():
                     thread = Thread(target=process_file, args=(filename,))
                     thread.start()
                     threads.append(thread)
-                # Optionally join threads if you want to wait for them to finish
                 for thread in threads:
                     thread.join()
             else:
