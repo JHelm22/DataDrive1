@@ -13,6 +13,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QPushButton>
 
 QT_BEGIN_NAMESPACE
 
@@ -20,6 +21,7 @@ class Ui_SecondWindow
 {
 public:
     QLabel *label;
+    QPushButton *pushButton;
 
     void setupUi(QDialog *SecondWindow)
     {
@@ -28,7 +30,10 @@ public:
         SecondWindow->resize(873, 599);
         label = new QLabel(SecondWindow);
         label->setObjectName("label");
-        label->setGeometry(QRect(370, 200, 271, 71));
+        label->setGeometry(QRect(90, 10, 271, 71));
+        pushButton = new QPushButton(SecondWindow);
+        pushButton->setObjectName("pushButton");
+        pushButton->setGeometry(QRect(100, 100, 111, 29));
 
         retranslateUi(SecondWindow);
 
@@ -39,7 +44,8 @@ public:
     {
         SecondWindow->setWindowTitle(QCoreApplication::translate("SecondWindow", "Dialog", nullptr));
         SecondWindow->setProperty("message", QVariant(QCoreApplication::translate("SecondWindow", "Second screen", nullptr)));
-        label->setText(QCoreApplication::translate("SecondWindow", "Second Screen", nullptr));
+        label->setText(QCoreApplication::translate("SecondWindow", "Data Recorded", nullptr));
+        pushButton->setText(QCoreApplication::translate("SecondWindow", "Edit metadata", nullptr));
     } // retranslateUi
 
 };

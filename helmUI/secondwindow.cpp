@@ -24,3 +24,12 @@ void SecondWindow::on_SecondWindow_accepted()
 
 }
 
+void SecondWindow::on_pushButton_pressed()
+{
+    // Show the main window again
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+
+    // Close the second window
+    this->close();
+}
