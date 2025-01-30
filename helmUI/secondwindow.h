@@ -2,7 +2,7 @@
 #define SECONDWINDOW_H
 
 #include <QDialog>
-#include "mainwindow.h"  // Include MainWindow
+#include "mainwindow.h"  // Include MainWindow for reference
 
 namespace Ui {
 class SecondWindow;
@@ -17,13 +17,13 @@ public:
     ~SecondWindow();
 
 private slots:
-    void on_pushButton_clicked();  // Button click event
-    void on_SecondWindow_accepted();  // Fix error: ensure this function is declared
-    void on_pushButton_pressed();  // Fix error: ensure this function is declared
+    void on_pushButton_clicked();
+    void on_SecondWindow_accepted();
+    void on_pushButton_pressed();
 
 private:
     Ui::SecondWindow *ui;
-    MainWindow *mainWindow;
+    MainWindow *mainWindow;  // Pointer to MainWindow
 };
 
 #endif // SECONDWINDOW_H

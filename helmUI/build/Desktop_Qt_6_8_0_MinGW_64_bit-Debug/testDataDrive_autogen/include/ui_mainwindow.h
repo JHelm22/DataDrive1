@@ -43,6 +43,7 @@ public:
     QGridLayout *gridLayout;
     QLabel *label;
     QTextEdit *textEdit;
+    QLabel *dateTimeLabel;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -120,6 +121,9 @@ public:
 
         gridLayout->addWidget(textEdit, 1, 0, 1, 1);
 
+        dateTimeLabel = new QLabel(centralwidget);
+        dateTimeLabel->setObjectName("dateTimeLabel");
+        dateTimeLabel->setGeometry(QRect(70, 10, 611, 20));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -174,6 +178,7 @@ public:
 "li.checked::marker { content: \"\\2612\"; }\n"
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
+        dateTimeLabel->setText(QCoreApplication::translate("MainWindow", "TextLabel", nullptr));
     } // retranslateUi
 
 };
