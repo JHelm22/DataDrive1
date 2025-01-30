@@ -23,4 +23,3 @@ void MainWindow::on_pushButton_clicked()
     secWind.exec();
 
 }
-

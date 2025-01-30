@@ -17,6 +17,10 @@ public:
 
 private:
     Ui::SecondWindow *ui;
+
+private slots: // Add this section for slots
+    void on_pushButton_clicked(); // Declare the slot function
+    void on_SecondWindow_accepted();
 };
 
 #endif // SECONDWINDOW_H

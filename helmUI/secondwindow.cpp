@@ -18,3 +18,9 @@ void SecondWindow::on_pushButton_clicked()
 
 }
 
+
+void SecondWindow::on_SecondWindow_accepted()
+{
+
+}
+
