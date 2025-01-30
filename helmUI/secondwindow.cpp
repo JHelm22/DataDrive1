@@ -1,6 +1,5 @@
 #include "secondwindow.h"
 #include "ui_secondwindow.h"
-#include "mainwindow.h"  // Include MainWindow header
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
@@ -8,6 +7,16 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     , mainWindow(mainWin)  // Store reference to MainWindow
 {
     ui->setupUi(this);
+
+    // Retrieve stored values from MainWindow
+    if (mainWindow)
+    {
+        QMap<QString, QString> storedValues = mainWindow->getStoredValues();
+        ui->textEdit_dateTime->setPlainText("Date & Time: " + storedValues["dateTime"]);
+        ui->textEdit_driver->setPlainText("Driver: " + storedValues["driver"]);
+        ui->textEdit_weather->setPlainText("Weather: " + storedValues["weather"]);
+        ui->textEdit_other->setPlainText("Other: " + storedValues["other"]);
+    }
 }
 
 SecondWindow::~SecondWindow()
@@ -15,20 +24,8 @@ SecondWindow::~SecondWindow()
     delete ui;
 }
 
+// Return to MainWindow
 void SecondWindow::on_pushButton_clicked()
-{
-    if (mainWindow) {
-        mainWindow->show();  // Show MainWindow again
-    }
-    this->close();  // Close SecondWindow
-}
-
-void SecondWindow::on_SecondWindow_accepted()
-{
-    // You can add functionality here if needed
-}
-
-void SecondWindow::on_pushButton_pressed()
 {
     if (mainWindow) {
         mainWindow->show();  // Show MainWindow again

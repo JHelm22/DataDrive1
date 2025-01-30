@@ -1,6 +1,7 @@
 C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/testDataDrive_autogen/EWIEGA46WW/moc_secondwindow.cpp: C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/secondwindow.h \
   C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/testDataDrive_autogen/moc_predefs.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/QDateTime \
+  C:/Qt/6.8.0/mingw_64/include/QtCore/QMap \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20iterator.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20memory.h \

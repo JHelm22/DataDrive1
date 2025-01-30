@@ -30,19 +30,19 @@ public:
     QWidget *layoutWidget;
     QGridLayout *gridLayout_5;
     QLabel *label_5;
-    QTextEdit *textEdit_5;
+    QTextEdit *lineEdit_driver;
     QWidget *layoutWidget_2;
     QGridLayout *gridLayout_6;
     QLabel *label_6;
-    QTextEdit *textEdit_6;
+    QTextEdit *lineEdit_weather;
     QWidget *layoutWidget_3;
     QGridLayout *gridLayout_7;
     QLabel *label_7;
-    QTextEdit *textEdit_7;
+    QTextEdit *lineEdit_other;
     QWidget *layoutWidget1;
     QGridLayout *gridLayout;
     QLabel *label;
-    QTextEdit *textEdit;
+    QTextEdit *lineEdit_dateTime;
     QLabel *dateTimeLabel;
     QMenuBar *menubar;
     QStatusBar *statusbar;
@@ -68,10 +68,10 @@ public:
 
         gridLayout_5->addWidget(label_5, 0, 0, 1, 1);
 
-        textEdit_5 = new QTextEdit(layoutWidget);
-        textEdit_5->setObjectName("textEdit_5");
+        lineEdit_driver = new QTextEdit(layoutWidget);
+        lineEdit_driver->setObjectName("lineEdit_driver");
 
-        gridLayout_5->addWidget(textEdit_5, 1, 0, 1, 1);
+        gridLayout_5->addWidget(lineEdit_driver, 1, 0, 1, 1);
 
         layoutWidget_2 = new QWidget(centralwidget);
         layoutWidget_2->setObjectName("layoutWidget_2");
@@ -84,10 +84,10 @@ public:
 
         gridLayout_6->addWidget(label_6, 0, 0, 1, 1);
 
-        textEdit_6 = new QTextEdit(layoutWidget_2);
-        textEdit_6->setObjectName("textEdit_6");
+        lineEdit_weather = new QTextEdit(layoutWidget_2);
+        lineEdit_weather->setObjectName("lineEdit_weather");
 
-        gridLayout_6->addWidget(textEdit_6, 1, 0, 1, 1);
+        gridLayout_6->addWidget(lineEdit_weather, 1, 0, 1, 1);
 
         layoutWidget_3 = new QWidget(centralwidget);
         layoutWidget_3->setObjectName("layoutWidget_3");
@@ -100,10 +100,10 @@ public:
 
         gridLayout_7->addWidget(label_7, 0, 0, 1, 1);
 
-        textEdit_7 = new QTextEdit(layoutWidget_3);
-        textEdit_7->setObjectName("textEdit_7");
+        lineEdit_other = new QTextEdit(layoutWidget_3);
+        lineEdit_other->setObjectName("lineEdit_other");
 
-        gridLayout_7->addWidget(textEdit_7, 1, 0, 1, 1);
+        gridLayout_7->addWidget(lineEdit_other, 1, 0, 1, 1);
 
         layoutWidget1 = new QWidget(centralwidget);
         layoutWidget1->setObjectName("layoutWidget1");
@@ -116,10 +116,10 @@ public:
 
         gridLayout->addWidget(label, 0, 0, 1, 1);
 
-        textEdit = new QTextEdit(layoutWidget1);
-        textEdit->setObjectName("textEdit");
+        lineEdit_dateTime = new QTextEdit(layoutWidget1);
+        lineEdit_dateTime->setObjectName("lineEdit_dateTime");
 
-        gridLayout->addWidget(textEdit, 1, 0, 1, 1);
+        gridLayout->addWidget(lineEdit_dateTime, 1, 0, 1, 1);
 
         dateTimeLabel = new QLabel(centralwidget);
         dateTimeLabel->setObjectName("dateTimeLabel");
@@ -143,7 +143,7 @@ public:
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         pushButton->setText(QCoreApplication::translate("MainWindow", "Next >", nullptr));
         label_5->setText(QCoreApplication::translate("MainWindow", "Driver", nullptr));
-        textEdit_5->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        lineEdit_driver->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -152,7 +152,7 @@ public:
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
         label_6->setText(QCoreApplication::translate("MainWindow", "Weather Conditions", nullptr));
-        textEdit_6->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        lineEdit_weather->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -161,7 +161,7 @@ public:
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
         label_7->setText(QCoreApplication::translate("MainWindow", "Other", nullptr));
-        textEdit_7->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        lineEdit_other->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -170,7 +170,7 @@ public:
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
         label->setText(QCoreApplication::translate("MainWindow", "Date & Time", nullptr));
-        textEdit->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        lineEdit_dateTime->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
