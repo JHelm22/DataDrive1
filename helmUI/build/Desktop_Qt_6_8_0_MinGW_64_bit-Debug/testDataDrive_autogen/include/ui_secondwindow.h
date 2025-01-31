@@ -40,16 +40,16 @@ public:
         pushButton->setGeometry(QRect(100, 100, 111, 29));
         label_dateTime = new QLabel(SecondWindow);
         label_dateTime->setObjectName("label_dateTime");
-        label_dateTime->setGeometry(QRect(110, 160, 63, 20));
+        label_dateTime->setGeometry(QRect(110, 160, 621, 61));
         label_driver = new QLabel(SecondWindow);
         label_driver->setObjectName("label_driver");
-        label_driver->setGeometry(QRect(110, 200, 63, 20));
+        label_driver->setGeometry(QRect(110, 230, 621, 71));
         label_weather = new QLabel(SecondWindow);
         label_weather->setObjectName("label_weather");
-        label_weather->setGeometry(QRect(110, 240, 63, 20));
+        label_weather->setGeometry(QRect(110, 330, 621, 71));
         label_other = new QLabel(SecondWindow);
         label_other->setObjectName("label_other");
-        label_other->setGeometry(QRect(110, 280, 63, 20));
+        label_other->setGeometry(QRect(110, 420, 601, 101));
 
         retranslateUi(SecondWindow);
 
@@ -62,10 +62,10 @@ public:
         SecondWindow->setProperty("message", QVariant(QCoreApplication::translate("SecondWindow", "Second screen", nullptr)));
         label->setText(QCoreApplication::translate("SecondWindow", "Data Recorded", nullptr));
         pushButton->setText(QCoreApplication::translate("SecondWindow", "Edit metadata", nullptr));
-        label_dateTime->setText(QCoreApplication::translate("SecondWindow", "TextLabel", nullptr));
-        label_driver->setText(QCoreApplication::translate("SecondWindow", "TextLabel", nullptr));
-        label_weather->setText(QCoreApplication::translate("SecondWindow", "TextLabel", nullptr));
-        label_other->setText(QCoreApplication::translate("SecondWindow", "TextLabel", nullptr));
+        label_dateTime->setText(QCoreApplication::translate("SecondWindow", "Date, Time: Updated live", nullptr));
+        label_driver->setText(QCoreApplication::translate("SecondWindow", "Driver", nullptr));
+        label_weather->setText(QCoreApplication::translate("SecondWindow", "Weather", nullptr));
+        label_other->setText(QCoreApplication::translate("SecondWindow", "Other", nullptr));
     } // retranslateUi
 
 };
