@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Run Qt Project",
+        "type": "cppdbg",
+        "request": "launch",
+        "program": "${workspaceFolder}/build/<your_program_name>",
+        "args": [],
+        "stopAtEntry": false,
+        "cwd": "${workspaceFolder}/build",
+        "environment": [],
+        "externalConsole": true,
+        "MIMode": "gdb",
+        "setupCommands": [
+          {
+            "description": "Enable pretty-printing for gdb",
+            "text": "-enable-pretty-printing",
+            "ignoreFailures": true
+          }
+        ],
+        "preLaunchTask": "Build Qt Project",
+        "visualizerFile": "c:\\Users\\alecs\\AppData\\Roaming\\Code\\User\\workspaceStorage\\ef432d9b49881ad4e502e0e4dad95e44\\tonka3000.qtvsctools\\qt.natvis.xml"
+      }
+    ]
+  }
+  

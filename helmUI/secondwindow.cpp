@@ -8,14 +8,15 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Retrieve stored values from MainWindow
+    // Ensure mainWindow is valid before accessing stored values
     if (mainWindow)
     {
-        QMap<QString, QString> storedValues = mainWindow->getStoredValues();
-        ui->textEdit_dateTime->setPlainText("Date & Time: " + storedValues["dateTime"]);
-        ui->textEdit_driver->setPlainText("Driver: " + storedValues["driver"]);
-        ui->textEdit_weather->setPlainText("Weather: " + storedValues["weather"]);
-        ui->textEdit_other->setPlainText("Other: " + storedValues["other"]);
+        QMap<QString, QString> storedValues = mainWindow->getStoredValues();  // Retrieve stored values
+
+        ui->label_dateTime->setText("Date & Time: " + storedValues["dateTime"]);
+        ui->label_driver->setText("Driver: " + storedValues["driver"]);
+        ui->label_weather->setText("Weather: " + storedValues["weather"]);
+        ui->label_other->setText("Other: " + storedValues["other"]);
     }
 }
 

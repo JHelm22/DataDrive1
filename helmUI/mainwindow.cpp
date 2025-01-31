@@ -29,17 +29,18 @@ void MainWindow::updateDateTime()
 {
     QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
 
-    // Ensure QTextEdit with objectName 'textEdit_dateTime' exists in mainwindow.ui
-    ui->textEdit_dateTime->setPlainText(currentDateTime);
+    // Update QTextEdit with current date and time
+    ui->lineEdit_dateTime->setPlainText(currentDateTime);
 }
 
 // Function to store user input values
 void MainWindow::storeValues()
 {
-    storedValues["dateTime"] = ui->textEdit_dateTime->toPlainText();   // Store Date & Time
-    storedValues["driver"] = ui->textEdit_driver->toPlainText();       // Store Driver Name
-    storedValues["weather"] = ui->textEdit_weather->toPlainText();     // Store Weather Conditions
-    storedValues["other"] = ui->textEdit_other->toPlainText();         // Store Other Info
+    // Retrieve text from QTextEdit widgets using toPlainText()
+    storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();   // Use toPlainText() for QTextEdit
+    storedValues["driver"] = ui->textEdit_driver->toPlainText();
+    storedValues["weather"] = ui->textEdit_weather->toPlainText();
+    storedValues["other"] = ui->textEdit_other->toPlainText();
 
     qDebug() << "Stored Values: " << storedValues;  // Debugging: Print stored values
 }

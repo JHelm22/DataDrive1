@@ -45,7 +45,7 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QTextEdit" name="lineEdit_driver">
+      <widget class="QTextEdit" name="textEdit_driver">
        <property name="html">
         <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
@@ -78,7 +78,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QTextEdit" name="lineEdit_weather">
+      <widget class="QTextEdit" name="textEdit_weather">
        <property name="html">
         <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
@@ -111,7 +111,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QTextEdit" name="lineEdit_other">
+      <widget class="QTextEdit" name="textEdit_other">
        <property name="html">
         <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
