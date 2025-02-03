@@ -2,6 +2,7 @@ C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/Desktop_Qt_6_8_0_Mi
   C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/testDataDrive_autogen/moc_predefs.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/QDateTime \
   C:/Qt/6.8.0/mingw_64/include/QtCore/QMap \
+  C:/Qt/6.8.0/mingw_64/include/QtCore/QVector \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20iterator.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/q20memory.h \
@@ -122,6 +123,7 @@ C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/Desktop_Qt_6_8_0_Mi
   C:/Qt/6.8.0/mingw_64/include/QtCore/qutf8stringview.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/qvariant.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/qvarlengtharray.h \
+  C:/Qt/6.8.0/mingw_64/include/QtCore/qvector.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/qversiontagging.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/qxptype_traits.h \
   C:/Qt/6.8.0/mingw_64/include/QtCore/qyieldcpu.h \

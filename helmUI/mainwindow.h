@@ -4,6 +4,10 @@
 #include <QMainWindow>
 #include <QMap>
 #include <QDateTime>
+#include <QVector>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlError>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,8 +23,8 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-    void storeValues();  // Store entered values
-    QMap<QString, QString> getStoredValues() const;  // Retrieve stored values
+    void storeValues();  // Store values in array and database
+    QVector<QMap<QString, QString>> getStoredValues() const;  // Retrieve all stored values
 
 private slots:
     void on_pushButton_clicked();
@@ -28,7 +32,12 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    QMap<QString, QString> storedValues;  // Stores user-entered values
+    QVector<QMap<QString, QString>> storedValuesArray;  // Stores multiple sets of user-entered values
+
+    // Database handling
+    QSqlDatabase db;
+    void connectToDatabase();  // Establish MariaDB connection
+    void insertIntoDatabase(const QMap<QString, QString> &values);  // Insert values into MariaDB
 };
 
 #endif // MAINWINDOW_H

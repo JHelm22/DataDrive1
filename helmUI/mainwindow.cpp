@@ -1,68 +1,47 @@
-#include "mainwindow.h"
-#include "./ui_mainwindow.h"
-#include "secondwindow.h"
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <QMainWindow>
+#include <QMap>
 #include <QDateTime>
-#include <QTimer>
+#include <QVector>
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
-{
-    ui->setupUi(this);
+/* DB integration
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlError>
 
-    // Set initial date and time
-    updateDateTime();
+*/
 
-    // Timer to update the date/time every second
-    QTimer *timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);  // Update every 1 second
+QT_BEGIN_NAMESPACE
+namespace Ui {
+class MainWindow;
 }
+QT_END_NAMESPACE
 
-MainWindow::~MainWindow()
+class MainWindow : public QMainWindow
 {
-    delete ui;
-}
+    Q_OBJECT
 
-// Function to update and display the current date/time
-void MainWindow::updateDateTime()
-{
-    QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
+public:
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
 
-    // Update QTextEdit with current date and time
-    ui->lineEdit_dateTime->setPlainText(currentDateTime);
-}
+    void storeValues();  // Store values in array and database
+    QVector<QMap<QString, QString>> getStoredValues() const;  // Retrieve all stored values
 
-// Function to store user input values
-void MainWindow::storeValues()
-{
-    // Retrieve text from QTextEdit widgets using toPlainText()
-    storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();   // Use toPlainText() for QTextEdit
-    storedValues["driver"] = ui->textEdit_driver->toPlainText();
-    storedValues["weather"] = ui->textEdit_weather->toPlainText();
-    storedValues["other"] = ui->textEdit_other->toPlainText();
+private slots:
+    void on_pushButton_clicked();
+    void updateDateTime();
 
-    qDebug() << "Stored Values: " << storedValues;  // Debugging: Print stored values
-}
+private:
+    Ui::MainWindow *ui;
+    QVector<QMap<QString, QString>> storedValuesArray;  // Stores multiple sets of user-entered values
 
-// Function to retrieve stored values
-QMap<QString, QString> MainWindow::getStoredValues() const
-{
-    return storedValues;
-}
+    // Database handling
+    QSqlDatabase db;
+    void connectToDatabase();  // Establish MariaDB connection
+    void insertIntoDatabase(const QMap<QString, QString> &values);  // Insert values into MariaDB
+};
 
-// Open SecondWindow when button is clicked
-void MainWindow::on_pushButton_clicked()
-{
-    storeValues();  // Save values before opening SecondWindow
-
-    this->hide();  // Hide the current MainWindow
-
-    // Pass MainWindow reference to SecondWindow
-    SecondWindow *secWind = new SecondWindow(this);
-    secWind->setModal(true);
-    secWind->exec();
-
-    // Show MainWindow again after SecondWindow closes
-    this->show();
-}
+#endif // MAINWINDOW_H

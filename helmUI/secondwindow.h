@@ -21,7 +21,10 @@ private slots:
 
 private:
     Ui::SecondWindow *ui;
-    MainWindow *mainWindow;
+    MainWindow *mainWindow;  // Reference to MainWindow
+
+    void loadFromDatabase();  // Load values from MariaDB
+    void loadFromLocalStorage();  // Load values from local storage
 };
 
 #endif // SECONDWINDOW_H
