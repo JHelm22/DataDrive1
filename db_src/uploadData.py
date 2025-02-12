@@ -5,21 +5,29 @@ import json
 import os
 from dotenv import load_dotenv
 import logging
+
+from pycparser.c_ast import Enumerator
+
 # import numpy as np
 
-TABLE_NAME = 'run_table'
+TABLE_NAMES = ['run_table','steering_data']
 
 def gen_rand_data(log):
     log.info("default data")
-    # np.intc directly translates to an integer in c, allowing direct conversion and compatibility with c scripts
-    # sensor1 = np.array([randint(0, 10) for x in range(10)],np.intc)
-    sensor1 = [float(randint(12, 200)) / float(x * (-1)) for x in range(2, 10)]
-    # for decimals, np.float32 translates to a c float and np.float64 is a double in c
-    # sensor2 = np.array([randint(12, 200)/float(randint(-100000,10000)) for x in range(13)], dtype=np.float32)
-    sensor2 = [randint(0, 10) for x in range(13)]
+    date = []
+    delta = 0
+    sensor = [float(randint(12, 200)) / float(x * (-1)) for x in range(2, 10)]
+    time = [randint(0, 100) for x in range(13)]
+    for t in time:
+        delta += t
+        date.append(f"2025-01-30 02:50:{delta}")
+
+    list.sort(time)
+    time[0] = 0
     blob_payload = {
-        "sensor1": sensor1,
-        "sensor2": sensor2,
+        "sensor": sensor,
+        "time": time,
+        "date": date
     }
     return blob_payload
 
@@ -31,7 +39,6 @@ def connect_db():
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME")
     )
-
 
 def init_logs():
     # Create and configure logger
@@ -59,7 +66,9 @@ class DB:
     def clear_table(self):
         try:
             self.log.info("clearing table")
-            self.cur.execute(f"DELETE FROM {TABLE_NAME}")
+            self.cur.execute(f"DELETE FROM {TABLE_NAMES[0]}")
+            self.connection.commit()
+            self.cur.execute(f"DELETE FROM {TABLE_NAMES[1]}")
             self.connection.commit()
             self.log.info("successfully cleared table")
         except mariadb.Error as err:
@@ -68,29 +77,32 @@ class DB:
             self.log.info('successfully cleared table entries')
 
 
-    def test_blob_insert(self, blob_payload=None, name=None):
-        if blob_payload is None:
+    def test_blob_insert(self, payload=None):
+        if payload is None:
             log.error("No data was passed!!!")
             return None
         else:
-            if isinstance(blob_payload, dict):
+            if isinstance(payload, dict):
                 self.log.info("custom data")
             else:
                 self.log.error("data was not a dictionary")
                 return None
-        try:
-            payload = json.dumps(blob_payload)
-            self.log.info(payload)
-        except Exception as e:
-            self.log.error(e)
+        # try:
+        #     payload = json.dumps(blob_payload)
+        #     self.log.info(payload)
+        # except Exception as e:
+        #     self.log.error(e)
 
         try:
-            if name is not None and isinstance(name, str) and len(name) < 80:
-                self.cur.execute(f"INSERT INTO {TABLE_NAME} (data, run_name) VALUES (%s, %s)", (payload, name))
-                self.log.info(name)
-            else:
-                self.cur.execute(f"INSERT INTO {TABLE_NAME} (data) VALUES (%s)", (payload,))
-            self.connection.commit()
+            if len(payload['date']) > 0:
+                date = [payload['date'][0]]
+                self.cur.execute(f"INSERT INTO {TABLE_NAMES[0]} (run_id) VALUES (%s)", (date))
+                self.log.info(f"successfully inserted into table: {TABLE_NAMES[0]}")
+                self.connection.commit()
+                for id, time, sensor in zip(payload['date'], payload['time'], payload['sensor']):
+                    self.cur.execute(f"INSERT INTO {TABLE_NAMES[1]} (run_id, off_set, wheel) VALUES (%s, %d, %f)", [id], [time], [sensor])
+                    self.connection.commit()
+                self.log.info(f"successfully inserted into table: {TABLE_NAMES[1]}")
         except mariadb.Error as err:
             self.log.error(f"Error inserting blob: {err}")
         else:
@@ -125,7 +137,7 @@ class DB:
             # print(f"cols: {cols}")
             # print(f"op: {op}")
 
-            self.cur.execute(f"SELECT * FROM {TABLE_NAME}")
+            self.cur.execute(f"SELECT * FROM {TABLE_NAMES}") # TODO
             # if op is None:
             #     self.cur.execute(f"SELECT %s FROM {TABLE_NAME}%s", (cols, op))
             # else:
@@ -162,23 +174,23 @@ else:
     log.info("created cursor")
 
     try:
-        payload = db.test_blob_insert(blob_payload=gen_rand_data(log), name="test")
+        payload = db.test_blob_insert(payload=gen_rand_data(log))
         # payload = db.test_blob_insert(blob_payload=gen_rand_data(log))
-        response = db.test_blob_retrieval()
-        if response is not None:
-            if len(response) == 2:
-                print(f"Run Number: {response[0]} \nData: {response[1]}")
-            elif len(response) == 3:
-                print(f"Run Number: {response[0]} \nData: {response[1]} \nname: {response[2]}")
-        else:
-            print("failed!!!")
+        # response = db.test_blob_retrieval()
+        # if response is not None:
+        #     if len(response) == 2:
+        #         print(f"Run Number: {response[0]} \nData: {response[1]}")
+        #     elif len(response) == 3:
+        #         print(f"Run Number: {response[0]} \nData: {response[1]} \nname: {response[2]}")
+        # else:
+        #     print("failed!!!")
     except mariadb.Error as err:
         log.error(f"{err}")
     else:
         # Commit the changes to the database
         log.info("Data has been uploaded to the MariaDB database.")
-        db.clear_table()
-        db.test_blob_retrieval()
+        # db.clear_table()
+        # db.test_blob_retrieval()
         db_connection.commit()
 
 
