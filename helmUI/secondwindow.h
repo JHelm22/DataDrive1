@@ -2,6 +2,9 @@
 #define SECONDWINDOW_H
 
 #include <QDialog>
+#include <QMap>
+#include <QPushButton>
+#include <QProcess>
 #include "mainwindow.h"
 
 namespace Ui {
@@ -17,11 +20,13 @@ public:
     ~SecondWindow();
 
 private slots:
-    void on_pushButton_clicked();
+    void on_pushButton_clicked();  // Existing slot for returning to MainWindow
+    void onApproveAndRunClicked(); // New slot for running executable
 
 private:
     Ui::SecondWindow *ui;
-    MainWindow *mainWindow;
+    MainWindow *mainWindow;  // Reference to MainWindow
+    QPushButton *approveAndRunButton;  // Button for approving and running
 };
 
 #endif // SECONDWINDOW_H
