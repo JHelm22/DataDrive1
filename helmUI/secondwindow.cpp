@@ -36,7 +36,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
     // Create "Approve and Run" button
     approveAndRunButton = new QPushButton("Approve and Run", this);
-    approveAndRunButton->setGeometry(50, 250, 200, 40);  // Set position and size
+    approveAndRunButton->setGeometry(this->width() - 220, this->height() - 60, 200, 40);  // Set position and size
 
     // Connect button click to function
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
