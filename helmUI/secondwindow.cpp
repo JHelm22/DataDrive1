@@ -1,5 +1,7 @@
 #include "secondwindow.h"
 #include "ui_secondwindow.h"
+#include <QProcess>
+#include <QDebug>
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
@@ -31,11 +33,39 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_weather->setWordWrap(true);
         ui->label_other->setWordWrap(true);
     }
+
+    // Create "Approve and Run" button
+    approveAndRunButton = new QPushButton("Approve and Run", this);
+    approveAndRunButton->setGeometry(50, 250, 200, 40);  // Set position and size
+
+    // Connect button click to function
+    connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
 }
 
 SecondWindow::~SecondWindow()
 {
     delete ui;
+}
+
+// Function to run executable and save metadata
+void SecondWindow::onApproveAndRunClicked()
+{
+    if (mainWindow) {
+        QMap<QString, QString> storedValues = mainWindow->getStoredValues();
+
+        // Save additional metadata
+        storedValues["status"] = "Approved";
+        storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
+
+        qDebug() << "Metadata saved: " << storedValues;
+
+        // Start Notepad using startDetached
+        if (QProcess::startDetached("C:\\Windows\\System32\\notepad.exe")) {
+            qDebug() << "Executable started successfully.";
+        } else {
+            qDebug() << "Failed to start executable!";
+        }
+    }
 }
 
 // Return to MainWindow
@@ -46,3 +76,4 @@ void SecondWindow::on_pushButton_clicked()
     }
     this->close();  // Close SecondWindow
 }
+
