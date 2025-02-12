@@ -26,21 +26,22 @@ TABLE_NAMES = ['run_table', 'unit_table']
 TYPE = "DOUBLE"
 
 
-def gen_rand_data(log, day):
-    log.info("default data")
+def gen_rand_data():
     date = []
     value = [float(randint(12, 200)) / float(x * (-1)) for x in range(2, 10)]
     time = []
     for t in range(0,15,1):
         time.append(t)
-        date.append(day)
 
     list.sort(time)
     time[0] = 0
     blob_payload = {
-        "value": value,
+        "flexcase": 'test',
+        "date": '2025:01:01 00:00',
         "time": time,
-        "date": date
+        "conditions": 'rainy',
+        "driver": 'harrison sanders halesworth 3rd',
+        "sensor1": value,
     }
     return blob_payload
 
@@ -63,6 +64,13 @@ def init_logs():
     log = logging.getLogger()
     log.info("logger successfully initialized")
     return log
+
+def get_sensors(payload):
+    # seperate the sensors from the non sensor keys in the payload dictionary
+    non_sensors = ['flexcase', 'date', 'time', 'conditions', 'driver']
+    keys = payload.keys()
+    sensors = [sensor for sensor in keys if sensor not in non_sensors]  # dont think about it
+    return sensors
 
 
 class DB:
@@ -118,20 +126,26 @@ class DB:
             if len(payload['date']) > 0:
                 # if sensor table doesn't exist:
                 if not TABLE_NAMES.__contains__(payload["flexcase"]):
-                    self.create_table(payload["flexcase"], payload['flexcase'])
+                    self.create_table(payload)
 
-                date = [payload['date'][0]]
+                date = payload['date']
+                print(date)
                 self.cur.execute(f"INSERT INTO {TABLE_NAMES[0]} (run_id) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[0]} WHERE run_id = %s);", (date,date))
                 self.connection.commit()
+                self.log.info("here") #TODO delete
                 self.cur.execute(f"SELECT run_num FROM {TABLE_NAMES[0]} WHERE run_id = (%s)", (date))
                 self.connection.commit()
                 id = self.cur.fetchall()
-                self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
-
+                self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}; id: {id}")
 
                 # insert sensor data into flex_case table
-                for time, in zip(payload['time'], payload['date'], payload['value']):
-                    self.cur.execute(f"INSERT INTO {table_name} (run_id, off_set, value) VALUES (%s, %s, %s);", (id, time, value))
+                table_name = payload['flexcase']
+                sensor_names = get_sensors(payload)
+                sensor_names.insert(0, 'date')
+                sensor_names.insert(0, 'time')
+                key_strings = ",".join(sensor_names)
+                for elements in zip(*payload.values()):
+                    self.cur.execute(f"INSERT INTO {table_name} ({key_strings}) VALUES ({elements});")
                     self.connection.commit()
 
                 self.log.info(f"successfully inserted into table: {table_name}")
@@ -198,10 +212,7 @@ class DB:
     def create_table(self, payload):
         name = payload['flexcase']
 
-        #seperate the sensors from the non sensor keys in the payload dictionary
-        non_sensors = ['flexcase', 'date', 'time', 'conditions', 'driver']
-        keys = payload.keys()
-        sensors = [sensor for sensor in keys if sensor not in non_sensors] # dont think about it
+        sensors = get_sensors(payload)
 
         if not isinstance(name, str) or len(name)==0:
             return None
@@ -223,6 +234,7 @@ class DB:
 
 
 
+
 # Connect to MariaDB server (use correct IP address or localhost)
 try:
     db = DB()
@@ -241,8 +253,8 @@ else:
 
     try:
         print(TABLE_NAMES)
-        payload = db.insert_sensor_data("steering_data", payload=gen_rand_data(log, "2025:01:01 00:00"))
-        payload = db.insert_sensor_data("steering_data", payload=gen_rand_data(log, "2025:01:02 00:00"))
+        payload = db.insert_sensor_data(gen_rand_data())
+        payload = db.insert_sensor_data(gen_rand_data())
         # response = db.test_blob_retrieval()
         # if response is not None:
         #     if len(response) == 2:
@@ -257,11 +269,11 @@ else:
     else:
         # Commit the changes to the database
         log.info("Data has been uploaded to the MariaDB database.")
-        rt, st = db.test_blob_retrieval("steering_data")
-        print(rt)
-        print(st)
-        db.clear_table()
-        db_connection.commit()
+        # rt, st = db.test_blob_retrieval("steering_data")
+        # print(rt)
+        # print(st)
+        # db.clear_table()
+        # db_connection.commit()
 
 
     finally:
