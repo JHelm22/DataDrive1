@@ -4,7 +4,7 @@ from random import randint
 import os
 from dotenv import load_dotenv
 import logging
-
+import datetime
 
 """
 Output data format:
@@ -12,7 +12,7 @@ Output data format:
 dictionary_sensor_data = {
     "flexcase": str(flexcase),
     "date": str(run_timestamp),
-    "time": [offset_values],
+    "off_set": [offset_values],
     "conditions": str(conditions),
     "driver": str(driver),
     "sensor1": ([data], str(unit)),
@@ -38,7 +38,7 @@ def gen_rand_data():
     blob_payload = {
         "flexcase": 'test',
         "date": '2025:01:01 00:00',
-        "time": time,
+        "off_set": time,
         "conditions": 'rainy',
         "driver": 'harrison sanders halesworth 3rd',
         "sensor1": value,
@@ -67,7 +67,7 @@ def init_logs():
 
 def get_sensors(payload):
     # seperate the sensors from the non sensor keys in the payload dictionary
-    non_sensors = ['flexcase', 'date', 'time', 'conditions', 'driver']
+    non_sensors = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
     keys = payload.keys()
     sensors = [sensor for sensor in keys if sensor not in non_sensors]  # dont think about it
     return sensors
@@ -100,9 +100,7 @@ class DB:
         try:
             self.log.info("clearing table")
             self.cur.execute(f"DELETE FROM {TABLE_NAMES[0]}")
-            self.connection.commit()
             self.cur.execute(f"DELETE FROM {TABLE_NAMES[2]}")
-            self.connection.commit()
             self.log.info("successfully cleared table")
         except mariadb.Error as err:
             self.log.error(f'failed to clear table entries: {err}')
@@ -129,35 +127,57 @@ class DB:
                     self.create_table(payload)
 
                 date = payload['date']
-                print(date)
                 self.cur.execute(f"INSERT INTO {TABLE_NAMES[0]} (run_id) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[0]} WHERE run_id = %s);", (date,date))
-                self.connection.commit()
-                self.log.info("here") #TODO delete
-                self.cur.execute(f"SELECT run_num FROM {TABLE_NAMES[0]} WHERE run_id = (%s)", (date))
-                self.connection.commit()
-                id = self.cur.fetchall()
-                self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}; id: {id}")
+                self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
+                date = datetime.datetime.strptime(date, "%Y:%m:%d %H:%M")
+                self.cur.execute(f"SELECT run_num FROM {TABLE_NAMES[0]} WHERE run_id = %s", (date,))
+                id = self.cur.fetchall()[0][0]
+                self.log.info(f"successfully retrieved run number {id} from {TABLE_NAMES[0]}")
 
                 # insert sensor data into flex_case table
                 table_name = payload['flexcase']
                 sensor_names = get_sensors(payload)
-                sensor_names.insert(0, 'date')
-                sensor_names.insert(0, 'time')
-                key_strings = ",".join(sensor_names)
-                for elements in zip(*payload.values()):
-                    self.cur.execute(f"INSERT INTO {table_name} ({key_strings}) VALUES ({elements});")
-                    self.connection.commit()
+                sensor_names.insert(0, 'off_set')
+                filtered_data = {key: payload[key] for key in sensor_names if key in payload}
+                key_strings = ", ".join(sensor_names)
+
+                for elements in zip(*filtered_data.values()):
+                    # print(len(elements))
+                    # elements = ",".join(str(elements))
+                    # print(isinstance(str(elements), str))
+                    # print(str(elements))
+                    try:
+                        print(f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id])
+                        self.cur.execute(
+                            f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%s;, [id]"
+                            )
+                    except:
+                        existing_cols = self.get_existing_cols()
+                        missing_cols = [x for x in sensor_names if x not in existing_cols]
+                        self.add_col(table_name, missing_cols)
+
+                        self.cur.execute(f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id])
+
+                    # print(f"INSERT INTO {table_name} ({key_strings}) VALUES {str(elements)};")
+                    # print(elements)
 
                 self.log.info(f"successfully inserted into table: {table_name}")
 
         except mariadb.Error as err:
-            self.log.error(f"Error inserting blob: {err}")
+            self.log.error(f"Error inserting: {err}")
 
         else:
-            self.log.info("Blob successfully inserted!!!")
+            self.log.info("Successfully inserted!!!")
 
         return payload
 
+    def get_existing_cols(self):
+        # (table name, database name)
+        strings = ('test', 'datadrive')
+        self.cur.execute(f"SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = %s AND TABLE_SCHEMA = %s;", strings)
+        existing_cols = self.cur.fetchall()
+        existing_cols = [col[0] for col in existing_cols]
+        return existing_cols
 
     def test_blob_retrieval(self, table_name, op_list=None, cols=[]):
         try:
@@ -193,7 +213,6 @@ class DB:
             #     self.cur.execute(f"SELECT %s FROM {TABLE_NAME}%s", (cols, op))
             # else:
             #     self.cur.execute(f"SELECT %s FROM {TABLE_NAME}", (cols,))
-            # self.connection.commit()
             payload = self.cur.fetchall()
             run_table, steering_table = [],[]
             for i in payload:
@@ -220,19 +239,19 @@ class DB:
             #create the table
             self.cur.execute(f"CREATE TABLE IF NOT EXISTS {name} (run_num INT, off_set INT DEFAULT 0, PRIMARY KEY (run_num, off_set), FOREIGN KEY (run_num) REFERENCES run_table(run_num) ON DELETE CASCADE);")
             TABLE_NAMES.append(name)
-            self.connection.commit()
             self.log.info("table_created")
 
-            #insert the sensors
-            for sensor in sensors:
-                self.cur.execute(f"ALTER TABLE steering_data ADD COLUMN {sensor} DOUBLE;")
-            self.connection.commit()
+            self.add_col(name, sensors)
         except mariadb.Error as err:
             self.log.error(f"Error creating table {name}: {err}")
         else:
             self.log.info(f"table {name} successfully created")
 
-
+    def add_col(self, table_name, sensors):
+        #TODO type checking params
+        # insert the sensors
+        for sensor in sensors:
+            self.cur.execute(f"ALTER TABLE {table_name} ADD COLUMN {sensor} DOUBLE;")
 
 
 # Connect to MariaDB server (use correct IP address or localhost)
@@ -265,7 +284,7 @@ else:
         #     print("failed!!!")
     except mariadb.Error as err:
         log.error(f"{err}")
-        db.clear_table()
+        # db.clear_table()
     else:
         # Commit the changes to the database
         log.info("Data has been uploaded to the MariaDB database.")
@@ -273,7 +292,7 @@ else:
         # print(rt)
         # print(st)
         # db.clear_table()
-        # db_connection.commit()
+        # db_connection.()
 
 
     finally:
