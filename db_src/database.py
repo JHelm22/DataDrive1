@@ -42,6 +42,7 @@ def gen_rand_data():
         "conditions": 'rainy',
         "driver": 'harrison sanders halesworth 3rd',
         "sensor1": value,
+        "sensor2": value,
     }
     return blob_payload
 
@@ -141,6 +142,8 @@ class DB:
                 filtered_data = {key: payload[key] for key in sensor_names if key in payload}
                 key_strings = ", ".join(sensor_names)
 
+                sensor_names.insert(0, 'run_num')
+
                 for elements in zip(*filtered_data.values()):
                     # print(len(elements))
                     # elements = ",".join(str(elements))
@@ -153,15 +156,18 @@ class DB:
                             )
                     except:
                         existing_cols = self.get_existing_cols()
-                        missing_cols = [x for x in sensor_names if x not in existing_cols]
+                        missing_cols = [x for x in sensor_names if x not in existing_cols] #TODO fix this
+                        print(missing_cols)
+                        print(sensor_names)
+                        print(existing_cols)
                         self.add_col(table_name, missing_cols)
 
                         self.cur.execute(f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id])
-
+                        self.connection.commit()
                     # print(f"INSERT INTO {table_name} ({key_strings}) VALUES {str(elements)};")
                     # print(elements)
 
-                self.log.info(f"successfully inserted into table: {table_name}")
+                        self.log.info(f"successfully inserted into table: {table_name}")
 
         except mariadb.Error as err:
             self.log.error(f"Error inserting: {err}")
@@ -273,7 +279,7 @@ else:
     try:
         print(TABLE_NAMES)
         payload = db.insert_sensor_data(gen_rand_data())
-        payload = db.insert_sensor_data(gen_rand_data())
+        # payload = db.insert_sensor_data(gen_rand_data())
         # response = db.test_blob_retrieval()
         # if response is not None:
         #     if len(response) == 2:
