@@ -1,0 +1,52 @@
+[core]
+  repositoryformatversion = 0
+  filemode = false
+  bare = false
+  logallrefupdates = true
+  symlinks = false
+  ignorecase = true
+[remote "origin"]
+	url = git@gitlab.bucknell.edu:mkh016/seniordesigndatadriven.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+[branch "cloningBealRepo"]
+	remote = origin
+	merge = refs/heads/cloningBealRepo
+[submodule "p1"]
+	url = git@github.com:cbealBU/p1.git
+	active = true
+[submodule "p1_digital_twin"]
+	url = git@github.com:cbealBU/p1_digital_twin.git
+	active = true
+[branch "Users/Hung/digital-twin-setup"]
+	remote = origin
+	merge = refs/heads/Users/Hung/digital-twin-setup
+	vscode-merge-base = origin/Users/Hung/digital-twin-setup
+[branch "improvingUI"]
+	remote = origin
+	merge = refs/heads/improvingUI
+	vscode-merge-base = origin/improvingUI
+[branch "database"]
+	remote = origin
+	merge = refs/heads/database
+	vscode-merge-base = origin/database
+[branch "DataPep"]
+	remote = origin
+	merge = refs/heads/DataPep
+[branch "demonstration"]
+	remote = origin
+	merge = refs/heads/demonstration
+[branch "dbIntegration"]
+	remote = origin
+	merge = refs/heads/dbIntegration
+[branch "pi_ui"]
+	remote = origin
+	merge = refs/heads/pi_ui
+[branch "generate_csv"]
+	remote = origin
+	merge = refs/heads/generate_csv
+	vscode-merge-base = origin/generate_csv
+	vscode-merge-base = origin/generate_csv
