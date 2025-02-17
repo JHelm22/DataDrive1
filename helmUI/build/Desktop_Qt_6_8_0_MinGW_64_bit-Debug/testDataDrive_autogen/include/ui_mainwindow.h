@@ -30,19 +30,20 @@ public:
     QWidget *layoutWidget;
     QGridLayout *gridLayout_5;
     QLabel *label_5;
-    QTextEdit *textEdit_5;
+    QTextEdit *textEdit_driver;
     QWidget *layoutWidget_2;
     QGridLayout *gridLayout_6;
     QLabel *label_6;
-    QTextEdit *textEdit_6;
+    QTextEdit *textEdit_weather;
     QWidget *layoutWidget_3;
     QGridLayout *gridLayout_7;
     QLabel *label_7;
-    QTextEdit *textEdit_7;
-    QWidget *widget;
+    QTextEdit *textEdit_other;
+    QWidget *layoutWidget1;
     QGridLayout *gridLayout;
     QLabel *label;
-    QTextEdit *textEdit;
+    QTextEdit *lineEdit_dateTime;
+    QLabel *dateTimeLabel;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -50,7 +51,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(800, 600);
+        MainWindow->resize(812, 599);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         pushButton = new QPushButton(centralwidget);
@@ -67,10 +68,10 @@ public:
 
         gridLayout_5->addWidget(label_5, 0, 0, 1, 1);
 
-        textEdit_5 = new QTextEdit(layoutWidget);
-        textEdit_5->setObjectName("textEdit_5");
+        textEdit_driver = new QTextEdit(layoutWidget);
+        textEdit_driver->setObjectName("textEdit_driver");
 
-        gridLayout_5->addWidget(textEdit_5, 1, 0, 1, 1);
+        gridLayout_5->addWidget(textEdit_driver, 1, 0, 1, 1);
 
         layoutWidget_2 = new QWidget(centralwidget);
         layoutWidget_2->setObjectName("layoutWidget_2");
@@ -83,10 +84,10 @@ public:
 
         gridLayout_6->addWidget(label_6, 0, 0, 1, 1);
 
-        textEdit_6 = new QTextEdit(layoutWidget_2);
-        textEdit_6->setObjectName("textEdit_6");
+        textEdit_weather = new QTextEdit(layoutWidget_2);
+        textEdit_weather->setObjectName("textEdit_weather");
 
-        gridLayout_6->addWidget(textEdit_6, 1, 0, 1, 1);
+        gridLayout_6->addWidget(textEdit_weather, 1, 0, 1, 1);
 
         layoutWidget_3 = new QWidget(centralwidget);
         layoutWidget_3->setObjectName("layoutWidget_3");
@@ -99,31 +100,34 @@ public:
 
         gridLayout_7->addWidget(label_7, 0, 0, 1, 1);
 
-        textEdit_7 = new QTextEdit(layoutWidget_3);
-        textEdit_7->setObjectName("textEdit_7");
+        textEdit_other = new QTextEdit(layoutWidget_3);
+        textEdit_other->setObjectName("textEdit_other");
 
-        gridLayout_7->addWidget(textEdit_7, 1, 0, 1, 1);
+        gridLayout_7->addWidget(textEdit_other, 1, 0, 1, 1);
 
-        widget = new QWidget(centralwidget);
-        widget->setObjectName("widget");
-        widget->setGeometry(QRect(60, 30, 671, 114));
-        gridLayout = new QGridLayout(widget);
+        layoutWidget1 = new QWidget(centralwidget);
+        layoutWidget1->setObjectName("layoutWidget1");
+        layoutWidget1->setGeometry(QRect(60, 30, 671, 114));
+        gridLayout = new QGridLayout(layoutWidget1);
         gridLayout->setObjectName("gridLayout");
         gridLayout->setContentsMargins(0, 0, 0, 0);
-        label = new QLabel(widget);
+        label = new QLabel(layoutWidget1);
         label->setObjectName("label");
 
         gridLayout->addWidget(label, 0, 0, 1, 1);
 
-        textEdit = new QTextEdit(widget);
-        textEdit->setObjectName("textEdit");
+        lineEdit_dateTime = new QTextEdit(layoutWidget1);
+        lineEdit_dateTime->setObjectName("lineEdit_dateTime");
 
-        gridLayout->addWidget(textEdit, 1, 0, 1, 1);
+        gridLayout->addWidget(lineEdit_dateTime, 1, 0, 1, 1);
 
+        dateTimeLabel = new QLabel(centralwidget);
+        dateTimeLabel->setObjectName("dateTimeLabel");
+        dateTimeLabel->setGeometry(QRect(70, 10, 611, 20));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 800, 25));
+        menubar->setGeometry(QRect(0, 0, 812, 25));
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -138,8 +142,8 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         pushButton->setText(QCoreApplication::translate("MainWindow", "Next >", nullptr));
-        label_5->setText(QCoreApplication::translate("MainWindow", "Question 2", nullptr));
-        textEdit_5->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        label_5->setText(QCoreApplication::translate("MainWindow", "Driver", nullptr));
+        textEdit_driver->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -147,8 +151,8 @@ public:
 "li.checked::marker { content: \"\\2612\"; }\n"
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
-        label_6->setText(QCoreApplication::translate("MainWindow", "Question 3", nullptr));
-        textEdit_6->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        label_6->setText(QCoreApplication::translate("MainWindow", "Weather Conditions", nullptr));
+        textEdit_weather->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -156,8 +160,8 @@ public:
 "li.checked::marker { content: \"\\2612\"; }\n"
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
-        label_7->setText(QCoreApplication::translate("MainWindow", "Question 4", nullptr));
-        textEdit_7->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        label_7->setText(QCoreApplication::translate("MainWindow", "Other", nullptr));
+        textEdit_other->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -165,8 +169,8 @@ public:
 "li.checked::marker { content: \"\\2612\"; }\n"
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
-        label->setText(QCoreApplication::translate("MainWindow", "Question 1", nullptr));
-        textEdit->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
+        label->setText(QCoreApplication::translate("MainWindow", "Date & Time", nullptr));
+        lineEdit_dateTime->setHtml(QCoreApplication::translate("MainWindow", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
 "hr { height: 1px; border-width: 0; }\n"
@@ -174,6 +178,7 @@ public:
 "li.checked::marker { content: \"\\2612\"; }\n"
 "</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n"
 "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><br /></p></body></html>", nullptr));
+        dateTimeLabel->setText(QCoreApplication::translate("MainWindow", "TextLabel", nullptr));
     } // retranslateUi
 
 };
