@@ -14,12 +14,14 @@ def gen_rand_data(flexcase='test', date=datetime.datetime.now().strftime('%Y:%m:
         "date": date,
         "off_set": time,
         "conditions": conditions,
-        "driver": driver
+        "driver": driver,
+        "units": []
     }
 
     for sensor in range(0,num_sensors):
         value = [float(randint(12, 200)) / float(x * (-1)) for x in range(2, 10)]
         blob_payload.update({f'sensor{sensor}': value})
+        blob_payload['units'].append((f'sensor{sensor}', f'unit{sensor}'))
 
     return blob_payload
 
@@ -38,8 +40,8 @@ else:
 
     try:
         date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
-        db.insert_sensor_data(gen_rand_data(num_sensors=4, date=date))
-        db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
+        db.insert_sensor_data(gen_rand_data(num_sensors=3, date=date))
+        # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
 
 
     except mariadb.Error as err:

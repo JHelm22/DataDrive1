@@ -10,21 +10,21 @@ import datetime
 Output data format:
 
 dictionary_sensor_data = {
-    "flexcase": str(flexcase),
-    "date": str(run_timestamp),
-    "off_set": [offset_values],
-    "conditions": str(conditions),
-    "driver": str(driver),
-    "sensor1": ([data], str(unit)),
+    "flexcase": str(flexcase), *string containing the flexcase*
+    "date": str(run_timestamp), *string of the timestamp, format %y:%m:%d %H:%M:%S (year:month:day hours:minutes:seconds)*
+    "off_set": [offset_values], *list of double values for the offset from the original time*
+    "conditions": str(conditions), *string describing the conditions for that run*
+    "driver": str(driver), *string of the name of the driver*
+    "sensor1": [data], *sensor data in a list of double values*
     ...,
-    "sensorn": ([data], str(units))
+    "sensorn": [data], *same format for every sensor*
+    "units": [(str(sensor_name), str(unit)), ...], *list of tuples matching sensor name to its respective unit*
 }
 """
 
 TABLE_NAMES = ['run_table', 'unit_table']
 
 NON_SENSORS = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
-
 
 def get_sensors(payload):
     # separate the sensors from the non sensor keys in the payload dictionary
@@ -38,6 +38,7 @@ def get_fields(payload):
     sensor_names.insert(0, 'off_set')
     filtered_data = {key: payload[key] for key in sensor_names if key in payload}
     key_strings = ", ".join(sensor_names)
+    # run_num is intentionally inserted after key_strings is made
     sensor_names.insert(0, 'run_num')
     return filtered_data, key_strings, sensor_names
 
@@ -96,6 +97,7 @@ class DB:
         date = payload['date']
         table_name = payload['flexcase']
         try:
+            payload = self.insert_into_units_table(payload)
             # if flexcase table doesn't exist create table
             if not TABLE_NAMES.__contains__(table_name):
                 self.create_table(payload)
@@ -231,8 +233,22 @@ class DB:
         )
         self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
 
+    def insert_into_units_table(self, payload):
+        units_list = payload.pop('units')
+        for unit_tuple in units_list:
+            sensor = str(unit_tuple[0])
+            unit = str(unit_tuple[1])
+            self.cur.execute(
+                f"INSERT INTO {TABLE_NAMES[1]} (sensor, units) SELECT %s, %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[1]} WHERE sensor = %s);",
+                (sensor, unit, sensor)
+            )
+        self.log.info(f"successfully inserted date into table: {TABLE_NAMES[1]}")
+        return payload
+
     def insert_into_flexcase_table(self, filtered_data, id, key_strings, sensor_names, table_name):
+        #TODO handle units part of tuple
         for elements in zip(*filtered_data.values()):
+            elements = elements
             try:
                 self.cur.execute(
                     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%s;, [id]"
