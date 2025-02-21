@@ -7,6 +7,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::SecondWindow)
     , mainWindow(mainWin)  // Store reference to MainWindow
+    , process(new QProcess(this))
 {
     ui->setupUi(this);
 
@@ -36,10 +37,18 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
     // Create "Approve and Run" button
     approveAndRunButton = new QPushButton("Approve and Run", this);
-    approveAndRunButton->setGeometry(this->width() - 220, this->height() - 60, 200, 40);  // Set position and size
+    approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);  // Set position and size
 
     // Connect button click to function
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
+
+    // Create "End Run" button
+    endRunButton = new QPushButton("End Run", this);
+    endRunButton->setGeometry(this->width() - 220, this->height() - 60, 200, 40);  // Set position and size
+
+    // Connect button click to function
+    connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
+
 }
 
 SecondWindow::~SecondWindow()
@@ -59,12 +68,28 @@ void SecondWindow::onApproveAndRunClicked()
 
         qDebug() << "Metadata saved: " << storedValues;
 
+        QString filename = "C:\\Windows\\System32\\notepad.exe";
+        process->start(filename);       //starts the process that was initialized in the header
         // Start Notepad using startDetached
-        if (QProcess::startDetached("C:\\Windows\\System32\\notepad.exe")) {
+        if (process->waitForStarted()) {
             qDebug() << "Executable started successfully.";
         } else {
             qDebug() << "Failed to start executable!";
         }
+    }
+}
+
+void SecondWindow::onEndRunClicked()
+{
+    if (process->state() == QProcess::Running) {
+        process->terminate();  // Gracefully terminate the process
+        if (!process->waitForFinished(3000)) {
+            process->kill();  // Forcefully kill if the process doesn't terminate
+        }
+
+        qDebug() << "Notepad has been stopped.";
+    } else {
+        qDebug() << "No process is currently running.";
     }
 }
 
