@@ -41,7 +41,7 @@ else:
     try:
         date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
         db.insert_sensor_data(gen_rand_data(num_sensors=3, date=date))
-        # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
+        db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
         print(db.retrieve_data(date))
         # db.retrieve_sensor_data('test', 83)
 

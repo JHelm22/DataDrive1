@@ -124,7 +124,16 @@ class DB:
         try:
             run_number = self.retrieve_run_num(date)
 
-            return self.retrieve_sensor_data('test', run_number)
+            data_dictionaries_list = []
+
+            for table in TABLE_NAMES:
+                if table == 'run_table' or table == 'unit_table':
+                    continue
+                if data := self.retrieve_sensor_data(table, run_number):
+                    data_dictionaries_list.append(data)
+
+
+            return data_dictionaries_list
 
 
         except mariadb.Error as err:
@@ -243,14 +252,32 @@ class DB:
         self.cur.execute(f"SELECT * FROM {table_name} WHERE run_num = %s", (run_num,))
         payload = self.cur.fetchall()
 
+        if not len(payload):
+            return
+
         num_cols = len(cols)
+        # print(cols)
         len_tuple = len(payload[0])
         formated_payload = {key: None for key in cols}
         payload = list(zip(*payload))
-        print(type(formated_payload))
         for index in range(num_cols):
 
             formated_payload[str(cols[index])] = list(payload[index])
 
+        formated_payload.update({'flexcase': table_name})
+        formated_payload.update({'units': self.get_units(cols)})
 
-        print(formated_payload)
+
+        return formated_payload
+
+    def get_units(self, sensors):
+        if sensors.__contains__('run_num'):
+            sensors.remove('run_num')
+        if sensors.__contains__('off_set'):
+            sensors.remove('off_set')
+
+        for sensor in sensors:
+            self.cur.execute(f"SELECT * FROM {TABLE_NAMES[1]}")
+
+        return self.cur.fetchall()
+
