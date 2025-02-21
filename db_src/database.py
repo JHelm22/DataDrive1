@@ -77,6 +77,8 @@ class DB:
         self.connection.autocommit = True
         self.log.info('connection established')
 
+###################################################################
+    #Main Functions
 
     # insert dictionary of sensor data into maraidb
     def insert_sensor_data(self, payload=None):
@@ -118,54 +120,20 @@ class DB:
             self.log.info("Successfully inserted!!!")
 
 
-    def test_blob_retrieval(self, table_name, op_list=None, cols=[]):
+    def retrieve_data(self, date):
         try:
-            # if not isinstance(cols, list):
-            #     return None
-            # elif len(cols) == 0:
-            #     cols.append('*')
-            # # TODO create table columns list and add new ...
-            #
-            # for y in cols:
-            #     if not isinstance(y, str):
-            #         return None
-            #
-            # if op_list is not None:
-            #     for y in op_list:
-            #         if not isinstance(y, str):
-            #             return None
-            #         else:
-            #             #might need to add space before WHERE
-            #             op = 'WHERE ' + ''.join(o for o in op)
-            # else:
-            #     op = None
+            run_number = self.retrieve_run_num(date)
 
-            # cols = ''.join(c for c in cols)
-            # cols = ", ".join([f"`{col}`" for col in cols]
-            # print(f"cols: {cols}")
-            # print(f"op: {op}")
+            return self.retrieve_sensor_data('test', run_number)
 
-            #TODO if table name doesn't exist handle
-            self.cur.execute(f"SELECT * FROM {TABLE_NAMES[0]}")
-            self.cur.execute(f"SELECT * FROM {table_name}")
-            # if op is None:
-            #     self.cur.execute(f"SELECT %s FROM {TABLE_NAME}%s", (cols, op))
-            # else:
-            #     self.cur.execute(f"SELECT %s FROM {TABLE_NAME}", (cols,))
-            payload = self.cur.fetchall()
-            run_table, steering_table = [],[]
-            for i in payload:
-                run_table.append(i[0])
-                steering_table.append(i[2])
 
-            if not (len(run_table) and len(steering_table)):
-                self.log.error("Retrieval response was empty")
-                return None
         except mariadb.Error as err:
-            self.log.error(f"Error retrieving Blob! {err}")
+            self.log.error(f"Error retrieving data: {err}")
         else:
-            self.log.info("Successfully retrieved blob")
-            return run_table, steering_table
+            self.log.info("successfully retrieved data")
+
+##################################################################
+    #Helper Functions
 
     def create_table(self, payload):
         name = payload['flexcase']
@@ -199,9 +167,9 @@ class DB:
         self.log.info(f"successfully retrieved run number {id} from {TABLE_NAMES[0]}")
         return id
 
-    def get_existing_cols(self):
+    def get_existing_cols(self, table_name):
         # (table name, database name)
-        strings = ('test', 'datadrive')
+        strings = (table_name, 'datadrive')
         self.cur.execute(f"SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = %s AND TABLE_SCHEMA = %s;", strings)
         existing_cols = self.cur.fetchall()
         existing_cols = [col[0] for col in existing_cols]
@@ -255,10 +223,34 @@ class DB:
                 )
             except:
                 # get missing columns and add them to table before inserting
-                missing_cols = [x for x in sensor_names if x not in self.get_existing_cols()]
+                missing_cols = [x for x in sensor_names if x not in self.get_existing_cols(table_name)]
                 self.add_col(table_name, missing_cols)
 
                 self.cur.execute(
                     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id]
                 )
                 self.log.info(f"successfully inserted into table: {table_name}")
+
+    def retrieve_run_dates(self):
+        self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")
+
+        payload = self.cur.fetchall()
+        return [str(x[0]) for x in payload]
+
+    def retrieve_sensor_data(self, table_name, run_num):
+        cols = self.get_existing_cols(table_name)
+        self.connection.commit()
+        self.cur.execute(f"SELECT * FROM {table_name} WHERE run_num = %s", (run_num,))
+        payload = self.cur.fetchall()
+
+        num_cols = len(cols)
+        len_tuple = len(payload[0])
+        formated_payload = {key: None for key in cols}
+        payload = list(zip(*payload))
+        print(type(formated_payload))
+        for index in range(num_cols):
+
+            formated_payload[str(cols[index])] = list(payload[index])
+
+
+        print(formated_payload)
