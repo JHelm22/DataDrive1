@@ -63,12 +63,18 @@ def process_file(filename):
         extracted_data = extract_data(mat_data)
         df = pd.DataFrame.from_dict(extracted_data, orient='index').transpose()  # Transpose for correct format
         csv_filename = os.path.join(output_directory, f"{os.path.splitext(filename)[0]}.csv")
-        df.to_list(csv_filename, index=False)
+        
+        # Save DataFrame to CSV (correcting the erroneous 'tolist' call)
+        df.to_csv(csv_filename, index=False)
+        
         logging.info(f"Saved CSV '{csv_filename}'")
-        df.head()
-        # Insert into database
-      ##  df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
-        logging.info(f"Inserted data into database.")
+        # Optional: display DataFrame head (for debugging)
+        logging.info(f"Data preview:\n{df.head()}")
+        
+        # Insert into database (currently commented out)
+        # df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
+        # logging.info("Inserted data into database.")
+        
         os.remove(mat_file_path)
         logging.info(f"Deleted original file '{mat_file_path}'.")
     except Exception as e:

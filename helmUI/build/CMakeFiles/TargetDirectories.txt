@@ -1,0 +1,8 @@
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/testDataDrive.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/edit_cache.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/rebuild_cache.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/list_install_components.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/install.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/install/local.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/install/strip.dir
+C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/testDataDrive_autogen.dir
