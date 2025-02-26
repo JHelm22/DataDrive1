@@ -3,7 +3,6 @@
 #include "secondwindow.h"
 #include <QDateTime>
 #include <QTimer>
-#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)

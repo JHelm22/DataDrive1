@@ -22,11 +22,15 @@ public:
 private slots:
     void on_pushButton_clicked();  // Existing slot for returning to MainWindow
     void onApproveAndRunClicked(); // New slot for running executable
+    void onEndRunClicked();
 
 private:
     Ui::SecondWindow *ui;
     MainWindow *mainWindow;  // Reference to MainWindow
     QPushButton *approveAndRunButton;  // Button for approving and running
+    QPushButton *endRunButton;
+
+    QProcess *process; //QProcess pointer for starting run
 };
 
 #endif // SECONDWINDOW_H
