@@ -1,10 +1,10 @@
 import mariadb
-from random import randint
 
 import os
 from dotenv import load_dotenv
 import logging
 import datetime
+import csv
 
 """
 Output data format:
@@ -77,11 +77,20 @@ class DB:
         self.connection.autocommit = True
         self.log.info('connection established')
 
+    def init_table_names(self):
+        #update table names list
+        self.cur.execute("SHOW TABLES")
+        names = self.cur.fetchall()
+        for n in names:
+            n = str(n[0])
+            if not TABLE_NAMES.__contains__(n):
+                TABLE_NAMES.append(n)
+
 ###################################################################
     #Main Functions
 
     # insert dictionary of sensor data into maraidb
-    def insert_sensor_data(self, payload=None):
+    def insert_sensor_data(self, payload):
         if payload is None:
             self.log.error("No data was passed!!!")
             return None
@@ -141,6 +150,45 @@ class DB:
         else:
             self.log.info("successfully retrieved data")
 
+
+    def dict_to_csv(self, date):
+        # retrieve data from run date
+        payload = self.retrieve_data(date)
+
+        self.log.info(f"retrieved data from {date}")
+
+        # save dictionary as csv
+        ## Convert to pandas df?
+
+        csv_file = f"{date}_data.csv"
+
+        # Writing to CSV file
+        with open(csv_file, mode="w", newline="") as file:
+            # Define the fieldnames (column names)
+            fieldnames = []
+
+            for flexcase in payload:
+                for key in flexcase.keys():
+                    if key not in fieldnames:
+                       fieldnames.append(key)
+
+            # Create a DictWriter object
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+            # Write the header row
+            writer.writeheader()
+
+            # Write data rows
+            writer.writerows(payload)
+
+            self.log.info(f"successfully wrote to {csv_file}")
+
+        return csv_file
+
+        #TODO format CSV, for the moment we will just implement the functionality
+
+
+
 ##################################################################
     #Helper Functions
 
@@ -184,15 +232,6 @@ class DB:
         existing_cols = [col[0] for col in existing_cols]
         return existing_cols
 
-    def init_table_names(self):
-        #update table names list
-        self.cur.execute("SHOW TABLES")
-        names = self.cur.fetchall()
-        for n in names:
-            n = str(n[0])
-            if not TABLE_NAMES.__contains__(n):
-                TABLE_NAMES.append(n)
-
     def clear_tables(self):
         try:
             self.log.info("clearing table")
@@ -223,7 +262,6 @@ class DB:
         return payload
 
     def insert_into_flexcase_table(self, filtered_data, id, key_strings, sensor_names, table_name):
-        #TODO handle units part of tuple
         for elements in zip(*filtered_data.values()):
             elements = elements
             try:
@@ -280,4 +318,9 @@ class DB:
             self.cur.execute(f"SELECT * FROM {TABLE_NAMES[1]}")
 
         return self.cur.fetchall()
+
+    def upload_to_drive(self, fp):
+        # TODO
+        # take csv file (fp - csv file path) and upload it to google drive
+        pass
 
