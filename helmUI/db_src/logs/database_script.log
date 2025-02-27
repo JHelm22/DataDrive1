@@ -1,33 +1,33 @@
-2025-02-26 18:17:37,133 67 logger successfully initialized
-2025-02-26 18:17:37,155 78 connection established
-2025-02-26 18:17:37,158 39 created cursor
-2025-02-26 18:17:37,158 90 custom data
-2025-02-26 18:17:37,165 222 successfully inserted date into table: unit_table
-2025-02-26 18:17:37,169 211 successfully inserted date into table: run_table
-2025-02-26 18:17:37,180 176 successfully retrieved run number 110 from run_table
-2025-02-26 18:17:37,195 241 successfully inserted into table: test
-2025-02-26 18:17:37,209 241 successfully inserted into table: test
-2025-02-26 18:17:37,223 241 successfully inserted into table: test
-2025-02-26 18:17:37,236 241 successfully inserted into table: test
-2025-02-26 18:17:37,252 241 successfully inserted into table: test
-2025-02-26 18:17:37,265 241 successfully inserted into table: test
-2025-02-26 18:17:37,278 241 successfully inserted into table: test
-2025-02-26 18:17:37,293 241 successfully inserted into table: test
-2025-02-26 18:17:37,293 120 Successfully inserted!!!
-2025-02-26 18:17:37,294 90 custom data
-2025-02-26 18:17:37,296 222 successfully inserted date into table: unit_table
-2025-02-26 18:17:37,298 211 successfully inserted date into table: run_table
-2025-02-26 18:17:37,300 176 successfully retrieved run number 110 from run_table
-2025-02-26 18:17:37,310 241 successfully inserted into table: test2
-2025-02-26 18:17:37,320 241 successfully inserted into table: test2
-2025-02-26 18:17:37,329 241 successfully inserted into table: test2
-2025-02-26 18:17:37,339 241 successfully inserted into table: test2
-2025-02-26 18:17:37,350 241 successfully inserted into table: test2
-2025-02-26 18:17:37,359 241 successfully inserted into table: test2
-2025-02-26 18:17:37,369 241 successfully inserted into table: test2
-2025-02-26 18:17:37,378 241 successfully inserted into table: test2
-2025-02-26 18:17:37,378 120 Successfully inserted!!!
-2025-02-26 18:17:37,380 176 successfully retrieved run number 110 from run_table
-2025-02-26 18:17:37,402 53 Data has been uploaded to the MariaDB database.
-2025-02-26 18:17:37,402 61 cursor closed
-2025-02-26 18:17:37,403 64 connection terminated
+2025-02-27 12:25:40,841 67 logger successfully initialized
+2025-02-27 12:25:40,865 78 connection established
+2025-02-27 12:25:40,867 39 created cursor
+2025-02-27 12:25:40,868 90 custom data
+2025-02-27 12:25:40,875 222 successfully inserted date into table: unit_table
+2025-02-27 12:25:40,880 211 successfully inserted date into table: run_table
+2025-02-27 12:25:40,893 176 successfully retrieved run number 114 from run_table
+2025-02-27 12:25:40,909 241 successfully inserted into table: test
+2025-02-27 12:25:40,924 241 successfully inserted into table: test
+2025-02-27 12:25:40,938 241 successfully inserted into table: test
+2025-02-27 12:25:40,954 241 successfully inserted into table: test
+2025-02-27 12:25:40,968 241 successfully inserted into table: test
+2025-02-27 12:25:40,985 241 successfully inserted into table: test
+2025-02-27 12:25:40,999 241 successfully inserted into table: test
+2025-02-27 12:25:41,014 241 successfully inserted into table: test
+2025-02-27 12:25:41,014 120 Successfully inserted!!!
+2025-02-27 12:25:41,014 90 custom data
+2025-02-27 12:25:41,016 222 successfully inserted date into table: unit_table
+2025-02-27 12:25:41,019 211 successfully inserted date into table: run_table
+2025-02-27 12:25:41,021 176 successfully retrieved run number 114 from run_table
+2025-02-27 12:25:41,032 241 successfully inserted into table: test2
+2025-02-27 12:25:41,041 241 successfully inserted into table: test2
+2025-02-27 12:25:41,052 241 successfully inserted into table: test2
+2025-02-27 12:25:41,061 241 successfully inserted into table: test2
+2025-02-27 12:25:41,071 241 successfully inserted into table: test2
+2025-02-27 12:25:41,082 241 successfully inserted into table: test2
+2025-02-27 12:25:41,092 241 successfully inserted into table: test2
+2025-02-27 12:25:41,102 241 successfully inserted into table: test2
+2025-02-27 12:25:41,102 120 Successfully inserted!!!
+2025-02-27 12:25:41,104 176 successfully retrieved run number 114 from run_table
+2025-02-27 12:25:41,126 53 Data has been uploaded to the MariaDB database.
+2025-02-27 12:25:41,126 61 cursor closed
+2025-02-27 12:25:41,126 64 connection terminated
