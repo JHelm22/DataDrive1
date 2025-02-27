@@ -1,0 +1,26 @@
+aws022@aws022:~/DataDrive/seniordesigndatadriven/helmUI $ ./helmUI 
+Stored Values:  QMap(("dateTime", "2025-02-27 11:48:27")("driver", "")("other", "")("weather", ""))
+Metadata to be stored:  QMap(("dateTime", "2025-02-27 11:48:27")("driver", "")("other", "")("status", "Approved")("timestamp", "2025-02-27 11:48:31")("weather", ""))
+QSqlDatabase: QMYSQL driver not loaded
+QSqlDatabase: available drivers: QSQLITE
+Database connection failed:  "Driver not loaded Driver not loaded"
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:39:34: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:40:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:41:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:42:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:43:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:44:27: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:45:27: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:46:27: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:47:27: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:48:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:49:29: string literal is not a valid UTF-8 string
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:49:29: too many errors
+xkbcommon: ERROR: /usr/share/X11/locale/iso8859-1/Compose:49:29: failed to parse file
+qt.xkb.compose: failed to create compose table
+Stored Values:  QMap(("dateTime", "2025-02-27 11:48:42")("driver", "alec")("other", "two")("weather", "one"))
+Metadata to be stored:  QMap(("dateTime", "2025-02-27 11:48:42")("driver", "alec")("other", "two")("status", "Approved")("timestamp", "2025-02-27 11:48:47")("weather", "one"))
+QSqlDatabase: QMYSQL driver not loaded
+QSqlDatabase: available drivers: QSQLITE
+QSqlDatabasePrivate::addDatabase: duplicate connection name 'qt_sql_default_connection', old connection removed.
+Database connection failed:  "Driver not loaded Driver not loaded"
