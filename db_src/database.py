@@ -160,7 +160,7 @@ class DB:
         # save dictionary as csv
         ## Convert to pandas df?
 
-        csv_file = f"{date}_data.csv"
+        csv_file = f"./retrieved_data/{date}_data.csv"
 
         # Writing to CSV file
         with open(csv_file, mode="w", newline="") as file:
@@ -318,6 +318,27 @@ class DB:
             self.cur.execute(f"SELECT * FROM {TABLE_NAMES[1]}")
 
         return self.cur.fetchall()
+
+    def parse_csv(self, fp):
+        with open(fp, mode='r', newline='', encoding='utf-8') as file:
+            reader = csv.DictReader(file)
+
+            sensors = reader.fieldnames
+            payload = {sensor: [] for sensor in sensors}
+
+
+            # print(payload)
+            num = 0
+            for row in reader:
+                for key in sensors:
+                    if row[key] == '':
+                        payload[key].append('NULL')
+                    else:
+                        payload[key].append(float(row[key]))
+
+            #rename time metric column
+            payload['off_set'] = payload.pop('rt_tout')
+
 
     def upload_to_drive(self, fp):
         # TODO
