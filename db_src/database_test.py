@@ -45,7 +45,7 @@ else:
         # print(db.retrieve_data(date))
         # db.retrieve_sensor_data('test', 83)
         # db.dict_to_csv(date)
-        db.parse_csv('output_directory/p1_MPU_2_1.csv')
+        db.parse_csv('output_directory/test.csv')
     except mariadb.Error as err:
         log.error(f"{err}")
         # db.clear_table()

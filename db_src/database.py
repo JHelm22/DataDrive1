@@ -26,6 +26,8 @@ TABLE_NAMES = ['run_table', 'unit_table']
 
 NON_SENSORS = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
 
+FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU', ]
+
 def get_sensors(payload):
     # separate the sensors from the non sensor keys in the payload dictionary
     keys = payload.keys()
@@ -319,28 +321,45 @@ class DB:
 
         return self.cur.fetchall()
 
-    def parse_csv(self, fp):
-        with open(fp, mode='r', newline='', encoding='utf-8') as file:
+    def parse_csv(self, fp): #TODO take in qtmap convert to python dictionary kv pairs
+        with (open(fp, mode='r', newline='', encoding='utf-8') as file):
             reader = csv.DictReader(file)
 
             sensors = reader.fieldnames
-            payload = {sensor: [] for sensor in sensors}
+            payload = [{'flexcase': str(flex)} for flex in FLEX_CASES]
+            for flexcase in payload:
+                flexcase.update({sensor: [] for sensor in sensors if sensor.__contains__(flexcase['flexcase'])})
+                flexcase.update({'off_set': []})
+            print(payload)
+
+            # {sensor: [] for sensor in sensors}
 
 
             # print(payload)
             num = 0
             for row in reader:
-                for key in sensors:
-                    if row[key] == '':
-                        payload[key].append('NULL')
+                #TODO check sensor name for flexcase and add it to correct dict
+                # use switch case to append to correct dict, maybe helper funct. too
+                for dictionary in payload:
+                    for sensor in sensors:
+                        name = dictionary['flexcase']
+                        if sensor.__contains__(name):
+                            if row[sensor] == '':
+                                dictionary[sensor].append('NULL')
+                            else:
+                                dictionary[sensor].append(float(row[sensor]))
+                    if row['rt_tout'] == '':
+                        dictionary['off_set'].append('NULL')
                     else:
-                        payload[key].append(float(row[key]))
+                        dictionary['off_set'].append(float(row['rt_tout']))
 
+            print(payload)
             #rename time metric column
-            payload['off_set'] = payload.pop('rt_tout')
+            # for dictionary in payload:
+            #     dictionary['off_set'] = dictionary.pop('rt_tout')
 
 
-    def upload_to_drive(self, fp):
+    def upload_to_drive(self, fp, meta_data):
         # TODO
         # take csv file (fp - csv file path) and upload it to google drive
         pass
