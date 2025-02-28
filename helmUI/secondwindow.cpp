@@ -166,7 +166,8 @@ SecondWindow::~SecondWindow()
     delete ui;
 }
 
-// Function to save metadata to MariaDB and run executable
+/* Using QVariant and not QMap - NoDB connection
+// Function to run executable and save metadata
 void SecondWindow::onApproveAndRunClicked()
 {
     if (mainWindow) {
@@ -176,7 +177,39 @@ void SecondWindow::onApproveAndRunClicked()
         storedValues["status"] = "Approved";
         storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
 
-        qDebug() << "Metadata to be stored: " << storedValues;
+        // Convert QMap<QString, QString> to QVariant
+        QVariant storedData = QVariant::fromValue(storedValues);
+
+        // You can store this QVariant in a QVariantMap or a settings file
+        qDebug() << "Metadata saved as QVariant: " << storedData;
+
+        QString filename = "C:\\Windows\\System32\\notepad.exe";
+        process->start(filename);  // Starts the process that was initialized in the header
+
+        // Start Notepad using startDetached
+        if (process->waitForStarted()) {
+            qDebug() << "Executable started successfully.";
+        } else {
+            qDebug() << "Failed to start executable!";
+        }
+    }
+}
+*/
+
+// Function to save metadata to MariaDB and run executable
+void SecondWindow::onApproveAndRunClicked()
+{
+    if (mainWindow) {
+        // Retrieve stored values from mainWindow
+        QVariant storedData = mainWindow->getStoredValuesAsVariant();  // Assume this returns a QVariant-based structure
+
+        // Store metadata using QVariant instead of QMap
+        QVariant status = QVariant::fromValue(QString("Approved"));
+        QVariant timestamp = QVariant::fromValue(QDateTime::currentDateTime());
+
+        qDebug() << "Metadata to be stored: " << storedData;
+        qDebug() << "Status: " << status.toString();
+        qDebug() << "Timestamp: " << timestamp.toDateTime().toString("yyyy-MM-dd HH:mm:ss");
 
         // Open a connection to the MariaDB database
         QSqlDatabase db = QSqlDatabase::addDatabase("QMYSQL");
@@ -194,8 +227,8 @@ void SecondWindow::onApproveAndRunClicked()
 
         // Insert run data into run_table
         query.prepare("INSERT INTO run_table (run_id) SELECT ? WHERE NOT EXISTS (SELECT 1 FROM run_table WHERE run_id = ?)");
-        query.addBindValue(storedValues["dateTime"]);
-        query.addBindValue(storedValues["dateTime"]);
+        query.addBindValue(timestamp);
+        query.addBindValue(timestamp);
 
         if (!query.exec()) {
             qDebug() << "Failed to insert into run_table: " << query.lastError().text();
@@ -203,7 +236,7 @@ void SecondWindow::onApproveAndRunClicked()
 
         // Retrieve the run_num for this date
         query.prepare("SELECT run_num FROM run_table WHERE run_id = ?");
-        query.addBindValue(storedValues["dateTime"]);
+        query.addBindValue(timestamp);
         if (!query.exec() || !query.next()) {
             qDebug() << "Failed to retrieve run_num: " << query.lastError().text();
             return;
@@ -212,9 +245,9 @@ void SecondWindow::onApproveAndRunClicked()
 
         // Insert sensor metadata into the database
         query.prepare("INSERT INTO unit_table (sensor, units) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM unit_table WHERE sensor = ?)");
-        query.addBindValue("weather");
-        query.addBindValue("N/A");
-        query.addBindValue("weather");
+        query.addBindValue(QVariant::fromValue(QString("weather")));
+        query.addBindValue(QVariant::fromValue(QString("N/A")));
+        query.addBindValue(QVariant::fromValue(QString("weather")));
 
         if (!query.exec()) {
             qDebug() << "Failed to insert into unit_table: " << query.lastError().text();
@@ -224,9 +257,9 @@ void SecondWindow::onApproveAndRunClicked()
         QString tableName = "flexcase_table";  // Adjust according to your schema
         query.prepare(QString("INSERT INTO %1 (run_num, off_set, conditions, driver) VALUES (?, ?, ?, ?)").arg(tableName));
         query.addBindValue(runNum);
-        query.addBindValue(0);
-        query.addBindValue(storedValues["weather"]);
-        query.addBindValue(storedValues["driver"]);
+        query.addBindValue(QVariant::fromValue(0));
+        query.addBindValue(storedData);  // Assuming storedData contains "weather" information
+        query.addBindValue(QVariant::fromValue(QString("default_driver"))); // Replace with actual driver data
 
         if (!query.exec()) {
             qDebug() << "Failed to insert into flexcase_table: " << query.lastError().text();
@@ -246,6 +279,9 @@ void SecondWindow::onApproveAndRunClicked()
         }
     }
 }
+
+
+
 
 void SecondWindow::onEndRunClicked()
 {
