@@ -122,6 +122,8 @@ void SecondWindow::onEndRunClicked()
         qDebug() << "No process is currently running.";
     }
 
+    //QString filename2 = "C:\\Users\\alecs\\DataDrive\\seniordesigndatadriven\\helmUI\\mat_to_csv_pi.py";
+
     QString filename2 = "C:\Users\josep\DataDrive\seniordesigndatadriven\helmUI\mat_to_csv_pi.py";
     process2->start(filename2);
     if (process2->waitForStarted()) {
