@@ -56,6 +56,29 @@ SecondWindow::~SecondWindow()
     delete ui;
 }
 
+// // Function to run executable and save metadata
+// void SecondWindow::onApproveAndRunClicked()
+// {
+//     if (mainWindow) {
+//         QMap<QString, QString> storedValues = mainWindow->getStoredValues();
+
+//         // Save additional metadata
+//         storedValues["status"] = "Approved";
+//         storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
+
+//         qDebug() << "Metadata saved: " << storedValues;
+
+//         QString filename = "C:\\Windows\\System32\\notepad.exe";
+//         process->start(filename);       //starts the process that was initialized in the header
+//         // Start Notepad using startDetached
+//         if (process->waitForStarted()) {
+//             qDebug() << "Executable started successfully.";
+//         } else {
+//             qDebug() << "Failed to start executable!";
+//         }
+//     }
+// }
+
 // Function to run executable and save metadata
 void SecondWindow::onApproveAndRunClicked()
 {
@@ -66,10 +89,15 @@ void SecondWindow::onApproveAndRunClicked()
         storedValues["status"] = "Approved";
         storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
 
-        qDebug() << "Metadata saved: " << storedValues;
+        // Convert QMap<QString, QString> to QVariant
+        QVariant storedData = QVariant::fromValue(storedValues);
+
+        // You can store this QVariant in a QVariantMap or a settings file
+        qDebug() << "Metadata saved as QVariant: " << storedData;
 
         QString filename = "C:\\Windows\\System32\\notepad.exe";
-        process->start(filename);       //starts the process that was initialized in the header
+        process->start(filename);  // Starts the process that was initialized in the header
+
         // Start Notepad using startDetached
         if (process->waitForStarted()) {
             qDebug() << "Executable started successfully.";
@@ -78,6 +106,7 @@ void SecondWindow::onApproveAndRunClicked()
         }
     }
 }
+
 
 void SecondWindow::onEndRunClicked()
 {
