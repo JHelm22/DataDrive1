@@ -8,6 +8,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     , ui(new Ui::SecondWindow)
     , mainWindow(mainWin)  // Store reference to MainWindow
     , process(new QProcess(this))
+    , process2(new QProcess(this))
 {
     ui->setupUi(this);
 
@@ -119,6 +120,14 @@ void SecondWindow::onEndRunClicked()
         qDebug() << "Notepad has been stopped.";
     } else {
         qDebug() << "No process is currently running.";
+    }
+
+    QString filename2 = "C:\Users\josep\DataDrive\seniordesigndatadriven\helmUI\mat_to_csv_pi.py";
+    process2->start(filename2);
+    if (process2->waitForStarted()) {
+        qDebug() << "Executable started successfully.";
+    } else {
+        qDebug() << "Failed to start executable!";
     }
 }
 

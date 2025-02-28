@@ -31,6 +31,7 @@ private:
     QPushButton *endRunButton;
 
     QProcess *process; //QProcess pointer for starting run
+    QProcess *process2;
 };
 
 #endif // SECONDWINDOW_H
