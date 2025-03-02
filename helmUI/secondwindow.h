@@ -22,10 +22,12 @@ public:
     ~SecondWindow();
 
 private slots:
-    void on_pushButton_clicked();  // Existing slot for returning to MainWindow
+    void on_pushButton_clicked();  // Slot for returning to MainWindow
     void onApproveAndRunClicked(); // Slot for running an executable
     void onEndRunClicked();        // Slot for ending the process
     void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
+    void onMergeClicked();         // Slot for merging CSV files
+    void onUploadClicked();        // Slot for uploading data
 
 private:
     Ui::SecondWindow *ui;
@@ -33,13 +35,17 @@ private:
 
     QPushButton *approveAndRunButton;
     QPushButton *endRunButton;
-    QPushButton *checkNetworkButton; // New button for network check
+    QPushButton *checkNetworkButton; 
+    QPushButton *mergeButton;
+    QPushButton *uploadButton;
 
-    QLabel *networkStatusLabel;  // New label to display network status
+    QLabel *networkStatusLabel;
 
     QProcess *process;
     QProcess *process2;
-    QProcess *wifiProcess; // New QProcess for handling Wi-Fi scan and connection
+    QProcess *process3;
+    QProcess *process4;
+    QProcess *wifiProcess;
 };
 
 #endif // SECONDWINDOW_H
