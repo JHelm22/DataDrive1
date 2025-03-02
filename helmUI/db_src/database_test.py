@@ -30,8 +30,6 @@ def gen_rand_data(flexcase='test', date=datetime.datetime.now().strftime('%Y:%m:
 try:
     db = DB()
     log = db.log
-    cursor = db.cur
-    connection = db.connection
 except Exception as err:
     print(f"couldn't create object or initialize logs: {err}")
     raise err
@@ -40,11 +38,13 @@ else:
 
     try:
         date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
-        db.insert_sensor_data(gen_rand_data(num_sensors=3, date=date))
-        db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
-        print(db.retrieve_data(date))
-        # db.retrieve_sensor_data('test', 83)
+        db.insert_sensor_data('output_directory/test.csv', {'driver': 'hurison hullswurth', 'date': date, 'conditions': 'rurney'})
 
+        # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
+        # print(db.retrieve_data(date))
+        # db.retrieve_sensor_data('test', 83)
+        db.dict_to_csv(date)
+        # parse_csv('output_directory/test.csv')
     except mariadb.Error as err:
         log.error(f"{err}")
         # db.clear_table()
@@ -52,15 +52,5 @@ else:
         # Commit the changes to the database
         log.info("Data has been uploaded to the MariaDB database.")
         # db.clear_tables()
-
-
     finally:
-        # Close the cursor and database connection
-        if cursor:
-            cursor.close()
-            log.info("cursor closed")
-        if connection:
-            connection.close()
-            log.info("connection terminated")
-
-
+        db.close_con()
