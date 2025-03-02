@@ -5,6 +5,7 @@
 #include <QMap>
 #include <QPushButton>
 #include <QProcess>
+#include <QLabel>
 #include "mainwindow.h"
 
 namespace Ui {
@@ -21,16 +22,23 @@ public:
 
 private slots:
     void on_pushButton_clicked();  // Existing slot for returning to MainWindow
-    void onApproveAndRunClicked(); // New slot for running executable
-    void onEndRunClicked();
+    void onApproveAndRunClicked(); // Slot for running an executable
+    void onEndRunClicked();        // Slot for ending the process
+    void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
 
 private:
     Ui::SecondWindow *ui;
-    MainWindow *mainWindow;  // Reference to MainWindow
-    QPushButton *approveAndRunButton;  // Button for approving and running
-    QPushButton *endRunButton;
+    MainWindow *mainWindow;
 
-    QProcess *process; //QProcess pointer for starting run
+    QPushButton *approveAndRunButton;
+    QPushButton *endRunButton;
+    QPushButton *checkNetworkButton; // New button for network check
+
+    QLabel *networkStatusLabel;  // New label to display network status
+
+    QProcess *process;
+    QProcess *process2;
+    QProcess *wifiProcess; // New QProcess for handling Wi-Fi scan and connection
 };
 
 #endif // SECONDWINDOW_H
