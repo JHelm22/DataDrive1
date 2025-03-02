@@ -122,7 +122,6 @@ class DB:
     def init_table_names(self):
         #update table names list
         self.cur.execute("SHOW TABLES")
-        dict = self.connection.database
         names = self.cur.fetchall()
         for n in names:
             n = str(n[0])
