@@ -188,7 +188,7 @@ void SecondWindow::onMergeClicked()
 void SecondWindow::onUploadClicked()
 {
     QString pythonInterpreter = "C:\\Users\\josep\\AppData\\Local\\Programs\\Python\\Python313\\python.exe";  // Adjust based on your installed Python path
-    QString scriptPath = "C:\\Users\\josep\\DataDrive\\seniordesigndatadriven\\uploadData.py";
+    QString scriptPath = "C:\\Users\\josep\\DataDrive\\seniordesigndatadriven\\uploadScript.py";
 
     process4->setProgram(pythonInterpreter);
     process4->setArguments(QStringList() << scriptPath);
