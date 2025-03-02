@@ -7,6 +7,7 @@
 #include <QProcess>
 #include <QLabel>
 #include "mainwindow.h"
+#include <QDebug>
 
 namespace Ui {
 class SecondWindow;
