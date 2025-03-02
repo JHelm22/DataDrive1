@@ -1,0 +1,8 @@
+input_directory: "C://Users//josep//DataDrive//seniordesigndatadriven//helmUI//input_directory"
+output_directory: "C://Users//josep//DataDrive//seniordesigndatadriven//helmUI//output_directory"
+
+database:
+  host: "localhost"
+  user: "your_username"
+  password: "your_password"
+  database: "your_database"

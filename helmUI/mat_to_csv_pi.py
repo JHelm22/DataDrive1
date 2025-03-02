@@ -10,7 +10,7 @@ from sqlalchemy import create_engine
 from threading import Thread
 
 # Load configuration
-with open('config.yaml', 'r') as file:
+with open('C://Users//josep//DataDrive//seniordesigndatadriven//helmUI//config.yaml', 'r') as file:
     config = yaml.safe_load(file)
 
 input_directory = config['input_directory']
@@ -63,18 +63,18 @@ def process_file(filename):
         extracted_data = extract_data(mat_data)
         df = pd.DataFrame.from_dict(extracted_data, orient='index').transpose()  # Transpose for correct format
         csv_filename = os.path.join(output_directory, f"{os.path.splitext(filename)[0]}.csv")
-        
+
         # Save DataFrame to CSV (correcting the erroneous 'tolist' call)
         df.to_csv(csv_filename, index=False)
-        
+
         logging.info(f"Saved CSV '{csv_filename}'")
         # Optional: display DataFrame head (for debugging)
         logging.info(f"Data preview:\n{df.head()}")
-        
+
         # Insert into database (currently commented out)
         # df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
         # logging.info("Inserted data into database.")
-        
+
         os.remove(mat_file_path)
         logging.info(f"Deleted original file '{mat_file_path}'.")
     except Exception as e:
