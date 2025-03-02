@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 import logging
 import datetime
 import csv
-
+from PyQt5.QtCore import QVariant
 """
 Output data format:
 
@@ -26,7 +26,7 @@ TABLE_NAMES = ['run_table', 'unit_table']
 
 NON_SENSORS = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
 
-FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU', ]
+FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU']
 
 def get_sensors(payload):
     # separate the sensors from the non sensor keys in the payload dictionary
@@ -43,6 +43,46 @@ def get_fields(payload):
     # run_num is intentionally inserted after key_strings is made
     sensor_names.insert(0, 'run_num')
     return filtered_data, key_strings, sensor_names
+
+
+def parse_csv(fp):
+    with (open(fp, mode='r', newline='', encoding='utf-8') as file):
+        reader = csv.DictReader(file)
+
+        sensors = reader.fieldnames
+        payload = [{'flexcase': str(flex)} for flex in FLEX_CASES]
+        for flexcase in payload:
+            flexcase.update({sensor: [] for sensor in sensors if sensor.__contains__(flexcase['flexcase'])})
+            flexcase.update({'off_set': []})
+
+        for row in reader:
+            #TODO check sensor name for flexcase and add it to correct dict
+            # use switch case to append to correct dict, maybe helper funct. too
+            for dictionary in payload:
+                for sensor in sensors:
+                    name = dictionary['flexcase']
+                    if sensor.__contains__(name):
+                        if row[sensor] == '':
+                            dictionary[sensor].append('NULL')
+                        else:
+                            dictionary[sensor].append(float(row[sensor]))
+                if row['rt_tout'] == '':
+                    dictionary['off_set'].append('NULL')
+                else:
+                    dictionary['off_set'].append(float(row['rt_tout']))
+
+    return payload
+
+def insert_meta_data(meta_data, payload_list):
+    #Convert QVariant to python dictionary
+    meta_data = dict(QVariant(meta_data).value())
+
+    #Update dictionary to contain meta data kv pairs
+    for payload in payload_list:
+        payload.update(meta_data)
+
+    return payload_list
+
 
 
 class DB:
@@ -82,6 +122,7 @@ class DB:
     def init_table_names(self):
         #update table names list
         self.cur.execute("SHOW TABLES")
+        dict = self.connection.database
         names = self.cur.fetchall()
         for n in names:
             n = str(n[0])
@@ -92,43 +133,48 @@ class DB:
     #Main Functions
 
     # insert dictionary of sensor data into maraidb
-    def insert_sensor_data(self, payload):
-        if payload is None:
-            self.log.error("No data was passed!!!")
+    def insert_sensor_data(self, fp, meta_data):
+
+        payload_list = parse_csv(fp)
+
+
+        if payload_list is None:
+            self.log.error("csv not found")
             return None
-        else:
-            if isinstance(payload, dict):
-                self.log.info("custom data")
+
+        insert_meta_data(meta_data, payload_list)
+
+        for payload in payload_list:
+            for x in NON_SENSORS:
+                if [payload.keys()].__contains__(x):
+                    self.log.error('payload did not contain all the required keys')
+                    return None
+
+            date = payload['date']
+            table_name = payload['flexcase']
+
+            try:
+                # payload = self.insert_into_units_table(payload)
+                #TODO get units working, uncomment line above
+
+                # if flexcase table doesn't exist create table
+                if not TABLE_NAMES.__contains__(table_name):
+                    self.create_table(payload)
+
+                self.insert_into_run_table(date)
+
+                id = self.retrieve_run_num(date)
+
+                # sensor_names also contains run_number, key_strings and filtered_data do not
+                filtered_data, key_strings, sensor_names = get_fields(payload)
+
+                self.insert_into_flexcase_table(filtered_data, id, key_strings, sensor_names, table_name)
+
+            except mariadb.Error as err:
+                self.log.error(f"Error inserting: {err}")
+
             else:
-                self.log.error("data was not a dictionary")
-                return None
-        for x in NON_SENSORS:
-            if [payload.keys()].__contains__(x):
-                self.log.error('payload did not contain all the required keys')
-                return None
-
-        date = payload['date']
-        table_name = payload['flexcase']
-        try:
-            payload = self.insert_into_units_table(payload)
-            # if flexcase table doesn't exist create table
-            if not TABLE_NAMES.__contains__(table_name):
-                self.create_table(payload)
-
-            self.insert_into_run_table(date)
-
-            id = self.retrieve_run_num(date)
-
-            # sensor_names also contains run_number, key_strings and filtered_data do not
-            filtered_data, key_strings, sensor_names = get_fields(payload)
-
-            self.insert_into_flexcase_table(filtered_data, id, key_strings, sensor_names, table_name)
-
-        except mariadb.Error as err:
-            self.log.error(f"Error inserting: {err}")
-
-        else:
-            self.log.info("Successfully inserted!!!")
+                self.log.info("Successfully inserted!!!")
 
 
     def retrieve_data(self, date):
@@ -158,9 +204,6 @@ class DB:
         payload = self.retrieve_data(date)
 
         self.log.info(f"retrieved data from {date}")
-
-        # save dictionary as csv
-        ## Convert to pandas df?
 
         csv_file = f"./retrieved_data/{date}_data.csv"
 
@@ -203,7 +246,7 @@ class DB:
             return None
         try:
             #create the table
-            self.cur.execute(f"CREATE TABLE IF NOT EXISTS {name} (run_num INT, off_set INT DEFAULT 0, PRIMARY KEY (run_num, off_set), FOREIGN KEY (run_num) REFERENCES run_table(run_num) ON DELETE CASCADE);")
+            self.cur.execute(f"CREATE TABLE IF NOT EXISTS {name} (run_num INT, off_set DOUBLE DEFAULT 0, PRIMARY KEY (run_num, off_set), FOREIGN KEY (run_num) REFERENCES run_table(run_num) ON DELETE CASCADE);")
             TABLE_NAMES.append(name)
             self.log.info("table_created")
 
@@ -265,8 +308,9 @@ class DB:
 
     def insert_into_flexcase_table(self, filtered_data, id, key_strings, sensor_names, table_name):
         for elements in zip(*filtered_data.values()):
-            elements = elements
             try:
+                if len(filtered_data.keys()) <= 1:
+                    continue
                 self.cur.execute(
                     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%s;, [id]"
                 )
@@ -296,7 +340,6 @@ class DB:
             return
 
         num_cols = len(cols)
-        # print(cols)
         len_tuple = len(payload[0])
         formated_payload = {key: None for key in cols}
         payload = list(zip(*payload))
@@ -305,7 +348,9 @@ class DB:
             formated_payload[str(cols[index])] = list(payload[index])
 
         formated_payload.update({'flexcase': table_name})
-        formated_payload.update({'units': self.get_units(cols)})
+
+        #TODO uncomment
+        # formated_payload.update({'units': self.get_units(cols)})
 
 
         return formated_payload
@@ -321,46 +366,16 @@ class DB:
 
         return self.cur.fetchall()
 
-    def parse_csv(self, fp): #TODO take in qtmap convert to python dictionary kv pairs
-        with (open(fp, mode='r', newline='', encoding='utf-8') as file):
-            reader = csv.DictReader(file)
-
-            sensors = reader.fieldnames
-            payload = [{'flexcase': str(flex)} for flex in FLEX_CASES]
-            for flexcase in payload:
-                flexcase.update({sensor: [] for sensor in sensors if sensor.__contains__(flexcase['flexcase'])})
-                flexcase.update({'off_set': []})
-            print(payload)
-
-            # {sensor: [] for sensor in sensors}
-
-
-            # print(payload)
-            num = 0
-            for row in reader:
-                #TODO check sensor name for flexcase and add it to correct dict
-                # use switch case to append to correct dict, maybe helper funct. too
-                for dictionary in payload:
-                    for sensor in sensors:
-                        name = dictionary['flexcase']
-                        if sensor.__contains__(name):
-                            if row[sensor] == '':
-                                dictionary[sensor].append('NULL')
-                            else:
-                                dictionary[sensor].append(float(row[sensor]))
-                    if row['rt_tout'] == '':
-                        dictionary['off_set'].append('NULL')
-                    else:
-                        dictionary['off_set'].append(float(row['rt_tout']))
-
-            print(payload)
-            #rename time metric column
-            # for dictionary in payload:
-            #     dictionary['off_set'] = dictionary.pop('rt_tout')
-
-
-    def upload_to_drive(self, fp, meta_data):
+    def upload_to_drive(self, fp):
         # TODO
         # take csv file (fp - csv file path) and upload it to google drive
         pass
 
+    def close_con(self):
+        # Close the cursor and database connection
+        if self.cur:
+            self.cur.close()
+            self.log.info("cursor closed")
+        if self.connection:
+            self.connection.close()
+            self.log.info("connection terminated")
