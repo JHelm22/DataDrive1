@@ -94,11 +94,13 @@ class DB:
         #connect to DB, get cursor and connection attributes
         self.__connect_db()
         self.cur = self.connection.cursor()
-
+        os.chdir(os.curdir)
+        
         #update table names
         self.init_table_names()
 
     def __init_logs(self):
+        
         # Create and configure logger
         logging.basicConfig(filename="./logs/database_script.log",
                             format='%(asctime)s %(lineno)d %(message)s',
