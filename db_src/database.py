@@ -46,6 +46,7 @@ def get_fields(payload):
 
 
 def parse_csv(fp):
+    #TODO delete .csv files after parsing
     with (open(fp, mode='r', newline='', encoding='utf-8') as file):
         reader = csv.DictReader(file)
 
@@ -94,6 +95,8 @@ class DB:
         #connect to DB, get cursor and connection attributes
         self.__connect_db()
         self.cur = self.connection.cursor()
+
+        os.chdir(os.curdir)
 
         #update table names
         self.init_table_names()
