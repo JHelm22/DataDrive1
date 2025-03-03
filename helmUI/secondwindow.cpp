@@ -41,36 +41,6 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_other->setStyleSheet("font-weight: bold; color: purple;");
     }
 
-<<<<<<< HEAD
-    // Create "Approve and Run" button
-    approveAndRunButton = new QPushButton("Approve and Run", this);
-    approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);  // Set position and size
-
-    // Connect button click to function
-    connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
-
-    // Create "End Run" button
-    endRunButton = new QPushButton("End Run", this);
-    endRunButton->setGeometry(this->width() - 220, this->height() - 60, 200, 40);  // Set position and size
-
-    // Connect button click to function
-    connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
-
-    // Create "Merge" button
-    mergeButton = new QPushButton("Merge", this);
-    mergeButton->setGeometry(this->width() - 220, this->height() - 140, 90, 40);  // Set position and size
-
-    // Connect button click to function
-    connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
-
-    // Create "Upload" button
-    uploadButton = new QPushButton("Upload", this);
-    uploadButton->setGeometry(this->width() - 110, this->height() - 140, 90, 40);  // Set position and size
-
-    // Connect button click to function
-    connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
-
-=======
     approveAndRunButton = new QPushButton("Approve and Run", this);
     approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
@@ -93,7 +63,6 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     uploadButton = new QPushButton("Upload", this);
     uploadButton->setGeometry(this->width() - 110, this->height() - 220, 90, 40);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
->>>>>>> 3ae773a3d4803c581982c34c69f7c2461dab429e
 }
 
 SecondWindow::~SecondWindow()
