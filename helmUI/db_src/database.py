@@ -75,7 +75,7 @@ def parse_csv(fp):
 
 def insert_meta_data(meta_data, payload_list):
     #Convert QVariant to python dictionary
-    meta_data = dict(QVariant(meta_data).value())
+    # meta_data = dict(QVariant(meta_data).value())
 
     #Update dictionary to contain meta data kv pairs
     for payload in payload_list:

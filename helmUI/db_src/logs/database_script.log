@@ -1,71 +1,69 @@
-2025-03-02 16:14:17,812 111 logger successfully initialized
-2025-03-02 16:14:17,843 122 connection established
-2025-03-02 16:14:17,846 37 created cursor
-2025-03-02 16:14:17,853 296 successfully inserted date into table: run_table
-2025-03-02 16:14:17,865 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:17,883 326 successfully inserted into table: Steering
-2025-03-02 16:14:17,900 326 successfully inserted into table: Steering
-2025-03-02 16:14:17,919 326 successfully inserted into table: Steering
-2025-03-02 16:14:17,941 326 successfully inserted into table: Steering
-2025-03-02 16:14:17,959 326 successfully inserted into table: Steering
-2025-03-02 16:14:17,959 178 Successfully inserted!!!
-2025-03-02 16:14:17,963 296 successfully inserted date into table: run_table
-2025-03-02 16:14:17,966 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,002 326 successfully inserted into table: Motor
-2025-03-02 16:14:18,040 326 successfully inserted into table: Motor
-2025-03-02 16:14:18,070 326 successfully inserted into table: Motor
-2025-03-02 16:14:18,107 326 successfully inserted into table: Motor
-2025-03-02 16:14:18,142 326 successfully inserted into table: Motor
-2025-03-02 16:14:18,142 178 Successfully inserted!!!
-2025-03-02 16:14:18,145 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,147 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,186 326 successfully inserted into table: IMU
-2025-03-02 16:14:18,222 326 successfully inserted into table: IMU
-2025-03-02 16:14:18,255 326 successfully inserted into table: IMU
-2025-03-02 16:14:18,285 326 successfully inserted into table: IMU
-2025-03-02 16:14:18,315 326 successfully inserted into table: IMU
-2025-03-02 16:14:18,315 178 Successfully inserted!!!
-2025-03-02 16:14:18,318 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,321 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,336 326 successfully inserted into table: Wheel
-2025-03-02 16:14:18,350 326 successfully inserted into table: Wheel
-2025-03-02 16:14:18,361 326 successfully inserted into table: Wheel
-2025-03-02 16:14:18,373 326 successfully inserted into table: Wheel
-2025-03-02 16:14:18,389 326 successfully inserted into table: Wheel
-2025-03-02 16:14:18,389 178 Successfully inserted!!!
-2025-03-02 16:14:18,393 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,396 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,406 326 successfully inserted into table: ControlPanel
-2025-03-02 16:14:18,418 326 successfully inserted into table: ControlPanel
-2025-03-02 16:14:18,428 326 successfully inserted into table: ControlPanel
-2025-03-02 16:14:18,440 326 successfully inserted into table: ControlPanel
-2025-03-02 16:14:18,450 326 successfully inserted into table: ControlPanel
-2025-03-02 16:14:18,451 178 Successfully inserted!!!
-2025-03-02 16:14:18,453 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,455 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,465 326 successfully inserted into table: Ignition
-2025-03-02 16:14:18,474 326 successfully inserted into table: Ignition
-2025-03-02 16:14:18,485 326 successfully inserted into table: Ignition
-2025-03-02 16:14:18,499 326 successfully inserted into table: Ignition
-2025-03-02 16:14:18,510 326 successfully inserted into table: Ignition
-2025-03-02 16:14:18,510 178 Successfully inserted!!!
-2025-03-02 16:14:18,514 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,516 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,526 326 successfully inserted into table: spi
-2025-03-02 16:14:18,539 326 successfully inserted into table: spi
-2025-03-02 16:14:18,549 326 successfully inserted into table: spi
-2025-03-02 16:14:18,560 326 successfully inserted into table: spi
-2025-03-02 16:14:18,569 326 successfully inserted into table: spi
-2025-03-02 16:14:18,570 178 Successfully inserted!!!
-2025-03-02 16:14:18,572 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,574 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,574 178 Successfully inserted!!!
-2025-03-02 16:14:18,577 296 successfully inserted date into table: run_table
-2025-03-02 16:14:18,579 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,579 178 Successfully inserted!!!
-2025-03-02 16:14:18,581 270 successfully retrieved run number 143 from run_table
-2025-03-02 16:14:18,653 207 retrieved data from 2025:03:02 16:14:17
-2025-03-02 16:14:18,654 230 successfully wrote to ./retrieved_data/2025:03:02 16:14:17_data.csv
-2025-03-02 16:14:18,654 53 Data has been uploaded to the MariaDB database.
-2025-03-02 16:14:18,654 379 cursor closed
-2025-03-02 16:14:18,655 382 connection terminated
+2025-03-03 12:46:36,731 111 logger successfully initialized
+2025-03-03 12:46:36,759 122 connection established
+2025-03-03 12:46:36,768 296 successfully inserted date into table: run_table
+2025-03-03 12:46:36,775 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:36,796 326 successfully inserted into table: Steering
+2025-03-03 12:46:36,815 326 successfully inserted into table: Steering
+2025-03-03 12:46:36,838 326 successfully inserted into table: Steering
+2025-03-03 12:46:36,864 326 successfully inserted into table: Steering
+2025-03-03 12:46:36,882 326 successfully inserted into table: Steering
+2025-03-03 12:46:36,883 178 Successfully inserted!!!
+2025-03-03 12:46:36,886 296 successfully inserted date into table: run_table
+2025-03-03 12:46:36,890 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:36,939 326 successfully inserted into table: Motor
+2025-03-03 12:46:36,989 326 successfully inserted into table: Motor
+2025-03-03 12:46:37,038 326 successfully inserted into table: Motor
+2025-03-03 12:46:37,088 326 successfully inserted into table: Motor
+2025-03-03 12:46:37,137 326 successfully inserted into table: Motor
+2025-03-03 12:46:37,137 178 Successfully inserted!!!
+2025-03-03 12:46:37,142 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,146 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,191 326 successfully inserted into table: IMU
+2025-03-03 12:46:37,234 326 successfully inserted into table: IMU
+2025-03-03 12:46:37,276 326 successfully inserted into table: IMU
+2025-03-03 12:46:37,317 326 successfully inserted into table: IMU
+2025-03-03 12:46:37,357 326 successfully inserted into table: IMU
+2025-03-03 12:46:37,357 178 Successfully inserted!!!
+2025-03-03 12:46:37,363 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,367 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,387 326 successfully inserted into table: Wheel
+2025-03-03 12:46:37,407 326 successfully inserted into table: Wheel
+2025-03-03 12:46:37,424 326 successfully inserted into table: Wheel
+2025-03-03 12:46:37,442 326 successfully inserted into table: Wheel
+2025-03-03 12:46:37,464 326 successfully inserted into table: Wheel
+2025-03-03 12:46:37,465 178 Successfully inserted!!!
+2025-03-03 12:46:37,468 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,472 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,490 326 successfully inserted into table: ControlPanel
+2025-03-03 12:46:37,510 326 successfully inserted into table: ControlPanel
+2025-03-03 12:46:37,524 326 successfully inserted into table: ControlPanel
+2025-03-03 12:46:37,540 326 successfully inserted into table: ControlPanel
+2025-03-03 12:46:37,554 326 successfully inserted into table: ControlPanel
+2025-03-03 12:46:37,554 178 Successfully inserted!!!
+2025-03-03 12:46:37,558 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,561 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,578 326 successfully inserted into table: Ignition
+2025-03-03 12:46:37,592 326 successfully inserted into table: Ignition
+2025-03-03 12:46:37,613 326 successfully inserted into table: Ignition
+2025-03-03 12:46:37,629 326 successfully inserted into table: Ignition
+2025-03-03 12:46:37,643 326 successfully inserted into table: Ignition
+2025-03-03 12:46:37,644 178 Successfully inserted!!!
+2025-03-03 12:46:37,648 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,652 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,668 326 successfully inserted into table: spi
+2025-03-03 12:46:37,685 326 successfully inserted into table: spi
+2025-03-03 12:46:37,703 326 successfully inserted into table: spi
+2025-03-03 12:46:37,721 326 successfully inserted into table: spi
+2025-03-03 12:46:37,738 326 successfully inserted into table: spi
+2025-03-03 12:46:37,739 178 Successfully inserted!!!
+2025-03-03 12:46:37,743 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,747 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,747 178 Successfully inserted!!!
+2025-03-03 12:46:37,751 296 successfully inserted date into table: run_table
+2025-03-03 12:46:37,754 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,754 178 Successfully inserted!!!
+2025-03-03 12:46:37,758 270 successfully retrieved run number 146 from run_table
+2025-03-03 12:46:37,861 207 retrieved data from 2025:03:06 17:03:34
+2025-03-03 12:46:37,862 230 successfully wrote to ./retrieved_data/2025:03:06 17:03:34_data.csv
+2025-03-03 12:46:37,862 379 cursor closed
+2025-03-03 12:46:37,863 382 connection terminated
