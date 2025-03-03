@@ -91,7 +91,7 @@ void SecondWindow::onMergeClicked()
 
 void SecondWindow::onUploadClicked()
 {
-    process4->start("/usr/bin/python3", QStringList() << "/home/pi/seniordesigndatadriven/uploadScript.py");
+    process4->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" << '/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv' << '{\"date: \"2025:03:07 13:19:34\", \"driver\":\"Alec and team\", \"conditions\": \"rainy\"}';
 }
 
 void SecondWindow::onCheckNetworkClicked()
