@@ -91,8 +91,26 @@ void SecondWindow::onMergeClicked()
 
 void SecondWindow::onUploadClicked()
 {
-    process4->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" << '/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv' << '{\"date: \"2025:03:07 13:19:34\", \"driver\":\"Alec and team\", \"conditions\": \"rainy\"}';
+    QMap<QString, QString> storedValues = mainWindow->getStoredValues();
+    
+    QString dateTime = storedValues["dateTime"];
+    QString driver = storedValues["driver"];
+    QString weather = storedValues["weather"];
+    QString other = storedValues["other"];
+
+    // Construct the JSON string properly
+    QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\", \"other\": \"%4\"}")
+                             .arg(dateTime)
+                             .arg(driver)
+                             .arg(weather)
+                             .arg(other);
+
+    process4->start("/usr/bin/python3", QStringList() 
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" 
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv" 
+        << jsonString);
 }
+
 
 void SecondWindow::onCheckNetworkClicked()
 {
