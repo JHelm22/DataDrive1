@@ -2,6 +2,7 @@
 #include "ui_secondwindow.h"
 #include <QProcess>
 #include <QDebug>
+#include <QFileDialog>
 #include <QRegularExpression>
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
@@ -61,22 +62,24 @@ SecondWindow::~SecondWindow()
 
 void SecondWindow::onApproveAndRunClicked()
 {
-    if (mainWindow)
-    {
-        QMap<QString, QString> storedValues = mainWindow->getStoredValues();
+    if (mainWindow) {
+        storedValues = mainWindow->getStoredValues();
         storedValues["status"] = "Approved";
         storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
-        qDebug() << "Metadata saved as QVariant: " << QVariant::fromValue(storedValues);
-        process->start("/usr/bin/gedit"); // Adjust this for your system
+        storedData = QVariant::fromValue(storedValues);
+        qDebug() << "Metadata saved as QVariant: " << storedData;
+        process->start("/usr/bin/gedit");
     }
 }
 
 void SecondWindow::onEndRunClicked()
 {
-    if (process->state() == QProcess::Running)
-    {
+    if (process->state() == QProcess::Running) {
         process->terminate();
-        if (!process->waitForFinished(3000)) process->kill();
+        if (!process->waitForFinished(3000)) {
+            process->kill();
+        }
+        qDebug() << "Process has been stopped.";
     }
     process2->start("/usr/bin/python3", QStringList() << "/home/pi/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
@@ -96,12 +99,12 @@ void SecondWindow::onCheckNetworkClicked()
     wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "list");
     if (!wifiProcess->waitForFinished()) return;
     QString output = wifiProcess->readAllStandardOutput();
-    if (output.contains("bucknell.edu", Qt::CaseInsensitive))
-    {
+    if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
         wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "connect" << "bucknell.edu");
         networkStatusLabel->setText("Connected to bucknell.edu ✅");
+    } else {
+        networkStatusLabel->setText("Network not found ❌");
     }
-    else networkStatusLabel->setText("Network not found ❌");
 }
 
 void SecondWindow::on_pushButton_clicked()
@@ -109,4 +112,3 @@ void SecondWindow::on_pushButton_clicked()
     if (mainWindow) mainWindow->show();
     this->close();
 }
-
