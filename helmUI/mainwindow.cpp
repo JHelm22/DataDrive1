@@ -42,7 +42,16 @@ void MainWindow::storeValues()
     storedValues["weather"] = ui->textEdit_weather->toPlainText();
     storedValues["other"] = ui->textEdit_other->toPlainText();
 
-    qDebug() << "Stored Values: " << storedValues;  // Debugging: Print stored values
+
+    // Convert stored values to QByteArray (binary format)
+    QByteArray binaryData;
+    QDataStream out(&binaryData, QIODevice::WriteOnly);
+    out << storedValues; // Serialize the QMap
+
+    // Display the first few bytes of the binary data
+    qDebug() << "First bytes of binary data: " << binaryData.left(10).toHex(); // Prints first 10 bytes in hex
+
+    //qDebug() << "Stored Values: " << storedValues;  // Debugging: Print stored values
 }
 
 // Function to retrieve stored values
