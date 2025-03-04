@@ -1,3 +1,31 @@
-2025-03-04 17:28:31,729 111 logger successfully initialized
-2025-03-04 17:28:31,760 122 connection established
-2025-03-04 17:28:31,771 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,782 111 logger successfully initialized
+2025-03-04 17:47:10,804 122 connection established
+2025-03-04 17:47:10,810 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,822 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:10,851 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Steering`.`other` at row 1
+2025-03-04 17:47:10,854 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,856 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:10,898 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Motor`.`other` at row 1
+2025-03-04 17:47:10,901 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,903 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:10,937 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`IMU`.`other` at row 1
+2025-03-04 17:47:10,939 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,941 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:10,966 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Wheel`.`other` at row 1
+2025-03-04 17:47:10,968 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,970 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:10,991 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`ControlPanel`.`other` at row 1
+2025-03-04 17:47:10,994 296 successfully inserted date into table: run_table
+2025-03-04 17:47:10,996 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:11,016 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Ignition`.`other` at row 1
+2025-03-04 17:47:11,018 296 successfully inserted date into table: run_table
+2025-03-04 17:47:11,021 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:11,042 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`spi`.`other` at row 1
+2025-03-04 17:47:11,045 296 successfully inserted date into table: run_table
+2025-03-04 17:47:11,049 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:11,069 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`GPS`.`other` at row 1
+2025-03-04 17:47:11,072 296 successfully inserted date into table: run_table
+2025-03-04 17:47:11,074 270 successfully retrieved run number 148 from run_table
+2025-03-04 17:47:11,094 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`MPU`.`other` at row 1
+2025-03-04 17:47:11,094 379 cursor closed
+2025-03-04 17:47:11,094 382 connection terminated
