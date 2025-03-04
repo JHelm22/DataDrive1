@@ -7,8 +7,11 @@ from database import DB
 fp = str(sys.argv[1])
 meta = sys.argv[2]
 
-for arg in sys.argv:
-    print(arg)
+#for arg in sys.argv:
+#    print(arg)
+
+meta = " ".join([arg for arg in sys.argv[2:]])
+print('meta:',meta)
 
 # fp = datetime.time.strftime()
 
