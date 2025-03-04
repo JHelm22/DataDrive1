@@ -104,10 +104,13 @@ void SecondWindow::onUploadClicked()
                              .arg(driver)
                              .arg(weather)
                              .arg(other);
+                     
 
+    qDebug() << jsonString;
+    
     process4->start("/usr/bin/python3", QStringList() 
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" 
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv" 
+        << "/helmUI/db_src/upload_script.py" 
+        << "/helmUI/db_src/output_directory/test.csv" 
         << jsonString);
 }
 
