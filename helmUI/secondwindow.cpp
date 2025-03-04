@@ -94,9 +94,18 @@ void SecondWindow::onUploadClicked()
     QMap<QString, QString> storedValues = mainWindow->getStoredValues();
     
     QString dateTime = storedValues["dateTime"];
+    
+    
+     //Convert date format
+    QDate date = QDate::fromString(dateTime, "yyyy-MM-dd");
+    QString formattedDate = date.toString("yyyy:MM:dd");
+    
     QString driver = storedValues["driver"];
     QString weather = storedValues["weather"];
     QString other = storedValues["other"];
+    
+ 
+    
 
     // Construct the JSON string properly
     QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\", \"other\": \"%4\"}")
@@ -109,8 +118,8 @@ void SecondWindow::onUploadClicked()
     qDebug() << jsonString;
     
     process4->start("/usr/bin/python3", QStringList() 
-        << "/helmUI/db_src/upload_script.py" 
-        << "/helmUI/db_src/output_directory/test.csv" 
+        << "/db_src/upload_script.py" 
+        << "/db_src/output_directory/test.csv" 
         << jsonString);
 }
 
