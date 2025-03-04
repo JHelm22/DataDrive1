@@ -23,7 +23,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_dateTime->setText("Date & Time: " + storedValues["dateTime"]);
         ui->label_driver->setText("Driver: " + storedValues["driver"]);
         ui->label_weather->setText("Weather: " + storedValues["weather"]);
-
+        //ui->label_other->setText("Other: " + storedValues["other"]);
         
         ui->label_dateTime->setStyleSheet("font-weight: bold; color: blue;");
         ui->label_driver->setStyleSheet("font-weight: bold; color: green;");
@@ -115,12 +115,12 @@ void SecondWindow::onEndRunClicked()
         }
         qDebug() << "Process has been stopped.";
     }
-    process2->start("/usr/bin/python3", QStringList() << "/home/pi/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
+    process2->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
 
 void SecondWindow::onMergeClicked()
 {
-    process3->start("/usr/bin/python3", QStringList() << "/home/pi/seniordesigndatadriven/helmUI/merge.py");
+    process3->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/merge.py");
 }
 
 
