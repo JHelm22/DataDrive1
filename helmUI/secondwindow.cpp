@@ -57,20 +57,54 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
 SecondWindow::~SecondWindow()
 {
+    if (process) {
+        process->terminate();
+        process->waitForFinished(3000);
+        delete process;
+    }
+    if (process2) {
+        process2->terminate();
+        process2->waitForFinished(3000);
+        delete process2;
+    }
+    if (process3) {
+        process3->terminate();
+        process3->waitForFinished(3000);
+        delete process3;
+    }
+    if (process4) {
+        process4->terminate();
+        process4->waitForFinished(3000);
+        delete process4;
+    }
+    if (wifiProcess) {
+        wifiProcess->terminate();
+        wifiProcess->waitForFinished(3000);
+        delete wifiProcess;
+    }
+
     delete ui;
 }
+
 
 void SecondWindow::onApproveAndRunClicked()
 {
     if (mainWindow) {
         storedValues = mainWindow->getStoredValues();
         storedValues["status"] = "Approved";
-        storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
+        storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy:MM:dd HH:mm:ss"); // Correct format
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
+
         process->start("/usr/bin/gedit");
+        if (!process->waitForFinished()) {
+            qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
+        } else {
+            qDebug() << "Process finished successfully. Return code:" << process->exitCode();
+        }
     }
 }
+
 
 void SecondWindow::onEndRunClicked()
 {
@@ -89,39 +123,41 @@ void SecondWindow::onMergeClicked()
     process3->start("/usr/bin/python3", QStringList() << "/home/pi/seniordesigndatadriven/helmUI/merge.py");
 }
 
+
 void SecondWindow::onUploadClicked()
 {
     QMap<QString, QString> storedValues = mainWindow->getStoredValues();
-    
     QString dateTime = storedValues["dateTime"];
-    
-    
-     //Convert date format
-    QDate date = QDate::fromString(dateTime, "yyyy-MM-dd");
-    QString formattedDate = date.toString("yyyy:MM:dd");
-    
+
+    // Convert existing datetime to required format
+    QDateTime dateTimeObj = QDateTime::fromString(dateTime, "yyyy-MM-dd HH:mm:ss");
+    QString formattedDateTime = dateTimeObj.toString("yyyy:MM:dd HH:mm:ss");
+
     QString driver = storedValues["driver"];
     QString weather = storedValues["weather"];
     QString other = storedValues["other"];
-    
- 
-    
 
-    // Construct the JSON string properly
+    // Construct JSON string
     QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\", \"other\": \"%4\"}")
-                             .arg(dateTime)
-                             .arg(driver)
-                             .arg(weather)
-                             .arg(other);
-                     
+                                .arg(formattedDateTime)  
+                                .arg(driver)
+                                .arg(weather)
+                                .arg(other);
 
-    qDebug() << jsonString;
-    
+    qDebug() << "Uploading data:" << jsonString;
+
     process4->start("/usr/bin/python3", QStringList() 
-        << "/db_src/upload_script.py" 
-        << "/db_src/output_directory/test.csv" 
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" 
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv" 
         << jsonString);
+
+    if (!process4->waitForFinished()) {
+        qDebug() << "Upload script failed. Return code:" << process4->exitCode();
+    } else {
+        qDebug() << "Upload script executed successfully. Return code:" << process4->exitCode();
+    }
 }
+
 
 
 void SecondWindow::onCheckNetworkClicked()
