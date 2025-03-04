@@ -23,12 +23,12 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_dateTime->setText("Date & Time: " + storedValues["dateTime"]);
         ui->label_driver->setText("Driver: " + storedValues["driver"]);
         ui->label_weather->setText("Weather: " + storedValues["weather"]);
-        ui->label_other->setText("Other: " + storedValues["other"]);
+
         
         ui->label_dateTime->setStyleSheet("font-weight: bold; color: blue;");
         ui->label_driver->setStyleSheet("font-weight: bold; color: green;");
         ui->label_weather->setStyleSheet("font-weight: bold; color: red;");
-        ui->label_other->setStyleSheet("font-weight: bold; color: purple;");
+
     }
 
     approveAndRunButton = new QPushButton("Approve and Run", this);
@@ -135,14 +135,14 @@ void SecondWindow::onUploadClicked()
 
     QString driver = storedValues["driver"];
     QString weather = storedValues["weather"];
-    QString other = storedValues["other"];
+
 
     // Construct JSON string
-    QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\", \"other\": \"%4\"}")
+    QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\"}")
                                 .arg(formattedDateTime)  
                                 .arg(driver)
-                                .arg(weather)
-                                .arg(other);
+                                .arg(weather);
+
 
     qDebug() << "Uploading data:" << jsonString;
 
