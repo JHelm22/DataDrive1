@@ -153,6 +153,8 @@ void SecondWindow::onUploadClicked()
 
     if (!process4->waitForFinished()) {
         qDebug() << "Upload script failed. Return code:" << process4->exitCode();
+        qDebug() << "Standard Output:" << process4->readAllStandardOutput();
+        qDebug() << "Standard Error:" << process4->readAllStandardError();
     } else {
         qDebug() << "Upload script executed successfully. Return code:" << process4->exitCode();
     }
