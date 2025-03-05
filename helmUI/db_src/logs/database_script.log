@@ -1,31 +1,66 @@
-2025-03-04 17:47:10,782 111 logger successfully initialized
-2025-03-04 17:47:10,804 122 connection established
-2025-03-04 17:47:10,810 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,822 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:10,851 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Steering`.`other` at row 1
-2025-03-04 17:47:10,854 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,856 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:10,898 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Motor`.`other` at row 1
-2025-03-04 17:47:10,901 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,903 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:10,937 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`IMU`.`other` at row 1
-2025-03-04 17:47:10,939 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,941 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:10,966 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Wheel`.`other` at row 1
-2025-03-04 17:47:10,968 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,970 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:10,991 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`ControlPanel`.`other` at row 1
-2025-03-04 17:47:10,994 296 successfully inserted date into table: run_table
-2025-03-04 17:47:10,996 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:11,016 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`Ignition`.`other` at row 1
-2025-03-04 17:47:11,018 296 successfully inserted date into table: run_table
-2025-03-04 17:47:11,021 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:11,042 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`spi`.`other` at row 1
-2025-03-04 17:47:11,045 296 successfully inserted date into table: run_table
-2025-03-04 17:47:11,049 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:11,069 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`GPS`.`other` at row 1
-2025-03-04 17:47:11,072 296 successfully inserted date into table: run_table
-2025-03-04 17:47:11,074 270 successfully retrieved run number 148 from run_table
-2025-03-04 17:47:11,094 175 Error inserting: Incorrect double value: 'c' for column `datadrive`.`MPU`.`other` at row 1
-2025-03-04 17:47:11,094 379 cursor closed
-2025-03-04 17:47:11,094 382 connection terminated
+2025-03-05 12:35:28,847 111 logger successfully initialized
+2025-03-05 12:35:28,870 122 connection established
+2025-03-05 12:35:28,876 296 successfully inserted date into table: run_table
+2025-03-05 12:35:28,894 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:28,908 326 successfully inserted into table: Steering
+2025-03-05 12:35:28,923 326 successfully inserted into table: Steering
+2025-03-05 12:35:28,935 326 successfully inserted into table: Steering
+2025-03-05 12:35:28,948 326 successfully inserted into table: Steering
+2025-03-05 12:35:28,960 326 successfully inserted into table: Steering
+2025-03-05 12:35:28,960 178 Successfully inserted!!!
+2025-03-05 12:35:28,963 296 successfully inserted date into table: run_table
+2025-03-05 12:35:28,965 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,000 326 successfully inserted into table: Motor
+2025-03-05 12:35:29,032 326 successfully inserted into table: Motor
+2025-03-05 12:35:29,062 326 successfully inserted into table: Motor
+2025-03-05 12:35:29,097 326 successfully inserted into table: Motor
+2025-03-05 12:35:29,130 326 successfully inserted into table: Motor
+2025-03-05 12:35:29,130 178 Successfully inserted!!!
+2025-03-05 12:35:29,132 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,135 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,159 326 successfully inserted into table: IMU
+2025-03-05 12:35:29,182 326 successfully inserted into table: IMU
+2025-03-05 12:35:29,209 326 successfully inserted into table: IMU
+2025-03-05 12:35:29,234 326 successfully inserted into table: IMU
+2025-03-05 12:35:29,257 326 successfully inserted into table: IMU
+2025-03-05 12:35:29,257 178 Successfully inserted!!!
+2025-03-05 12:35:29,259 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,262 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,273 326 successfully inserted into table: Wheel
+2025-03-05 12:35:29,285 326 successfully inserted into table: Wheel
+2025-03-05 12:35:29,298 326 successfully inserted into table: Wheel
+2025-03-05 12:35:29,312 326 successfully inserted into table: Wheel
+2025-03-05 12:35:29,325 326 successfully inserted into table: Wheel
+2025-03-05 12:35:29,325 178 Successfully inserted!!!
+2025-03-05 12:35:29,327 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,329 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,339 326 successfully inserted into table: ControlPanel
+2025-03-05 12:35:29,349 326 successfully inserted into table: ControlPanel
+2025-03-05 12:35:29,358 326 successfully inserted into table: ControlPanel
+2025-03-05 12:35:29,368 326 successfully inserted into table: ControlPanel
+2025-03-05 12:35:29,377 326 successfully inserted into table: ControlPanel
+2025-03-05 12:35:29,378 178 Successfully inserted!!!
+2025-03-05 12:35:29,380 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,382 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,391 326 successfully inserted into table: Ignition
+2025-03-05 12:35:29,401 326 successfully inserted into table: Ignition
+2025-03-05 12:35:29,413 326 successfully inserted into table: Ignition
+2025-03-05 12:35:29,423 326 successfully inserted into table: Ignition
+2025-03-05 12:35:29,434 326 successfully inserted into table: Ignition
+2025-03-05 12:35:29,434 178 Successfully inserted!!!
+2025-03-05 12:35:29,437 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,439 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,448 326 successfully inserted into table: spi
+2025-03-05 12:35:29,459 326 successfully inserted into table: spi
+2025-03-05 12:35:29,469 326 successfully inserted into table: spi
+2025-03-05 12:35:29,478 326 successfully inserted into table: spi
+2025-03-05 12:35:29,488 326 successfully inserted into table: spi
+2025-03-05 12:35:29,488 178 Successfully inserted!!!
+2025-03-05 12:35:29,490 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,492 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,493 178 Successfully inserted!!!
+2025-03-05 12:35:29,495 296 successfully inserted date into table: run_table
+2025-03-05 12:35:29,497 270 successfully retrieved run number 149 from run_table
+2025-03-05 12:35:29,497 178 Successfully inserted!!!
+2025-03-05 12:35:29,498 379 cursor closed
+2025-03-05 12:35:29,498 382 connection terminated
