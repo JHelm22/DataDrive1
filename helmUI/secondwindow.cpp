@@ -50,7 +50,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mergeButton->setGeometry(this->width() - 220, this->height() - 220, 90, 40);
     connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     
-    uploadButton = new QPushButton("Upload", this);
+    uploadButton = new QPushButton("Database Upload", this);
     uploadButton->setGeometry(this->width() - 110, this->height() - 220, 90, 40);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
