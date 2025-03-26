@@ -95,7 +95,7 @@ SecondWindow::~SecondWindow()
 
 void SecondWindow::onDriveUploadClicked()
 {
-    QString scriptPath = "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/drive_upload.py";
+    QString scriptPath = "/home/aws022/DataDrive/seniordesigndatadriven/google_drive_upload/upload.py";
 
     QStringList arguments;
     // Add any arguments your script requires here
