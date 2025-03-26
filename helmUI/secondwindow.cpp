@@ -14,6 +14,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     , process3(new QProcess(this))
     , process4(new QProcess(this))
     , wifiProcess(new QProcess(this))
+
 {
     ui->setupUi(this);
 
@@ -56,7 +57,9 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     
     driveUploadButton = new QPushButton("Drive upload", this);
     driveUploadButton->setGeometry(this->width() - 80, this->height() - 150, 90, 40);
-    connect(driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+    connect(driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
+
+
 }
 
 SecondWindow::~SecondWindow()
@@ -88,6 +91,25 @@ SecondWindow::~SecondWindow()
     }
 
     delete ui;
+}
+
+void SecondWindow::onDriveUploadClicked()
+{
+    QString scriptPath = "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/drive_upload.py";
+
+    QStringList arguments;
+    // Add any arguments your script requires here
+    // Example: arguments << "arg1" << "arg2";
+
+    process4->start("/usr/bin/python3", QStringList() << scriptPath << arguments);
+
+    if (!process4->waitForFinished()) {
+        qDebug() << "Drive upload failed. Return code:" << process4->exitCode();
+        qDebug() << "Standard Output:" << process4->readAllStandardOutput();
+        qDebug() << "Standard Error:" << process4->readAllStandardError();
+    } else {
+        qDebug() << "Drive upload script executed successfully. Return code:" << process4->exitCode();
+    }
 }
 
 
