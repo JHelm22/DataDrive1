@@ -53,6 +53,10 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     uploadButton = new QPushButton("Database Upload", this);
     uploadButton->setGeometry(this->width() - 110, this->height() - 220, 90, 40);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+    
+    driveUploadButton = new QPushButton("Drive upload", this);
+    driveUploadButton->setGeometry(this->width() - 80, this->height() - 150, 90, 40);
+    connect(driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
 
 SecondWindow::~SecondWindow()
