@@ -28,6 +28,8 @@ NON_SENSORS = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
 
 FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU']
 
+KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
+
 def get_sensors(payload):
     # separate the sensors from the non sensor keys in the payload dictionary
     keys = payload.keys()
@@ -144,11 +146,11 @@ class DB:
             self.log.error("csv not found")
             return None
 
-        insert_meta_data(meta_data, payload_list)
+        payload_list = insert_meta_data(meta_data, payload_list)
 
         for payload in payload_list:
             for x in NON_SENSORS:
-                if [payload.keys()].__contains__(x):
+                if [payload.keys()].__contains__(x): #TODO review this
                     self.log.error('payload did not contain all the required keys')
                     return None
 
@@ -167,10 +169,14 @@ class DB:
 
                 id = self.retrieve_run_num(date)
 
+                self.insert_meta_data(id, meta_data)
+
                 # sensor_names also contains run_number, key_strings and filtered_data do not
                 filtered_data, key_strings, sensor_names = get_fields(payload)
 
                 self.insert_into_flexcase_table(filtered_data, id, key_strings, sensor_names, table_name)
+
+                self.set_KPIs(id)
 
             except mariadb.Error as err:
                 self.log.error(f"Error inserting: {err}")
@@ -294,7 +300,14 @@ class DB:
             f"INSERT INTO {TABLE_NAMES[0]} (run_id) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[0]} WHERE run_id = %s);",
             (date, date)
         )
+
         self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
+
+    def insert_meta_data(self, id, meta_data):
+        driver = meta_data['driver']
+        conditions = meta_data['conditions']
+
+        self.cur.execute(f"UPDATE {TABLE_NAMES[0]} SET conditions = %s, driver = %s WHERE run_num = %s;", (conditions, driver, id))
 
     def insert_into_units_table(self, payload):
         units_list = payload.pop('units')
@@ -325,6 +338,19 @@ class DB:
                     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id]
                 )
                 self.log.info(f"successfully inserted into table: {table_name}")
+
+    def set_KPIs(self, id):
+
+        try:
+            for sensor, table in KPI_SENSORS:
+                self.log.info(f'calculating max and avg {sensor} for run_num {id}')
+                self.cur.execute(f"""UPDATE run_table SET
+                max_{sensor} = (SELECT MAX(ABS({sensor})) FROM {table} WHERE run_num = {id}),
+                avg_{sensor} = (SELECT AVG(ABS({sensor})) FROM {table} WHERE run_num = {id})
+                WHERE run_num = {id};""")
+
+        except mariadb.Error as err:
+            self.log.error(f"couldn't calculate max or avg: {err}")
 
     def retrieve_run_dates(self):
         self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")
@@ -368,11 +394,6 @@ class DB:
 
         return self.cur.fetchall()
 
-    def upload_to_drive(self, fp):
-        # TODO
-        # take csv file (fp - csv file path) and upload it to google drive
-        pass
-
     def close_con(self):
         # Close the cursor and database connection
         if self.cur:
@@ -381,3 +402,4 @@ class DB:
         if self.connection:
             self.connection.close()
             self.log.info("connection terminated")
+
