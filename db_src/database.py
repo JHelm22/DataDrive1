@@ -189,16 +189,22 @@ class DB:
         try:
             run_number = self.retrieve_run_num(date)
 
-            data_dictionaries_list = []
+            data_dictionary = {}
+            run_num = []
+            off_set = []
 
             for table in TABLE_NAMES:
                 if table == 'run_table' or table == 'unit_table':
                     continue
                 if data := self.retrieve_sensor_data(table, run_number):
-                    data_dictionaries_list.append(data)
+                    # data_dictionaries_list.append(data)
+                    run_num = data.pop('run_num', None)
+                    off_set = data.pop('off_set', None)
+                    data_dictionary.update(data)
 
+            data_dictionary.update({'run_num': run_num, 'off_set': off_set})
 
-            return data_dictionaries_list
+            return data_dictionary
 
 
         except mariadb.Error as err:
@@ -218,12 +224,7 @@ class DB:
         # Writing to CSV file
         with open(csv_file, mode="w", newline="") as file:
             # Define the fieldnames (column names)
-            fieldnames = []
-
-            for flexcase in payload:
-                for key in flexcase.keys():
-                    if key not in fieldnames:
-                       fieldnames.append(key)
+            fieldnames = list(payload.keys())
 
             # Create a DictWriter object
             writer = csv.DictWriter(file, fieldnames=fieldnames)
@@ -231,8 +232,13 @@ class DB:
             # Write the header row
             writer.writeheader()
 
+            # Transpose: convert list of columns → list of rows
+            rows = zip(*[payload[key] for key in fieldnames])
+
             # Write data rows
-            writer.writerows(payload)
+            for row_values in rows:
+                row_dict = dict(zip(fieldnames, row_values))
+                writer.writerow(row_dict)
 
             self.log.info(f"successfully wrote to {csv_file}")
 
@@ -375,7 +381,7 @@ class DB:
 
             formated_payload[str(cols[index])] = list(payload[index])
 
-        formated_payload.update({'flexcase': table_name})
+        # formated_payload.update({'flexcase': table_name})
 
         #TODO uncomment
         # formated_payload.update({'units': self.get_units(cols)})
