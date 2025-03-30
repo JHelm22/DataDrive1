@@ -37,20 +37,21 @@ else:
     log.info("created cursor")
 
     try:
-        date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
-        db.insert_sensor_data('output_directory/test.csv', {'driver': 'hurison hullswurth', 'date': date, 'conditions': 'rurney'})
+        # date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
+        # db.insert_sensor_data('output_directory/test.csv', {'driver': 'hurison hullswurth', 'date': date, 'conditions': 'rurney'})
 
         # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
         # print(db.retrieve_data(date))
         # db.retrieve_sensor_data('test', 83)
-        db.dict_to_csv(date)
+        # db.dict_to_csv(date)
         # parse_csv('output_directory/test.csv')
+        print(db.filter_KPIs(1,4, driver='hurison hullswurth', weather="rurney"))
     except mariadb.Error as err:
         log.error(f"{err}")
         # db.clear_table()
-    else:
+    # else:
         # Commit the changes to the database
-        log.info("Data has been uploaded to the MariaDB database.")
+        # log.info("Data has been uploaded to the MariaDB database.")
         # db.clear_tables()
     finally:
         db.close_con()

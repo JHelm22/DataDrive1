@@ -1,3 +1,5 @@
+from enum import EnumType
+
 import mariadb
 
 import os
@@ -6,6 +8,7 @@ import logging
 import datetime
 import csv
 from PyQt5.QtCore import QVariant
+
 """
 Output data format:
 
@@ -244,9 +247,6 @@ class DB:
 
         return csv_file
 
-        #TODO format CSV, for the moment we will just implement the functionality
-
-
 
 ##################################################################
     #Helper Functions
@@ -357,6 +357,69 @@ class DB:
 
         except mariadb.Error as err:
             self.log.error(f"couldn't calculate max or avg: {err}")
+
+    def filter_KPIs(
+            self,
+            max_rt_IMUaY_thresh=None,
+            max_GPS_HorSpd_thresh=None,
+            avg_rt_IMUaY_min=None,
+            avg_rt_IMUaY_max=None,
+            avg_GPS_HorSpd_min=None,
+            avg_GPS_HorSpd_max=None,
+            driver=None,
+            weather=None
+    ):
+        try:
+            base_query = "SELECT run_num FROM run_table"
+            conditions = []
+            params = []
+
+            # Dynamically add conditions
+            if weather is not None:
+                conditions.append("conditions = %s")
+                params.append(weather)
+
+            if driver is not None:
+                conditions.append("driver = %s")
+                params.append(driver)
+
+            if max_rt_IMUaY_thresh is not None:
+                conditions.append("max_rt_IMUaY < %s")
+                params.append(max_rt_IMUaY_thresh)
+
+            if max_GPS_HorSpd_thresh is not None:
+                conditions.append("max_GPS_HorSpd < %s")
+                params.append(max_GPS_HorSpd_thresh)
+
+            if avg_rt_IMUaY_min is not None:
+                conditions.append("avg_rt_IMUaY >= %s")
+                params.append(avg_rt_IMUaY_min)
+
+            if avg_rt_IMUaY_max is not None:
+                conditions.append("avg_rt_IMUaY <= %s")
+                params.append(avg_rt_IMUaY_max)
+
+            if avg_GPS_HorSpd_min is not None:
+                conditions.append("avg_GPS_HorSpd >= %s")
+                params.append(avg_GPS_HorSpd_min)
+
+            if avg_GPS_HorSpd_max is not None:
+                conditions.append("avg_GPS_HorSpd <= %s")
+                params.append(avg_GPS_HorSpd_max)
+
+            # Combine the query
+            if conditions:
+                query = base_query + " WHERE " + " AND ".join(conditions)
+            else:
+                query = base_query  # No filters applied
+
+            # Execute the query
+            self.cur.execute(query, params)
+            return self.cur.fetchall()
+
+        except mariadb.Error as err:
+            self.log.error(err)
+            return None
 
     def retrieve_run_dates(self):
         self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")
