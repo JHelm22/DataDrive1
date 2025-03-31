@@ -10,15 +10,26 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Resize the window to approximately half its original size
-    resize(600, 400);  // Adjust these values as needed for your layout
+    // Resize the main window
+    resize(600, 400);
+
+    // Create a scroll area and set it as the central widget
+    QScrollArea *scrollArea = new QScrollArea(this);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+    // Set the existing central widget (from .ui) as the scroll area’s content
+    QWidget *contentWidget = this->centralWidget();
+    this->setCentralWidget(scrollArea);
+    scrollArea->setWidget(contentWidget);
 
     // Resize input boxes
     ui->textEdit_driver->setFixedHeight(60);
     ui->textEdit_weather->setFixedHeight(60);
     ui->textEdit_other->setFixedHeight(60);
 
-    // Add scrollbars as needed
+    // Add scrollbars to QTextEdits
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
@@ -29,10 +40,10 @@ MainWindow::MainWindow(QWidget *parent)
     // Set initial date and time
     updateDateTime();
 
-    // Timer to update the date/time every second
+    // Start a timer to update every second
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);  // Update every 1 second
+    timer->start(1000);
 }
 
 
