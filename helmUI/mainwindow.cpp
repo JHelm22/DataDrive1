@@ -6,46 +6,40 @@
 
 
 
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
-    // Set fixed size to fit within 1024x600
-    this->setFixedSize(1000, 580);  // Small margin for system bars
+    this->setFixedSize(1000, 580); // Fit small screen
 
-    // Wrap central widget in a scroll area
-    QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setWidgetResizable(true);
-    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    // Create content widget that will be scrolled
+    QWidget *contentWidget = ui->centralwidget; // or create a new one if needed
+    contentWidget->setFixedSize(1200, 800); // Simulated large content
 
-    QWidget *contentWidget = this->centralWidget();
-    this->setCentralWidget(scrollArea);
-    scrollArea->setWidget(contentWidget);
+    // Create scrollbars
+    QScrollBar *vScrollBar = new QScrollBar(Qt::Vertical, this);
+    QScrollBar *hScrollBar = new QScrollBar(Qt::Horizontal, this);
 
-    // Resize input boxes to be compact
-    ui->textEdit_driver->setFixedHeight(60);
-    ui->textEdit_weather->setFixedHeight(60);
-    ui->textEdit_other->setFixedHeight(60);
+    // Position scrollbars
+    vScrollBar->setGeometry(width() - 20, 0, 20, height() - 20);  // right edge
+    hScrollBar->setGeometry(0, height() - 20, width() - 20, 20);  // bottom edge
 
-    // Scrollbars for each QTextEdit
-    ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    // Connect scrollbars to move the content
+    connect(vScrollBar, &QScrollBar::valueChanged, this, [=](int value) {
+        contentWidget->move(contentWidget->x(), -value);
+    });
 
-    ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    connect(hScrollBar, &QScrollBar::valueChanged, this, [=](int value) {
+        contentWidget->move(-value, contentWidget->y());
+    });
 
-    // Date/time setup
-    updateDateTime();
-    QTimer *timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);
+    // Set scrollbar ranges
+    vScrollBar->setRange(0, contentWidget->height() - this->height() + 20);
+    hScrollBar->setRange(0, contentWidget->width() - this->width() + 20);
 }
+
 
 
 
