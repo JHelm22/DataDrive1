@@ -3,10 +3,7 @@
 #include "secondwindow.h"
 #include <QDateTime>
 #include <QTimer>
-#include <QScrollBar>
-
-
-
+#include <QScrollArea>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -14,36 +11,41 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    this->setFixedSize(1000, 580); // Fit small screen
+    // Set window size for 1024x600 screen
+    this->setFixedSize(1000, 580);
 
-    // Create content widget that will be scrolled
-    QWidget *contentWidget = ui->centralwidget; // or create a new one if needed
-    contentWidget->setFixedSize(1200, 800); // Simulated large content
+    // Create a scroll area to hold the central widget
+    QScrollArea *scrollArea = new QScrollArea(this);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    // Create scrollbars
-    QScrollBar *vScrollBar = new QScrollBar(Qt::Vertical, this);
-    QScrollBar *hScrollBar = new QScrollBar(Qt::Horizontal, this);
+    // Save the central widget from UI and reassign it into the scroll area
+    QWidget *contentWidget = this->centralWidget();
+    this->setCentralWidget(scrollArea);
+    scrollArea->setWidget(contentWidget);
 
-    // Position scrollbars
-    vScrollBar->setGeometry(width() - 20, 0, 20, height() - 20);  // right edge
-    hScrollBar->setGeometry(0, height() - 20, width() - 20, 20);  // bottom edge
+    // Resize input boxes
+    ui->textEdit_driver->setFixedHeight(60);
+    ui->textEdit_weather->setFixedHeight(60);
+    ui->textEdit_other->setFixedHeight(60);
 
-    // Connect scrollbars to move the content
-    connect(vScrollBar, &QScrollBar::valueChanged, this, [=](int value) {
-        contentWidget->move(contentWidget->x(), -value);
-    });
+    // Add scrollbars to individual QTextEdits
+    ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    connect(hScrollBar, &QScrollBar::valueChanged, this, [=](int value) {
-        contentWidget->move(-value, contentWidget->y());
-    });
+    ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    // Set scrollbar ranges
-    vScrollBar->setRange(0, contentWidget->height() - this->height() + 20);
-    hScrollBar->setRange(0, contentWidget->width() - this->width() + 20);
+    // Set and update current date/time
+    updateDateTime();
+
+    QTimer *timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
+    timer->start(1000);
 }
-
-
-
 
 MainWindow::~MainWindow()
 {
@@ -54,30 +56,22 @@ MainWindow::~MainWindow()
 void MainWindow::updateDateTime()
 {
     QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
-
-    // Update QTextEdit with current date and time
     ui->lineEdit_dateTime->setPlainText(currentDateTime);
 }
 
 // Function to store user input values
 void MainWindow::storeValues()
 {
-    // Retrieve text from QTextEdit widgets using toPlainText()
-    storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();   // Use toPlainText() for QTextEdit
+    storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();
     storedValues["driver"] = ui->textEdit_driver->toPlainText();
     storedValues["weather"] = ui->textEdit_weather->toPlainText();
     storedValues["other"] = ui->textEdit_other->toPlainText();
 
-
-    // Convert stored values to QByteArray (binary format)
     QByteArray binaryData;
     QDataStream out(&binaryData, QIODevice::WriteOnly);
-    out << storedValues; // Serialize the QMap
+    out << storedValues;
 
-    // Display the first few bytes of the binary data
-    qDebug() << "First bytes of binary data: " << binaryData.left(10).toHex(); // Prints first 10 bytes in hex
-
-    //qDebug() << "Stored Values: " << storedValues;  // Debugging: Print stored values
+    qDebug() << "First bytes of binary data: " << binaryData.left(10).toHex();
 }
 
 // Function to retrieve stored values
@@ -89,15 +83,12 @@ QMap<QString, QString> MainWindow::getStoredValues() const
 // Open SecondWindow when button is clicked
 void MainWindow::on_pushButton_clicked()
 {
-    storeValues();  // Save values before opening SecondWindow
+    storeValues();
+    this->hide();
 
-    this->hide();  // Hide the current MainWindow
-
-    // Pass MainWindow reference to SecondWindow
     SecondWindow *secWind = new SecondWindow(this);
     secWind->setModal(true);
     secWind->exec();
 
-    // Show MainWindow again after SecondWindow closes
     this->show();
 }
