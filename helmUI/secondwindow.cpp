@@ -18,12 +18,11 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     ui->setupUi(this);
     this->setFixedSize(1000, 580);  // Fit small screens
 
-    // Create scroll area and content widget
-    QScrollArea *scrollArea = new QScrollArea(this);
+    // Create scroll content
     QWidget *scrollContent = new QWidget();
     QVBoxLayout *mainLayout = new QVBoxLayout(scrollContent);
 
-    // Stored values from MainWindow
+    // Use stored values from MainWindow
     if (mainWindow) {
         auto values = mainWindow->getStoredValues();
         QLabel *labelDateTime = new QLabel("Date & Time: " + values["dateTime"]);
@@ -65,18 +64,25 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mainLayout->addStretch();
     mainLayout->addLayout(buttonRow);
 
+    // Wrap in scroll area (do not setLayout on QDialog directly!)
+    QScrollArea *scrollArea = new QScrollArea(this);
     scrollArea->setWidgetResizable(true);
     scrollArea->setWidget(scrollContent);
+    scrollArea->setGeometry(0, 0, this->width(), this->height());
 
-    // Add scrollArea to dialog's layout
-    QVBoxLayout *dialogLayout = new QVBoxLayout(this);
-    dialogLayout->addWidget(scrollArea);
-    this->setLayout(dialogLayout);
+    // NO setLayout(this) — avoids crashing
+    // ScrollArea becomes the child, positioned manually or via .ui placeholder
 
-    // Connect buttons
+    // Connect signals
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+}
+
+SecondWindow::~SecondWindow()
+{
+    // Qt handles cleanup for QProcess, no need to delete manually
+    delete ui;  // Standard Qt cleanup
 }
