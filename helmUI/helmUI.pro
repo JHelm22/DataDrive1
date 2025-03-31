@@ -22,27 +22,13 @@ HEADERS += mainwindow.h \
            secondwindow.h \
            ui_mainwindow.h \
            ui_secondwindow.h \
-           build/ui_mainwindow.h \
-           build/ui_secondwindow.h \
-           helmNewFeatures/mainwindow.h \
-           helmNewFeatures/secondwindow.h \
-           move/mainwindow.h \
-           move/secondwindow.h
 FORMS += mainwindow.ui \
          secondwindow.ui \
-         helmNewFeatures/mainwindow.ui \
-         helmNewFeatures/secondwindow.ui \
-         move/mainwindow.ui \
-         move/secondwindow.ui
+
 SOURCES += main.cpp \
            mainwindow.cpp \
            secondwindow.cpp \
            test_sql.cpp \
-           helmNewFeatures/mainwindow.cpp \
-           helmNewFeatures/secondwindow.cpp \
-           move/main.cpp \
-           move/mainwindow.cpp \
-           move/secondwindow.cpp \
            build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp \
            build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp \
            build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx
