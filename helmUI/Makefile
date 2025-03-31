@@ -380,9 +380,9 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -O2 -Wall -W -dM -E -o moc_predefs.h /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
+compiler_moc_header_make_all: moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
+	-$(DEL_FILE) moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
 moc_mainwindow.cpp: mainwindow.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
@@ -404,6 +404,17 @@ moc_secondwindow.cpp: helmNewFeatures/mainwindow.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include helmNewFeatures/secondwindow.h -o moc_secondwindow.cpp
+
+moc_mainwindow.cpp: move/mainwindow.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include move/mainwindow.h -o moc_mainwindow.cpp
+
+moc_secondwindow.cpp: move/mainwindow.h \
+		move/secondwindow.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include move/secondwindow.h -o moc_secondwindow.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -445,13 +456,17 @@ secondwindow.o: helmNewFeatures/secondwindow.cpp helmNewFeatures/secondwindow.h 
 		ui_secondwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o helmNewFeatures/secondwindow.cpp
 
-main.o: move/main.cpp 
+main.o: move/main.cpp move/mainwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o move/main.cpp
 
-mainwindow.o: move/mainwindow.cpp 
+mainwindow.o: move/mainwindow.cpp move/mainwindow.h \
+		ui_mainwindow.h \
+		move/secondwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o move/mainwindow.cpp
 
-secondwindow.o: move/secondwindow.cpp 
+secondwindow.o: move/secondwindow.cpp move/secondwindow.h \
+		move/mainwindow.h \
+		ui_secondwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o move/secondwindow.cpp
 
 CMakeCXXCompilerId.o: build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp 
