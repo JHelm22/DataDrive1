@@ -10,6 +10,21 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // Set fixed height for text edits
+    ui->textEdit_driver->setFixedHeight(60);
+    ui->textEdit_weather->setFixedHeight(60);
+    ui->textEdit_other->setFixedHeight(60);
+
+    // Enable scrollbars as needed
+    ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+    ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+
     // Set initial date and time
     updateDateTime();
 
