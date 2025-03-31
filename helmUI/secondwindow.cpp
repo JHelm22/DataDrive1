@@ -32,7 +32,26 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     }
 
     approveAndRunButton = new QPushButton("Approve and Run", this);
-    approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);
+    //approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);
+
+    //Resize window
+    int buttonWidth = 200;
+    int buttonHeight = 40;
+    int marginRight = 20;
+    int bottomStart = 300;
+
+    approveAndRunButton->setGeometry(600 - buttonWidth - marginRight, bottomStart, buttonWidth, buttonHeight);
+    endRunButton->setGeometry(600 - buttonWidth - marginRight, bottomStart + 40, buttonWidth, buttonHeight);
+    checkNetworkButton->setGeometry(600 - buttonWidth - marginRight, bottomStart - 40, buttonWidth, buttonHeight);
+    networkStatusLabel->setGeometry(600 - buttonWidth - marginRight, bottomStart - 80, buttonWidth, buttonHeight);
+    mergeButton->setGeometry(600 - buttonWidth - marginRight, bottomStart - 120, 90, buttonHeight);
+    uploadButton->setGeometry(600 - 90 - marginRight, bottomStart - 120, 90, buttonHeight);
+
+
+
+
+
+
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
 
     endRunButton = new QPushButton("End Run", this);
