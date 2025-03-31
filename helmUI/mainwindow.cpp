@@ -11,22 +11,22 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Set size for 1024x600 screen
+    // Set size for 1024x600 screen (fixed size for now)
     this->setFixedSize(1000, 580);
 
-    // Wrap central widget in scroll area (safe approach)
+    // Wrap central widget in a scroll area safely
     QWidget *originalCentralWidget = ui->centralwidget;
-    QScrollArea *scrollArea = new QScrollArea();
+    QScrollArea *scrollArea = new QScrollArea(this);  // Use 'this' to ensure proper parent-child relationship
     scrollArea->setWidgetResizable(true);
-    scrollArea->setWidget(originalCentralWidget);
-    this->setCentralWidget(scrollArea);
+    scrollArea->setWidget(originalCentralWidget);  // Set the widget inside scroll area
+    this->setCentralWidget(scrollArea);  // Set the scroll area as the central widget
 
-    // Resize input boxes
+    // Resize text input boxes
     ui->textEdit_driver->setFixedHeight(60);
     ui->textEdit_weather->setFixedHeight(60);
     ui->textEdit_other->setFixedHeight(60);
 
-    // Scrollbars for each QTextEdit
+    // Enable scrollbars for each QTextEdit (only when needed)
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
@@ -40,18 +40,18 @@ MainWindow::MainWindow(QWidget *parent)
 
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);
+    timer->start(1000);  // Update every 1 second
 }
 
 MainWindow::~MainWindow()
 {
-    delete ui;
+    delete ui;  // Cleanup the UI pointer
 }
 
 void MainWindow::updateDateTime()
 {
     QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
-    ui->lineEdit_dateTime->setPlainText(currentDateTime);
+    ui->lineEdit_dateTime->setPlainText(currentDateTime);  // Update the date/time in the UI
 }
 
 void MainWindow::storeValues()
@@ -75,12 +75,13 @@ QMap<QString, QString> MainWindow::getStoredValues() const
 
 void MainWindow::on_pushButton_clicked()
 {
-    storeValues();
-    this->hide();
+    storeValues();  // Save values before opening SecondWindow
+    this->hide();  // Hide the main window
 
+    // Open SecondWindow as a modal dialog
     SecondWindow *secWind = new SecondWindow(this);
     secWind->setModal(true);
-    secWind->exec();
+    secWind->exec();  // Run modal dialog
 
-    this->show();
+    this->show();  // Show the main window after closing SecondWindow
 }

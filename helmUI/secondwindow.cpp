@@ -18,7 +18,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     ui->setupUi(this);
     this->setFixedSize(1000, 580);  // Fit small screens
 
-    // Create scroll content
+    // Create scroll content container
     QWidget *scrollContent = new QWidget();
     QVBoxLayout *mainLayout = new QVBoxLayout(scrollContent);
 
@@ -64,16 +64,16 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mainLayout->addStretch();
     mainLayout->addLayout(buttonRow);
 
-    // Wrap in scroll area (do not setLayout on QDialog directly!)
+    // Wrap everything in a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setWidgetResizable(true);
-    scrollArea->setWidget(scrollContent);
-    scrollArea->setGeometry(0, 0, this->width(), this->height());
+    scrollArea->setWidgetResizable(true);  // Make it resizeable
+    scrollArea->setWidget(scrollContent); // Set scrollable content widget
 
-    // NO setLayout(this) — avoids crashing
-    // ScrollArea becomes the child, positioned manually or via .ui placeholder
+    // Add scroll area to QDialog's layout (don't setLayout directly on QDialog)
+    QVBoxLayout *dialogLayout = new QVBoxLayout(this);
+    dialogLayout->addWidget(scrollArea);  // Add scroll area to the dialog
 
-    // Connect signals
+    // Connect button actions
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
@@ -83,6 +83,5 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
 SecondWindow::~SecondWindow()
 {
-    // Qt handles cleanup for QProcess, no need to delete manually
     delete ui;  // Standard Qt cleanup
 }
