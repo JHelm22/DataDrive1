@@ -1,94 +1,82 @@
-#include "mainwindow.h"
-#include "./ui_mainwindow.h"
 #include "secondwindow.h"
-#include <QDateTime>
-#include <QTimer>
+#include "ui_secondwindow.h"
 #include <QScrollArea>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <QPushButton>
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::SecondWindow)
+    , mainWindow(mainWin)
+    , process(new QProcess(this))
+    , process2(new QProcess(this))
+    , process3(new QProcess(this))
+    , process4(new QProcess(this))
+    , wifiProcess(new QProcess(this))
 {
     ui->setupUi(this);
+    this->setFixedSize(1000, 580);  // Fit small screens
 
-    // Set window size for 1024x600 screen
-    this->setFixedSize(1000, 580);
-
-    // Create a scroll area to hold the central widget
+    // Create scroll area and content widget
     QScrollArea *scrollArea = new QScrollArea(this);
+    QWidget *scrollContent = new QWidget();
+    QVBoxLayout *mainLayout = new QVBoxLayout(scrollContent);
+
+    // Stored values from MainWindow
+    if (mainWindow) {
+        auto values = mainWindow->getStoredValues();
+        QLabel *labelDateTime = new QLabel("Date & Time: " + values["dateTime"]);
+        QLabel *labelDriver = new QLabel("Driver: " + values["driver"]);
+        QLabel *labelWeather = new QLabel("Weather: " + values["weather"]);
+
+        labelDateTime->setStyleSheet("font-weight: bold; color: blue;");
+        labelDriver->setStyleSheet("font-weight: bold; color: green;");
+        labelWeather->setStyleSheet("font-weight: bold; color: red;");
+
+        mainLayout->addWidget(labelDateTime);
+        mainLayout->addWidget(labelDriver);
+        mainLayout->addWidget(labelWeather);
+    }
+
+    // Buttons
+    approveAndRunButton = new QPushButton("Approve and Run");
+    endRunButton = new QPushButton("End Run");
+    checkNetworkButton = new QPushButton("Check Network");
+    networkStatusLabel = new QLabel("Network Status: Unknown");
+    mergeButton = new QPushButton("Merge");
+    uploadButton = new QPushButton("Upload");
+
+    QVBoxLayout *buttonLayout = new QVBoxLayout();
+    buttonLayout->addWidget(checkNetworkButton);
+    buttonLayout->addWidget(networkStatusLabel);
+    buttonLayout->addWidget(approveAndRunButton);
+    buttonLayout->addWidget(endRunButton);
+
+    QHBoxLayout *mergeUploadLayout = new QHBoxLayout();
+    mergeUploadLayout->addWidget(mergeButton);
+    mergeUploadLayout->addWidget(uploadButton);
+    buttonLayout->addLayout(mergeUploadLayout);
+
+    QHBoxLayout *buttonRow = new QHBoxLayout();
+    buttonRow->addStretch();
+    buttonRow->addLayout(buttonLayout);
+
+    mainLayout->addStretch();
+    mainLayout->addLayout(buttonRow);
+
     scrollArea->setWidgetResizable(true);
-    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scrollArea->setWidget(scrollContent);
 
-    // Save the central widget from UI and reassign it into the scroll area
-    QWidget *contentWidget = this->centralWidget();
-    this->setCentralWidget(scrollArea);
-    scrollArea->setWidget(contentWidget);
+    // Add scrollArea to dialog's layout
+    QVBoxLayout *dialogLayout = new QVBoxLayout(this);
+    dialogLayout->addWidget(scrollArea);
+    this->setLayout(dialogLayout);
 
-    // Resize input boxes
-    ui->textEdit_driver->setFixedHeight(60);
-    ui->textEdit_weather->setFixedHeight(60);
-    ui->textEdit_other->setFixedHeight(60);
-
-    // Add scrollbars to individual QTextEdits
-    ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-
-    ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-
-    // Set and update current date/time
-    updateDateTime();
-
-    QTimer *timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);
-}
-
-MainWindow::~MainWindow()
-{
-    delete ui;
-}
-
-// Function to update and display the current date/time
-void MainWindow::updateDateTime()
-{
-    QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
-    ui->lineEdit_dateTime->setPlainText(currentDateTime);
-}
-
-// Function to store user input values
-void MainWindow::storeValues()
-{
-    storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();
-    storedValues["driver"] = ui->textEdit_driver->toPlainText();
-    storedValues["weather"] = ui->textEdit_weather->toPlainText();
-    storedValues["other"] = ui->textEdit_other->toPlainText();
-
-    QByteArray binaryData;
-    QDataStream out(&binaryData, QIODevice::WriteOnly);
-    out << storedValues;
-
-    qDebug() << "First bytes of binary data: " << binaryData.left(10).toHex();
-}
-
-// Function to retrieve stored values
-QMap<QString, QString> MainWindow::getStoredValues() const
-{
-    return storedValues;
-}
-
-// Open SecondWindow when button is clicked
-void MainWindow::on_pushButton_clicked()
-{
-    storeValues();
-    this->hide();
-
-    SecondWindow *secWind = new SecondWindow(this);
-    secWind->setModal(true);
-    secWind->exec();
-
-    this->show();
+    // Connect buttons
+    connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
+    connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
+    connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
+    connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
+    connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
