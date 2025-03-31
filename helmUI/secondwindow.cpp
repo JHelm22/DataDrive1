@@ -4,6 +4,12 @@
 #include <QDebug>
 #include <QFileDialog>
 #include <QRegularExpression>
+#include <QScrollArea>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+
 
 
 
@@ -19,18 +25,21 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Set dialog size to fit 1024x600 screen
+    // Set dialog size for 1024x600 screen
     this->setFixedSize(1000, 580);
 
-    // Wrap contents in a scroll area for small screens
+    // Move the existing layout into a scrollable container
+    QWidget *originalContent = this->layout() ? this : ui->centralWidget();
+
+    // Create a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setWidgetResizable(true);
     scrollArea->setGeometry(0, 0, this->width(), this->height());
+    scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    scrollArea->setWidgetResizable(true);
 
+    // Create a container widget to hold all content
     QWidget *contentWidget = new QWidget();
-    scrollArea->setWidget(contentWidget);
-
-    // Create layout for all widgets
     QVBoxLayout *mainLayout = new QVBoxLayout(contentWidget);
 
     // Apply stored values from MainWindow
@@ -51,7 +60,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         mainLayout->addWidget(labelWeather);
     }
 
-    // Create buttons
+    // Create and configure buttons
     approveAndRunButton = new QPushButton("Approve and Run");
     endRunButton = new QPushButton("End Run");
     checkNetworkButton = new QPushButton("Check Network");
@@ -59,7 +68,6 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mergeButton = new QPushButton("Merge");
     uploadButton = new QPushButton("Upload");
 
-    // Create a layout for the bottom-right button group
     QVBoxLayout *buttonLayout = new QVBoxLayout();
     buttonLayout->addWidget(checkNetworkButton);
     buttonLayout->addWidget(networkStatusLabel);
@@ -71,16 +79,22 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mergeUploadLayout->addWidget(uploadButton);
     buttonLayout->addLayout(mergeUploadLayout);
 
-    // Align buttons to the right
     QHBoxLayout *buttonRow = new QHBoxLayout();
     buttonRow->addStretch();
     buttonRow->addLayout(buttonLayout);
 
-    // Add everything to the main layout
-    mainLayout->addStretch();  // Push buttons to bottom
+    mainLayout->addStretch();
     mainLayout->addLayout(buttonRow);
 
-    // Connect button signals
+    // Add content to scroll area
+    scrollArea->setWidget(contentWidget);
+
+    // Create and apply layout for entire dialog
+    QVBoxLayout *dialogLayout = new QVBoxLayout(this);
+    dialogLayout->addWidget(scrollArea);
+    this->setLayout(dialogLayout);
+
+    // Connect buttons
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
