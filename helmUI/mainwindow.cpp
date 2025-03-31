@@ -4,47 +4,49 @@
 #include <QDateTime>
 #include <QTimer>
 
+
+
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
-    // Resize the main window
-    resize(600, 400);
+    // Set fixed size to fit within 1024x600
+    this->setFixedSize(1000, 580);  // Small margin for system bars
 
-    // Create a scroll area and set it as the central widget
+    // Wrap central widget in a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);
     scrollArea->setWidgetResizable(true);
     scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    // Set the existing central widget (from .ui) as the scroll area’s content
     QWidget *contentWidget = this->centralWidget();
     this->setCentralWidget(scrollArea);
     scrollArea->setWidget(contentWidget);
 
-    // Resize input boxes
+    // Resize input boxes to be compact
     ui->textEdit_driver->setFixedHeight(60);
     ui->textEdit_weather->setFixedHeight(60);
     ui->textEdit_other->setFixedHeight(60);
 
-    // Add scrollbars to QTextEdits
+    // Scrollbars for each QTextEdit
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
     ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    // Set initial date and time
+    // Date/time setup
     updateDateTime();
-
-    // Start a timer to update every second
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
     timer->start(1000);
 }
+
 
 
 MainWindow::~MainWindow()

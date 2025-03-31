@@ -5,6 +5,8 @@
 #include <QFileDialog>
 #include <QRegularExpression>
 
+
+
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::SecondWindow)
@@ -17,62 +19,81 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 {
     ui->setupUi(this);
 
+    // Set dialog size to fit 1024x600 screen
+    this->setFixedSize(1000, 580);
+
+    // Wrap contents in a scroll area for small screens
+    QScrollArea *scrollArea = new QScrollArea(this);
+    scrollArea->setWidgetResizable(true);
+    scrollArea->setGeometry(0, 0, this->width(), this->height());
+
+    QWidget *contentWidget = new QWidget();
+    scrollArea->setWidget(contentWidget);
+
+    // Create layout for all widgets
+    QVBoxLayout *mainLayout = new QVBoxLayout(contentWidget);
+
+    // Apply stored values from MainWindow
     if (mainWindow)
     {
         QMap<QString, QString> storedValues = mainWindow->getStoredValues();
-        ui->label_dateTime->setText("Date & Time: " + storedValues["dateTime"]);
-        ui->label_driver->setText("Driver: " + storedValues["driver"]);
-        ui->label_weather->setText("Weather: " + storedValues["weather"]);
-        //ui->label_other->setText("Other: " + storedValues["other"]);
-        
-        ui->label_dateTime->setStyleSheet("font-weight: bold; color: blue;");
-        ui->label_driver->setStyleSheet("font-weight: bold; color: green;");
-        ui->label_weather->setStyleSheet("font-weight: bold; color: red;");
 
+        QLabel *labelDateTime = new QLabel("Date & Time: " + storedValues["dateTime"]);
+        QLabel *labelDriver = new QLabel("Driver: " + storedValues["driver"]);
+        QLabel *labelWeather = new QLabel("Weather: " + storedValues["weather"]);
+
+        labelDateTime->setStyleSheet("font-weight: bold; color: blue;");
+        labelDriver->setStyleSheet("font-weight: bold; color: green;");
+        labelWeather->setStyleSheet("font-weight: bold; color: red;");
+
+        mainLayout->addWidget(labelDateTime);
+        mainLayout->addWidget(labelDriver);
+        mainLayout->addWidget(labelWeather);
     }
 
-    approveAndRunButton = new QPushButton("Approve and Run", this);
-    //approveAndRunButton->setGeometry(this->width() - 220, this->height() - 100, 200, 40);
+    // Create buttons
+    approveAndRunButton = new QPushButton("Approve and Run");
+    endRunButton = new QPushButton("End Run");
+    checkNetworkButton = new QPushButton("Check Network");
+    networkStatusLabel = new QLabel("Network Status: Unknown");
+    mergeButton = new QPushButton("Merge");
+    uploadButton = new QPushButton("Upload");
 
-    //Resize window
-    int buttonWidth = 200;
-    int buttonHeight = 40;
-    int marginRight = 20;
-    int bottomStart = 300;
+    // Create a layout for the bottom-right button group
+    QVBoxLayout *buttonLayout = new QVBoxLayout();
+    buttonLayout->addWidget(checkNetworkButton);
+    buttonLayout->addWidget(networkStatusLabel);
+    buttonLayout->addWidget(approveAndRunButton);
+    buttonLayout->addWidget(endRunButton);
 
-    approveAndRunButton->setGeometry(600 - buttonWidth - marginRight, bottomStart, buttonWidth, buttonHeight);
-    endRunButton->setGeometry(600 - buttonWidth - marginRight, bottomStart + 40, buttonWidth, buttonHeight);
-    checkNetworkButton->setGeometry(600 - buttonWidth - marginRight, bottomStart - 40, buttonWidth, buttonHeight);
-    networkStatusLabel->setGeometry(600 - buttonWidth - marginRight, bottomStart - 80, buttonWidth, buttonHeight);
-    mergeButton->setGeometry(600 - buttonWidth - marginRight, bottomStart - 120, 90, buttonHeight);
-    uploadButton->setGeometry(600 - 90 - marginRight, bottomStart - 120, 90, buttonHeight);
+    QHBoxLayout *mergeUploadLayout = new QHBoxLayout();
+    mergeUploadLayout->addWidget(mergeButton);
+    mergeUploadLayout->addWidget(uploadButton);
+    buttonLayout->addLayout(mergeUploadLayout);
 
+    // Align buttons to the right
+    QHBoxLayout *buttonRow = new QHBoxLayout();
+    buttonRow->addStretch();
+    buttonRow->addLayout(buttonLayout);
 
+    // Add everything to the main layout
+    mainLayout->addStretch();  // Push buttons to bottom
+    mainLayout->addLayout(buttonRow);
 
-
-
-
+    // Connect button signals
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
-
-    endRunButton = new QPushButton("End Run", this);
-    endRunButton->setGeometry(this->width() - 220, this->height() - 60, 200, 40);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
-    
-    checkNetworkButton = new QPushButton("Check Network", this);
-    checkNetworkButton->setGeometry(this->width() - 220, this->height() - 140, 200, 40);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
-    
-    networkStatusLabel = new QLabel("Network Status: Unknown", this);
-    networkStatusLabel->setGeometry(this->width() - 220, this->height() - 180, 200, 40);
-    
-    mergeButton = new QPushButton("Merge", this);
-    mergeButton->setGeometry(this->width() - 220, this->height() - 220, 90, 40);
     connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
-    
-    uploadButton = new QPushButton("Upload", this);
-    uploadButton->setGeometry(this->width() - 110, this->height() - 220, 90, 40);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
+
+
+
+
+
+
+
 
 SecondWindow::~SecondWindow()
 {
