@@ -12,7 +12,6 @@
 
 
 
-
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::SecondWindow)
@@ -25,26 +24,21 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Set dialog size for 1024x600 screen
+    // Set dialog size to fit 1024x600 screen
     this->setFixedSize(1000, 580);
-
-    // Move the existing layout into a scrollable container
-    QWidget *originalContent = this->layout() ? this : ui->centralWidget();
 
     // Create a scroll area
     QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setGeometry(0, 0, this->width(), this->height());
+    scrollArea->setWidgetResizable(true);
     scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     scrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    scrollArea->setWidgetResizable(true);
 
-    // Create a container widget to hold all content
+    // Create a content widget to go inside the scroll area
     QWidget *contentWidget = new QWidget();
     QVBoxLayout *mainLayout = new QVBoxLayout(contentWidget);
 
-    // Apply stored values from MainWindow
-    if (mainWindow)
-    {
+    // Use stored values from MainWindow
+    if (mainWindow) {
         QMap<QString, QString> storedValues = mainWindow->getStoredValues();
 
         QLabel *labelDateTime = new QLabel("Date & Time: " + storedValues["dateTime"]);
@@ -60,7 +54,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         mainLayout->addWidget(labelWeather);
     }
 
-    // Create and configure buttons
+    // Create buttons
     approveAndRunButton = new QPushButton("Approve and Run");
     endRunButton = new QPushButton("End Run");
     checkNetworkButton = new QPushButton("Check Network");
@@ -68,6 +62,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mergeButton = new QPushButton("Merge");
     uploadButton = new QPushButton("Upload");
 
+    // Arrange buttons
     QVBoxLayout *buttonLayout = new QVBoxLayout();
     buttonLayout->addWidget(checkNetworkButton);
     buttonLayout->addWidget(networkStatusLabel);
@@ -86,25 +81,21 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mainLayout->addStretch();
     mainLayout->addLayout(buttonRow);
 
-    // Add content to scroll area
+    // Set the content into the scroll area
     scrollArea->setWidget(contentWidget);
 
-    // Create and apply layout for entire dialog
+    // Set scroll area as the main layout of this dialog
     QVBoxLayout *dialogLayout = new QVBoxLayout(this);
     dialogLayout->addWidget(scrollArea);
     this->setLayout(dialogLayout);
 
-    // Connect buttons
+    // Connect signals
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
-
-
-
-
 
 
 
