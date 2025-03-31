@@ -3,6 +3,8 @@
 #include "secondwindow.h"
 #include <QDateTime>
 #include <QTimer>
+#include <QScrollBar>
+
 
 
 
