@@ -1,9 +1,9 @@
 #include "secondwindow.h"
 #include "ui_secondwindow.h"
-#include <QScrollArea>
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
@@ -18,9 +18,8 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     ui->setupUi(this);
     this->setFixedSize(1000, 580);  // Fit small screens
 
-    // Create scroll content container
-    QWidget *scrollContent = new QWidget();
-    QVBoxLayout *mainLayout = new QVBoxLayout(scrollContent);
+    // Main layout directly on the dialog
+    QVBoxLayout *mainLayout = new QVBoxLayout(this);
 
     // Use stored values from MainWindow
     if (mainWindow) {
@@ -64,22 +63,20 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mainLayout->addStretch();
     mainLayout->addLayout(buttonRow);
 
-    // Wrap everything in a scroll area
-    QScrollArea *scrollArea = new QScrollArea(this);
-    scrollArea->setWidgetResizable(true);  // Make it resizeable
-    scrollArea->setWidget(scrollContent); // Set scrollable content widget
-
-    // Add scroll area to QDialog's layout (don't setLayout directly on QDialog)
-    QVBoxLayout *dialogLayout = new QVBoxLayout(this);
-    dialogLayout->addWidget(scrollArea);  // Add scroll area to the dialog
-
-    // Connect signals for button functionalities
+    // Connect signals
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
+
+
+
+
+
+
+
 
 SecondWindow::~SecondWindow()
 {
@@ -167,9 +164,9 @@ void SecondWindow::onCheckNetworkClicked()
     QString output = wifiProcess->readAllStandardOutput();
     if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
         wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "connect" << "bucknell.edu");
-        networkStatusLabel->setText("Connected to bucknell.edu ✅");
+        networkStatusLabel->setText("Connected to bucknell.edu");
     } else {
-        networkStatusLabel->setText("Network not found ❌");
+        networkStatusLabel->setText("Network not found");
     }
 }
 

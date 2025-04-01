@@ -3,7 +3,6 @@
 #include "secondwindow.h"
 #include <QDateTime>
 #include <QTimer>
-#include <QScrollArea>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -14,12 +13,8 @@ MainWindow::MainWindow(QWidget *parent)
     // Set size for 1024x600 screen (fixed size for now)
     this->setFixedSize(1000, 580);
 
-    // Wrap central widget in a scroll area safely
-    QWidget *originalCentralWidget = ui->centralwidget;
-    QScrollArea *scrollArea = new QScrollArea(this);  // Use 'this' to ensure proper parent-child relationship
-    scrollArea->setWidgetResizable(true);
-    scrollArea->setWidget(originalCentralWidget);  // Set the widget inside scroll area
-    this->setCentralWidget(scrollArea);  // Set the scroll area as the central widget
+    // Directly set the central widget without a scroll area
+    this->setCentralWidget(ui->centralwidget);
 
     // Resize text input boxes
     ui->textEdit_driver->setFixedHeight(60);
@@ -42,6 +37,12 @@ MainWindow::MainWindow(QWidget *parent)
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
     timer->start(1000);  // Update every 1 second
 }
+
+
+
+
+
+
 
 MainWindow::~MainWindow()
 {
