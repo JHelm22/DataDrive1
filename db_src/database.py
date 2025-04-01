@@ -1,5 +1,3 @@
-from enum import EnumType
-
 import mariadb
 
 import os
@@ -33,12 +31,26 @@ FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', '
 
 KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
 
+
+"""
+get_sensors(payload):
+    - payload (dict): dictionary of sensor data and meta data, keys = sensor names, values = sensor data lists
+    - output (list): sensor names strings in the payload
+    - purpose: separate the sensors from the non sensor keys in the payload dictionary
+"""
 def get_sensors(payload):
-    # separate the sensors from the non sensor keys in the payload dictionary
+    # list of keys in payload
     keys = payload.keys()
-    sensors = [sensor for sensor in keys if sensor not in NON_SENSORS]  # dont think about it
+    # create list of sensor names by removing the non sensor keys
+    sensors = [sensor for sensor in keys if sensor not in NON_SENSORS]
     return sensors
 
+"""
+get_fields(payload):
+    - payload (dict): dictionary of sensor data and meta data, keys = sensor names, values = sensor data lists
+    - output (tuple): filtered_data (dict), key_strings (str), sensor_names (list)
+    - purpose: separate the sensors from the non sensor keys in the payload dictionary
+"""
 def get_fields(payload):
     # insert sensor data into flex_case table
     sensor_names = get_sensors(payload)
@@ -420,6 +432,16 @@ class DB:
         except mariadb.Error as err:
             self.log.error(err)
             return None
+
+    def get_run_info(self, run_nums: list):
+        run_info = []
+        for run_num in run_nums:
+            self.cur.execute(f"SELECT * FROM run_table WHERE run_num = %s", (run_num[0],))
+            payload = self.cur.fetchall()
+            print(payload)
+            if len(payload) > 0:
+                run_info.append(payload)
+        return run_info
 
     def retrieve_run_dates(self):
         self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")

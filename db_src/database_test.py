@@ -45,7 +45,10 @@ else:
         # db.retrieve_sensor_data('test', 83)
         # db.dict_to_csv(date)
         # parse_csv('output_directory/test.csv')
-        print(db.filter_KPIs(1,4, driver='hurison hullswurth', weather="rurney"))
+        run_num = db.filter_KPIs(1,4, driver='hurison hullswurth', weather="rurney")
+        print(run_num)
+        run_info = db.get_run_info(run_num)
+        print(run_info)
     except mariadb.Error as err:
         log.error(f"{err}")
         # db.clear_table()
