@@ -35,6 +35,8 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     networkStatusLabel = new QLabel("Network Status: Unknown", this);
     mergeButton = new QPushButton("Merge", this);
     uploadButton = new QPushButton("Upload", this);
+    driveUploadButton = new QPushButton("Google Upload", this);
+
     // Optional: arrange those extra buttons in a custom layout if desired
     // You could add them to a dedicated QWidget with its own layout in the .ui file
     // For now, they remain dynamically added and connected
@@ -44,6 +46,8 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+    connect(ui->driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
+
 }
 
 SecondWindow::~SecondWindow()
@@ -157,3 +161,5 @@ void SecondWindow::on_pushButton_clicked()
     if (mainWindow) mainWindow->show();
     this->close();
 }
+
+
