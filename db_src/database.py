@@ -32,14 +32,16 @@ FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', '
 KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
 
 
-"""
-get_sensors(payload):
-    - payload (dict): dictionary of sensor data and meta data, keys = sensor names, values = sensor data lists
-    - output (list): sensor names strings in the payload
-    - purpose: separate the sensors from the non sensor keys in the payload dictionary
-"""
 def get_sensors(payload):
-    # list of keys in payload
+    """
+        Extracts and returns sensor names from a payload dictionary.
+
+        Args:
+            payload (dict): A dictionary containing sensor and metadata.
+
+        Returns:
+            list: List of sensor names (keys not in NON_SENSORS).
+        """
     keys = payload.keys()
     # create list of sensor names by removing the non sensor keys
     sensors = [sensor for sensor in keys if sensor not in NON_SENSORS]
@@ -51,7 +53,7 @@ get_fields(payload):
     - output (tuple): filtered_data (dict), key_strings (str), sensor_names (list)
     - purpose: separate the sensors from the non sensor keys in the payload dictionary
 """
-def get_fields(payload):
+def get_fields(payload: dict):
     # insert sensor data into flex_case table
     sensor_names = get_sensors(payload)
     sensor_names.insert(0, 'off_set')
@@ -62,7 +64,7 @@ def get_fields(payload):
     return filtered_data, key_strings, sensor_names
 
 
-def parse_csv(fp):
+def parse_csv(fp: str):
     #TODO delete .csv files after parsing
     with (open(fp, mode='r', newline='', encoding='utf-8') as file):
         reader = csv.DictReader(file)
@@ -91,7 +93,7 @@ def parse_csv(fp):
 
     return payload
 
-def insert_meta_data(meta_data, payload_list):
+def insert_meta_data(meta_data, payload_list: list):
     #Convert QVariant to python dictionary
     meta_data = dict(QVariant(meta_data).value())
 
@@ -104,6 +106,11 @@ def insert_meta_data(meta_data, payload_list):
 
 
 class DB:
+    """
+    Singleton class to handle all database operations with a MariaDB instance.
+
+    Includes methods to insert, retrieve, and filter sensor data as well as manage tables and metadata.
+    """
 
     def __init__(self):
         # initialize logging attribute
@@ -152,7 +159,7 @@ class DB:
     #Main Functions
 
     # insert dictionary of sensor data into maraidb
-    def insert_sensor_data(self, fp, meta_data):
+    def insert_sensor_data(self, fp: str, meta_data: dict):
 
         payload_list = parse_csv(fp)
 
@@ -191,7 +198,7 @@ class DB:
 
                 self.insert_into_flexcase_table(filtered_data, id, key_strings, sensor_names, table_name)
 
-                self.set_KPIs(id)
+                self._set_kpis(id)
 
             except mariadb.Error as err:
                 self.log.error(f"Error inserting: {err}")
@@ -200,7 +207,7 @@ class DB:
                 self.log.info("Successfully inserted!!!")
 
 
-    def retrieve_data(self, date):
+    def retrieve_data(self, date: str):
         try:
             run_number = self.retrieve_run_num(date)
 
@@ -228,7 +235,7 @@ class DB:
             self.log.info("successfully retrieved data")
 
 
-    def dict_to_csv(self, date):
+    def dict_to_csv(self, date: str):
         # retrieve data from run date
         payload = self.retrieve_data(date)
 
@@ -263,7 +270,7 @@ class DB:
 ##################################################################
     #Helper Functions
 
-    def create_table(self, payload):
+    def create_table(self, payload: dict):
         name = payload['flexcase']
 
         sensors = get_sensors(payload)
@@ -282,20 +289,20 @@ class DB:
         else:
             self.log.info(f"table {name} successfully created")
 
-    def add_col(self, table_name, sensors):
+    def add_col(self, table_name: str, sensors: list):
         #TODO type checking params
         # insert the sensors
         for sensor in sensors:
             self.cur.execute(f"ALTER TABLE {table_name} ADD COLUMN {sensor} DOUBLE;")
 
-    def retrieve_run_num(self, date):
+    def retrieve_run_num(self, date: str):
         date = datetime.datetime.strptime(date, "%Y:%m:%d %H:%M:%S")
         self.cur.execute(f"SELECT run_num FROM {TABLE_NAMES[0]} WHERE run_id = %s", (date,))
         id = self.cur.fetchall()[0][0]
         self.log.info(f"successfully retrieved run number {id} from {TABLE_NAMES[0]}")
         return id
 
-    def get_existing_cols(self, table_name):
+    def get_existing_cols(self, table_name: str):
         # (table name, database name)
         strings = (table_name, 'datadrive')
         self.cur.execute(f"SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = %s AND TABLE_SCHEMA = %s;", strings)
@@ -313,7 +320,7 @@ class DB:
         else:
             self.log.info('successfully cleared table entries')
 
-    def insert_into_run_table(self, date):
+    def insert_into_run_table(self, date: str):
         self.cur.execute(
             f"INSERT INTO {TABLE_NAMES[0]} (run_id) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[0]} WHERE run_id = %s);",
             (date, date)
@@ -321,7 +328,7 @@ class DB:
 
         self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
 
-    def insert_meta_data(self, id, meta_data):
+    def insert_meta_data(self, id: str|int, meta_data: dict):
         driver = meta_data['driver']
         conditions = meta_data['conditions']
 
@@ -339,7 +346,7 @@ class DB:
         self.log.info(f"successfully inserted date into table: {TABLE_NAMES[1]}")
         return payload
 
-    def insert_into_flexcase_table(self, filtered_data, id, key_strings, sensor_names, table_name):
+    def insert_into_flexcase_table(self, filtered_data: dict, id: str|int, key_strings, sensor_names: list, table_name: str):
         for elements in zip(*filtered_data.values()):
             try:
                 if len(filtered_data.keys()) <= 1:
@@ -357,7 +364,7 @@ class DB:
                 )
                 self.log.info(f"successfully inserted into table: {table_name}")
 
-    def set_KPIs(self, id):
+    def _set_kpis(self, id: str|int):
 
         try:
             for sensor, table in KPI_SENSORS:
@@ -370,7 +377,7 @@ class DB:
         except mariadb.Error as err:
             self.log.error(f"couldn't calculate max or avg: {err}")
 
-    def filter_KPIs(
+    def filter_kpis(
             self,
             max_rt_IMUaY_thresh=None,
             max_GPS_HorSpd_thresh=None,
@@ -435,13 +442,22 @@ class DB:
 
     def get_run_info(self, run_nums: list):
         run_info = []
-        for run_num in run_nums:
-            self.cur.execute(f"SELECT * FROM run_table WHERE run_num = %s", (run_num[0],))
-            payload = self.cur.fetchall()
-            print(payload)
-            if len(payload) > 0:
-                run_info.append(payload)
-        return run_info
+
+        try:
+            for run_num in run_nums:
+                self.cur.execute(f"SELECT * FROM run_table WHERE run_num = %s", (run_num[0],))
+                payload = self.cur.fetchall()
+                if len(payload) > 0:
+                    run_info.append(payload)
+            return run_info
+
+        except mariadb.Error as err:
+            self.log.error(f"Error retrieving run info: {err}")
+            return None
+
+        except TypeError as err:
+            self.log.error(f"Error retrieving run info: {err}")
+            return None
 
     def retrieve_run_dates(self):
         self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")
@@ -449,7 +465,7 @@ class DB:
         payload = self.cur.fetchall()
         return [str(x[0]) for x in payload]
 
-    def retrieve_sensor_data(self, table_name, run_num):
+    def retrieve_sensor_data(self, table_name: str, run_num: str|int):
         cols = self.get_existing_cols(table_name)
         self.connection.commit()
         self.cur.execute(f"SELECT * FROM {table_name} WHERE run_num = %s", (run_num,))
@@ -474,7 +490,7 @@ class DB:
 
         return formated_payload
 
-    def get_units(self, sensors):
+    def get_units(self, sensors: list):
         if sensors.__contains__('run_num'):
             sensors.remove('run_num')
         if sensors.__contains__('off_set'):
