@@ -35,49 +35,60 @@ KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
 def get_sensors(payload):
     """
         Extracts and returns sensor names from a payload dictionary.
-
-        Args:
-            payload (dict): A dictionary containing sensor and metadata.
-
-        Returns:
-            list: List of sensor names (keys not in NON_SENSORS).
+        :param payload: A dictionary containing sensor and metadata.
+        :type payload: dictionary
+        :return A list of sensor names extracted from the payload.
+        :rtype: list
         """
     keys = payload.keys()
-    # create list of sensor names by removing the non sensor keys
     sensors = [sensor for sensor in keys if sensor not in NON_SENSORS]
     return sensors
 
-"""
-get_fields(payload):
-    - payload (dict): dictionary of sensor data and meta data, keys = sensor names, values = sensor data lists
-    - output (tuple): filtered_data (dict), key_strings (str), sensor_names (list)
-    - purpose: separate the sensors from the non sensor keys in the payload dictionary
-"""
 def get_fields(payload: dict):
-    # insert sensor data into flex_case table
+    """
+    Extracts sensor names from the payload and returns a filtered dictionary of sensor data.
+    :param payload: dictionary of sensor data and metadata, keys = sensor names, values = sensor data lists
+    :type payload: dict
+    :return sensor_data: dictionary of sensor data, keys = sensor names, values = sensor data lists
+    :return keys_string: string of sensor names separated by commas
+    :return sensor_names: list of sensor names
+    :rtype tuple
+        :rtype sensor_data: dictionary
+        :rtype keys_string: string
+        :rtype sensor_names: list
+    """
     sensor_names = get_sensors(payload)
+
     sensor_names.insert(0, 'off_set')
-    filtered_data = {key: payload[key] for key in sensor_names if key in payload}
-    key_strings = ", ".join(sensor_names)
-    # run_num is intentionally inserted after key_strings is made
+    sensor_data = {key: payload[key] for key in sensor_names if key in payload}
+
+    keys_string = ", ".join(sensor_names)
     sensor_names.insert(0, 'run_num')
-    return filtered_data, key_strings, sensor_names
+
+    return sensor_data, keys_string, sensor_names
+
 
 
 def parse_csv(fp: str):
+    """
+    Parses a CSV file containing the sensor data and returns a list of dictionaries containing sensor data.
+    :param fp: filepath to the CSV file
+    :type fp: string
+    :return: payload: list of dictionaries containing sensor data as values and sensor names as keys
+    :rtype: dictionary
+    """
     #TODO delete .csv files after parsing
     with (open(fp, mode='r', newline='', encoding='utf-8') as file):
         reader = csv.DictReader(file)
 
         sensors = reader.fieldnames
-        payload = [{'flexcase': str(flex)} for flex in FLEX_CASES]
+        payload = [{'flexcase': str(flexcase)} for flexcase in FLEX_CASES]
+
         for flexcase in payload:
             flexcase.update({sensor: [] for sensor in sensors if sensor.__contains__(flexcase['flexcase'])})
             flexcase.update({'off_set': []})
 
         for row in reader:
-            #TODO check sensor name for flexcase and add it to correct dict
-            # use switch case to append to correct dict, maybe helper funct. too
             for dictionary in payload:
                 for sensor in sensors:
                     name = dictionary['flexcase']
@@ -94,10 +105,18 @@ def parse_csv(fp: str):
     return payload
 
 def insert_meta_data(meta_data, payload_list: list):
+    """
+    Updates the payload list with metadata information.
+    :param meta_data: metadata information to be added to the payload in dict like Qt object
+    :type meta_data: QMap
+    :param payload_list: list of all the flexcase dictionaries to be inserted
+    :type payload_list: list
+    :return: list of all the flexcase dictionaries with metadata added
+    :rtype: list
+    """
     #Convert QVariant to python dictionary
     meta_data = dict(QVariant(meta_data).value())
 
-    #Update dictionary to contain meta data kv pairs
     for payload in payload_list:
         payload.update(meta_data)
 
@@ -113,20 +132,22 @@ class DB:
     """
 
     def __init__(self):
-        # initialize logging attribute
+        """
+        Initializes the database connection and logging.
+        """
         self.__init_logs()
 
-        #connect to DB, get cursor and connection attributes
         self.__connect_db()
         self.cur = self.connection.cursor()
 
         os.chdir(os.curdir)
 
-        #update table names
         self.init_table_names()
 
     def __init_logs(self):
-        # Create and configure logger
+        """
+        initializes the logging configuration for the database operations.
+        """
         logging.basicConfig(filename="./logs/database_script.log",
                             format='%(asctime)s %(lineno)d %(message)s',
                             filemode='w',
@@ -136,6 +157,9 @@ class DB:
         self.log.info("logger successfully initialized")
 
     def __connect_db(self):
+        """
+        Connects to the MariaDB database using credentials from environment variables.
+        """
         load_dotenv()
         self.connection = mariadb.connect(
             host=os.getenv("DB_HOST"),
@@ -147,7 +171,9 @@ class DB:
         self.log.info('connection established')
 
     def init_table_names(self):
-        #update table names list
+        """
+        Initializes the table names by retrieving them from the database.
+        """
         self.cur.execute("SHOW TABLES")
         names = self.cur.fetchall()
         for n in names:
@@ -158,21 +184,27 @@ class DB:
 ###################################################################
     #Main Functions
 
-    # insert dictionary of sensor data into maraidb
-    def insert_sensor_data(self, fp: str, meta_data: dict):
+    def insert_sensor_data(self, fp: str, meta_data):
+        """
+        Inserts sensor data from a CSV file into the database.  Main function controlling the data flow.
+        :param fp: filepath to the CSV file with the sensor data
+        :type fp: string
+        :param meta_data: metadata information to be added to the payload in dict like Qt object
+        :type meta_data: QMap | dictionary
+        """
 
         payload_list = parse_csv(fp)
-
 
         if payload_list is None:
             self.log.error("csv not found")
             return None
 
+        #TODO figure this out,  should it still be payload list or should it be dict? Do we still need it??
         payload_list = insert_meta_data(meta_data, payload_list)
 
         for payload in payload_list:
-            for x in NON_SENSORS:
-                if [payload.keys()].__contains__(x): #TODO review this
+            for non_sensor in NON_SENSORS:
+                if [payload.keys()].__contains__(non_sensor):
                     self.log.error('payload did not contain all the required keys')
                     return None
 
@@ -183,22 +215,20 @@ class DB:
                 # payload = self.insert_into_units_table(payload)
                 #TODO get units working, uncomment line above
 
-                # if flexcase table doesn't exist create table
                 if not TABLE_NAMES.__contains__(table_name):
                     self.create_table(payload)
 
                 self.insert_into_run_table(date)
 
-                id = self.retrieve_run_num(date)
+                run_num = self.retrieve_run_num(date)
 
-                self.insert_meta_data(id, meta_data)
+                self.insert_meta_data(run_num, meta_data)
 
-                # sensor_names also contains run_number, key_strings and filtered_data do not
-                filtered_data, key_strings, sensor_names = get_fields(payload)
+                sensor_data, keys_string, sensor_names = get_fields(payload)
 
-                self.insert_into_flexcase_table(filtered_data, id, key_strings, sensor_names, table_name)
+                self.insert_into_flexcase_table(sensor_data, run_num, keys_string, sensor_names, table_name)
 
-                self._set_kpis(id)
+                self._set_kpis(run_num)
 
             except mariadb.Error as err:
                 self.log.error(f"Error inserting: {err}")
@@ -208,6 +238,14 @@ class DB:
 
 
     def retrieve_data(self, date: str):
+        """
+        Retrieves sensor data from the database for a given date.
+        :param date: date string in the format %Y:%m:%d %H:%M:%S of the run
+        :type date: string
+        :return: the sensor data
+        :rtype: dictionary
+        :raises mariadb.Error: if there is an error retrieving the data
+        """
         try:
             run_number = self.retrieve_run_num(date)
 
@@ -226,38 +264,36 @@ class DB:
 
             data_dictionary.update({'run_num': run_num, 'off_set': off_set})
 
-            return data_dictionary
+            self.log.info("successfully retrieved data")
 
+            return data_dictionary
 
         except mariadb.Error as err:
             self.log.error(f"Error retrieving data: {err}")
-        else:
-            self.log.info("successfully retrieved data")
 
 
     def dict_to_csv(self, date: str):
-        # retrieve data from run date
+        """
+        Converts the retrieved data into a CSV file format and save it to ./retrieved_data/
+        :param date: date string in the format %Y:%m:%d %H:%M:%S of the run
+        :type date: string
+        :return: csv_file: filepath to the CSV file
+        :rtype: string
+        """
         payload = self.retrieve_data(date)
-
-        self.log.info(f"retrieved data from {date}")
 
         csv_file = f"./retrieved_data/{date}_data.csv"
 
-        # Writing to CSV file
         with open(csv_file, mode="w", newline="") as file:
-            # Define the fieldnames (column names)
             fieldnames = list(payload.keys())
 
-            # Create a DictWriter object
             writer = csv.DictWriter(file, fieldnames=fieldnames)
 
-            # Write the header row
             writer.writeheader()
 
-            # Transpose: convert list of columns → list of rows
+            #transpose rows
             rows = zip(*[payload[key] for key in fieldnames])
 
-            # Write data rows
             for row_values in rows:
                 row_dict = dict(zip(fieldnames, row_values))
                 writer.writerow(row_dict)
@@ -271,6 +307,12 @@ class DB:
     #Helper Functions
 
     def create_table(self, payload: dict):
+        """
+        Creates a new table in the database based on the payload data. If the table doesn't exist for that flex case, it creates a new one.
+        :param payload: dictionary containing the sensor data and metadata
+        :type payload: dictionary
+        :exception mariadb.Error: if there is an error creating the table
+        """
         name = payload['flexcase']
 
         sensors = get_sensors(payload)
@@ -278,32 +320,45 @@ class DB:
         if not isinstance(name, str) or len(name)==0:
             return None
         try:
-            #create the table
             self.cur.execute(f"CREATE TABLE IF NOT EXISTS {name} (run_num INT, off_set DOUBLE DEFAULT 0, PRIMARY KEY (run_num, off_set), FOREIGN KEY (run_num) REFERENCES run_table(run_num) ON DELETE CASCADE);")
             TABLE_NAMES.append(name)
-            self.log.info("table_created")
 
             self.add_col(name, sensors)
         except mariadb.Error as err:
             self.log.error(f"Error creating table {name}: {err}")
-        else:
-            self.log.info(f"table {name} successfully created")
 
     def add_col(self, table_name: str, sensors: list):
-        #TODO type checking params
-        # insert the sensors
+        """
+        Adds new columns to the specified table for each sensor in the list.
+        :param table_name: name of the table to add columns to
+        :type table_name: string
+        :param sensors: list of sensor names to add as columns
+        :type sensors: list
+        """
         for sensor in sensors:
             self.cur.execute(f"ALTER TABLE {table_name} ADD COLUMN {sensor} DOUBLE;")
 
     def retrieve_run_num(self, date: str):
+        """
+        Retrieves the run number for a given date from the database.
+        :param date: date string in the format %Y:%m:%d %H:%M:%S of the run
+        :type date: string
+        :return: the run number
+        :rtype: int
+        """
         date = datetime.datetime.strptime(date, "%Y:%m:%d %H:%M:%S")
         self.cur.execute(f"SELECT run_num FROM {TABLE_NAMES[0]} WHERE run_id = %s", (date,))
-        id = self.cur.fetchall()[0][0]
-        self.log.info(f"successfully retrieved run number {id} from {TABLE_NAMES[0]}")
-        return id
+        run_num = self.cur.fetchall()[0][0]
+        return run_num
 
     def get_existing_cols(self, table_name: str):
-        # (table name, database name)
+        """
+        Retrieves the existing columns of a specified table from the database.
+        :param table_name: name of the table to check
+        :type table_name: string
+        :return: list of existing column names
+        :rtype: list
+        """
         strings = (table_name, 'datadrive')
         self.cur.execute(f"SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = %s AND TABLE_SCHEMA = %s;", strings)
         existing_cols = self.cur.fetchall()
@@ -311,30 +366,47 @@ class DB:
         return existing_cols
 
     def clear_tables(self):
+        """
+        Clears all entries from the specified tables in the database.
+        :exception mariadb.Error: if there is an error clearing the tables
+        """
         try:
-            self.log.info("clearing table")
             for table in TABLE_NAMES:self.cur.execute(f"DELETE FROM {table}")
-            self.log.info("successfully cleared table")
         except mariadb.Error as err:
             self.log.error(f'failed to clear table entries: {err}')
-        else:
-            self.log.info('successfully cleared table entries')
 
     def insert_into_run_table(self, date: str):
+        """
+        Inserts a new entry into the run_table with the given date if it doesn't already exist.
+        :param date: date string in the format %Y:%m:%d %H:%M:%S of the run
+        :type date: string
+        """
         self.cur.execute(
             f"INSERT INTO {TABLE_NAMES[0]} (run_id) SELECT %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[0]} WHERE run_id = %s);",
             (date, date)
         )
 
-        self.log.info(f"successfully inserted date into table: {TABLE_NAMES[0]}")
-
-    def insert_meta_data(self, id: str|int, meta_data: dict):
+    def insert_meta_data(self, run_num: str|int, meta_data: dict):
+        """
+        Inserts metadata information into the run_table for a specific run number.
+        :param run_num: run number to insert metadata for
+        :type run_num: string|int
+        :param meta_data: metadata information to be added to the payload
+        :type meta_data: dictionary
+        """
         driver = meta_data['driver']
         conditions = meta_data['conditions']
 
-        self.cur.execute(f"UPDATE {TABLE_NAMES[0]} SET conditions = %s, driver = %s WHERE run_num = %s;", (conditions, driver, id))
+        self.cur.execute(f"UPDATE {TABLE_NAMES[0]} SET conditions = %s, driver = %s WHERE run_num = %s;", (conditions, driver, run_num))
 
-    def insert_into_units_table(self, payload):
+    def insert_into_units_table(self, payload: dict):
+        """
+        Inserts unit information into the unit_table for each sensor in the payload. It checks if the table doesn't already contain a unit for that sensor.
+        :param payload: dictionary containing units, can contain other data as well without affecting fucntionality
+        :type payload: dictionary
+        :return: payload: the original payload WITHOUT the units information
+        :rtype: dictionary
+        """
         units_list = payload.pop('units')
         for unit_tuple in units_list:
             sensor = str(unit_tuple[0])
@@ -343,36 +415,53 @@ class DB:
                 f"INSERT INTO {TABLE_NAMES[1]} (sensor, units) SELECT %s, %s WHERE NOT EXISTS (SELECT 1 FROM {TABLE_NAMES[1]} WHERE sensor = %s);",
                 (sensor, unit, sensor)
             )
-        self.log.info(f"successfully inserted date into table: {TABLE_NAMES[1]}")
         return payload
 
-    def insert_into_flexcase_table(self, filtered_data: dict, id: str|int, key_strings, sensor_names: list, table_name: str):
+    def insert_into_flexcase_table(self, filtered_data: dict, run_num: str|int, key_strings, sensor_names: list, table_name: str):
+        """
+        Inserts sensor data into the specified flexcase table for a given run number. It checks if the table doesn't already contain data for that run number.
+        :param filtered_data: dictionary containing sensor data and sensor names as keys
+        :type filtered_data: dictionary
+        :param run_num: run number to insert data for
+        :type run_num: string|int
+        :param key_strings: string of sensor names separated by commas
+        :type key_strings: string
+        :param sensor_names: list of sensor names to be inserted into the table
+        :type sensor_names: list
+        :param table_name: name of the table to insert data into
+        :type table_name: string
+        :exception mariadb.Error: if there is an error inserting the data it tries to add the missing columns then insert
+        """
+        run_num = int(run_num)
+
         for elements in zip(*filtered_data.values()):
             try:
                 if len(filtered_data.keys()) <= 1:
                     continue
                 self.cur.execute(
-                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%s;, [id]"
+                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%d;", [run_num]
                 )
             except:
-                # get missing columns and add them to table before inserting
-                missing_cols = [x for x in sensor_names if x not in self.get_existing_cols(table_name)]
+                missing_cols = [sensor for sensor in sensor_names if sensor not in self.get_existing_cols(table_name)]
                 self.add_col(table_name, missing_cols)
 
                 self.cur.execute(
-                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [id]
+                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [run_num]
                 )
-                self.log.info(f"successfully inserted into table: {table_name}")
 
-    def _set_kpis(self, id: str|int):
-
+    def _set_kpis(self, run_num: str|int):
+        """
+        Calculates and updates the maximum and average absolute values for specified sensors in the run_table.
+        :param run_num: run number to calculate KPIs for
+        :type run_num: string|int
+        :exception mariadb.Error: if there is an error calculating the KPIs
+        """
         try:
             for sensor, table in KPI_SENSORS:
-                self.log.info(f'calculating max and avg {sensor} for run_num {id}')
                 self.cur.execute(f"""UPDATE run_table SET
-                max_{sensor} = (SELECT MAX(ABS({sensor})) FROM {table} WHERE run_num = {id}),
-                avg_{sensor} = (SELECT AVG(ABS({sensor})) FROM {table} WHERE run_num = {id})
-                WHERE run_num = {id};""")
+                max_{sensor} = (SELECT MAX(ABS({sensor})) FROM {table} WHERE run_num = {run_num}),
+                avg_{sensor} = (SELECT AVG(ABS({sensor})) FROM {table} WHERE run_num = {run_num})
+                WHERE run_num = {run_num};""")
 
         except mariadb.Error as err:
             self.log.error(f"couldn't calculate max or avg: {err}")
@@ -388,6 +477,28 @@ class DB:
             driver=None,
             weather=None
     ):
+        """
+        Filters the run_table based on specified thresholds and conditions.
+        :param max_rt_IMUaY_thresh: Maximum threshold for rt_IMUaY, lateral acceleration sensor from IMU
+        :type max_rt_IMUaY_thresh: int | double
+        :param max_GPS_HorSpd_thresh: Maximum threshold for GPS_HorSpd, horizontal speed sensor from GPS
+        :type max_GPS_HorSpd_thresh: int | double
+        :param avg_rt_IMUaY_min: Minimum average threshold for rt_IMUaY, lateral acceleration sensor from IMU
+        :type avg_rt_IMUaY_min: int | double
+        :param avg_rt_IMUaY_max: Maximum average threshold for rt_IMUaY, lateral acceleration sensor from IMU
+        :type avg_rt_IMUaY_max: int | double
+        :param avg_GPS_HorSpd_min: Minimum average threshold for GPS_HorSpd, horizontal speed sensor from GPS
+        :type avg_GPS_HorSpd_min: int | double
+        :param avg_GPS_HorSpd_max: Maximum average threshold for GPS_HorSpd, horizontal speed sensor from GPS
+        :type avg_GPS_HorSpd_max: int | double
+        :param driver: Name of the driver to filter by
+        :type driver: string
+        :param weather: Weather conditions to filter by
+        :type weather: string
+        :return: List of run numbers that match the specified criteria
+        :rtype: list
+        :raises mariadb.Error: if there is an error executing the query
+        """
         try:
             base_query = "SELECT run_num FROM run_table"
             conditions = []
@@ -430,9 +541,8 @@ class DB:
             if conditions:
                 query = base_query + " WHERE " + " AND ".join(conditions)
             else:
-                query = base_query  # No filters applied
+                query = base_query
 
-            # Execute the query
             self.cur.execute(query, params)
             return self.cur.fetchall()
 
@@ -441,6 +551,15 @@ class DB:
             return None
 
     def get_run_info(self, run_nums: list):
+        """
+        Retrieves run information for a list of run numbers from the database.
+        :param run_nums: list of run numbers to retrieve information for
+        :type run_nums: list
+        :return: list of run meta information
+        :rtype: list
+        :raises mariadb.Error: if there is an error executing the query
+        :raises TypeError: if the run number returns no results and it tries to access the index
+        """
         run_info = []
 
         try:
@@ -460,12 +579,26 @@ class DB:
             return None
 
     def retrieve_run_dates(self):
+        """
+        Retrieves all run dates from the run_table.
+        :return: list of run dates
+        :rtype: list
+        """
         self.cur.execute(f"SELECT run_id FROM {TABLE_NAMES[0]}")
 
         payload = self.cur.fetchall()
-        return [str(x[0]) for x in payload]
+        return [str(run_id[0]) for run_id in payload]
 
     def retrieve_sensor_data(self, table_name: str, run_num: str|int):
+        """
+        Retrieves sensor data from a specified table for a given run number.
+        :param table_name: name of the table (flexcase) to retrieve data from
+        :type table_name: string
+        :param run_num: run number to retrieve data for
+        :type run_num: string|int
+        :return: dictionary containing sensor data and metadata
+        :rtype: dictionary
+        """
         cols = self.get_existing_cols(table_name)
         self.connection.commit()
         self.cur.execute(f"SELECT * FROM {table_name} WHERE run_num = %s", (run_num,))
@@ -482,15 +615,19 @@ class DB:
 
             formated_payload[str(cols[index])] = list(payload[index])
 
-        # formated_payload.update({'flexcase': table_name})
-
         #TODO uncomment
         # formated_payload.update({'units': self.get_units(cols)})
-
 
         return formated_payload
 
     def get_units(self, sensors: list):
+        """
+        Retrieves the units for the specified sensors from the unit_table.
+        :param sensors: list of sensor names to retrieve units for
+        :type sensors: list
+        :return: list of tuples containing sensor names and their respective units
+        :rtype: list
+        """
         if sensors.__contains__('run_num'):
             sensors.remove('run_num')
         if sensors.__contains__('off_set'):
@@ -502,7 +639,9 @@ class DB:
         return self.cur.fetchall()
 
     def close_con(self):
-        # Close the cursor and database connection
+        """
+        Closes the database connection and cursor.
+        """
         if self.cur:
             self.cur.close()
             self.log.info("cursor closed")
