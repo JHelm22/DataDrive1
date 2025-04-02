@@ -10,18 +10,10 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // Set size for 1024x600 screen (fixed size for now)
-    this->setFixedSize(1000, 580);
-
-    // Directly set the central widget without a scroll area
+    // Set central widget for proper layout scaling
     this->setCentralWidget(ui->centralwidget);
 
-    // Resize text input boxes
-    ui->textEdit_driver->setFixedHeight(60);
-    ui->textEdit_weather->setFixedHeight(60);
-    ui->textEdit_other->setFixedHeight(60);
-
-    // Enable scrollbars for each QTextEdit (only when needed)
+    // Optional: scrollbars in case text gets long
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
@@ -30,29 +22,22 @@ MainWindow::MainWindow(QWidget *parent)
     ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
-    // Initialize and update date/time
     updateDateTime();
 
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &MainWindow::updateDateTime);
-    timer->start(1000);  // Update every 1 second
+    timer->start(1000);  // Update every second
 }
-
-
-
-
-
-
 
 MainWindow::~MainWindow()
 {
-    delete ui;  // Cleanup the UI pointer
+    delete ui;
 }
 
 void MainWindow::updateDateTime()
 {
     QString currentDateTime = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss");
-    ui->lineEdit_dateTime->setPlainText(currentDateTime);  // Update the date/time in the UI
+    ui->lineEdit_dateTime->setPlainText(currentDateTime);
 }
 
 void MainWindow::storeValues()
@@ -76,13 +61,12 @@ QMap<QString, QString> MainWindow::getStoredValues() const
 
 void MainWindow::on_pushButton_clicked()
 {
-    storeValues();  // Save values before opening SecondWindow
-    this->hide();  // Hide the main window
+    storeValues();
+    this->hide();
 
-    // Open SecondWindow as a modal dialog
     SecondWindow *secWind = new SecondWindow(this);
     secWind->setModal(true);
-    secWind->exec();  // Run modal dialog
+    secWind->exec();
 
-    this->show();  // Show the main window after closing SecondWindow
+    this->show();
 }

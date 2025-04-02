@@ -1,9 +1,7 @@
 #include "secondwindow.h"
 #include "ui_secondwindow.h"
-#include <QVBoxLayout>
-#include <QLabel>
-#include <QPushButton>
-
+#include <QDateTime>
+#include <QDebug>
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
@@ -16,54 +14,31 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     , wifiProcess(new QProcess(this))
 {
     ui->setupUi(this);
-    this->setFixedSize(1000, 580);  // Fit small screens
 
-    // Main layout directly on the dialog
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
-
-    // Use stored values from MainWindow
+    // Fill the static labels using stored values
     if (mainWindow) {
         auto values = mainWindow->getStoredValues();
-        QLabel *labelDateTime = new QLabel("Date & Time: " + values["dateTime"]);
-        QLabel *labelDriver = new QLabel("Driver: " + values["driver"]);
-        QLabel *labelWeather = new QLabel("Weather: " + values["weather"]);
-
-        labelDateTime->setStyleSheet("font-weight: bold; color: blue;");
-        labelDriver->setStyleSheet("font-weight: bold; color: green;");
-        labelWeather->setStyleSheet("font-weight: bold; color: red;");
-
-        mainLayout->addWidget(labelDateTime);
-        mainLayout->addWidget(labelDriver);
-        mainLayout->addWidget(labelWeather);
+        ui->label_dateTime->setText("Date & Time: " + values["dateTime"]);
+        ui->label_driver->setText("Driver: " + values["driver"]);
+        ui->label_weather->setText("Weather: " + values["weather"]);
+        ui->label_other->setText("Other: " + values["other"]);
     }
 
-    // Buttons
-    approveAndRunButton = new QPushButton("Approve and Run");
-    endRunButton = new QPushButton("End Run");
-    checkNetworkButton = new QPushButton("Check Network");
-    networkStatusLabel = new QLabel("Network Status: Unknown");
-    mergeButton = new QPushButton("Merge");
-    uploadButton = new QPushButton("Upload");
+    // Add functionality for the UI pushButton (Edit Metadata / Go Back)
+    connect(ui->pushButton, &QPushButton::clicked, this, &SecondWindow::on_pushButton_clicked);
 
-    QVBoxLayout *buttonLayout = new QVBoxLayout();
-    buttonLayout->addWidget(checkNetworkButton);
-    buttonLayout->addWidget(networkStatusLabel);
-    buttonLayout->addWidget(approveAndRunButton);
-    buttonLayout->addWidget(endRunButton);
+    // Create and connect action buttons (defined dynamically, not in .ui)
+    approveAndRunButton = new QPushButton("Approve and Run", this);
+    endRunButton = new QPushButton("End Run", this);
+    checkNetworkButton = new QPushButton("Check Network", this);
+    networkStatusLabel = new QLabel("Network Status: Unknown", this);
+    mergeButton = new QPushButton("Merge", this);
+    uploadButton = new QPushButton("Upload", this);
 
-    QHBoxLayout *mergeUploadLayout = new QHBoxLayout();
-    mergeUploadLayout->addWidget(mergeButton);
-    mergeUploadLayout->addWidget(uploadButton);
-    buttonLayout->addLayout(mergeUploadLayout);
+    // Optional: arrange those extra buttons in a custom layout if desired
+    // You could add them to a dedicated QWidget with its own layout in the .ui file
+    // For now, they remain dynamically added and connected
 
-    QHBoxLayout *buttonRow = new QHBoxLayout();
-    buttonRow->addStretch();
-    buttonRow->addLayout(buttonLayout);
-
-    mainLayout->addStretch();
-    mainLayout->addLayout(buttonRow);
-
-    // Connect signals
     connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
     connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
@@ -71,25 +46,17 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
 }
 
-
-
-
-
-
-
-
 SecondWindow::~SecondWindow()
 {
-    delete ui;  // Standard Qt cleanup
+    delete ui;
 }
 
-// Function to handle the "Approve and Run" button click
 void SecondWindow::onApproveAndRunClicked()
 {
     if (mainWindow) {
         storedValues = mainWindow->getStoredValues();
         storedValues["status"] = "Approved";
-        storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy:MM:dd HH:mm:ss"); // Correct format
+        storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy:MM:dd HH:mm:ss");
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
@@ -102,7 +69,6 @@ void SecondWindow::onApproveAndRunClicked()
     }
 }
 
-// Function to handle the "End Run" button click
 void SecondWindow::onEndRunClicked()
 {
     if (process->state() == QProcess::Running) {
@@ -115,36 +81,32 @@ void SecondWindow::onEndRunClicked()
     process2->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
 
-// Function to handle the "Merge" button click
 void SecondWindow::onMergeClicked()
 {
     process3->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/merge.py");
 }
 
-// Function to handle the "Upload" button click
 void SecondWindow::onUploadClicked()
 {
     QMap<QString, QString> storedValues = mainWindow->getStoredValues();
     QString dateTime = storedValues["dateTime"];
 
-    // Convert existing datetime to required format
     QDateTime dateTimeObj = QDateTime::fromString(dateTime, "yyyy-MM-dd HH:mm:ss");
     QString formattedDateTime = dateTimeObj.toString("yyyy:MM:dd HH:mm:ss");
 
     QString driver = storedValues["driver"];
     QString weather = storedValues["weather"];
 
-    // Construct JSON string
     QString jsonString = QString("{\"date\": \"%1\", \"driver\": \"%2\", \"conditions\": \"%3\"}")
-                                .arg(formattedDateTime)  
-                                .arg(driver)
-                                .arg(weather);
+                             .arg(formattedDateTime)
+                             .arg(driver)
+                             .arg(weather);
 
     qDebug() << "Uploading data:" << jsonString;
 
-    process4->start("/usr/bin/python3", QStringList() 
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py" 
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv" 
+    process4->start("/usr/bin/python3", QStringList()
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py"
+        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
         << jsonString);
 
     if (!process4->waitForFinished()) {
@@ -156,11 +118,11 @@ void SecondWindow::onUploadClicked()
     }
 }
 
-// Function to handle the "Check Network" button click
 void SecondWindow::onCheckNetworkClicked()
 {
     wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "list");
     if (!wifiProcess->waitForFinished()) return;
+
     QString output = wifiProcess->readAllStandardOutput();
     if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
         wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "connect" << "bucknell.edu");
