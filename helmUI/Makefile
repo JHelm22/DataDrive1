@@ -12,10 +12,10 @@ MAKEFILE      = Makefile
 
 CC            = gcc
 CXX           = g++
-DEFINES       = -DQT_DEPRECATED_WARNINGS -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB
+DEFINES       = -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)
 CXXFLAGS      = -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)
-INCPATH       = -I. -I. -isystem /usr/include/arm-linux-gnueabihf/qt5 -isystem /usr/include/arm-linux-gnueabihf/qt5/QtGui -isystem /usr/include/arm-linux-gnueabihf/qt5/QtCore -I. -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++
+INCPATH       = -I. -isystem /usr/include/arm-linux-gnueabihf/qt5 -isystem /usr/include/arm-linux-gnueabihf/qt5/QtWidgets -isystem /usr/include/arm-linux-gnueabihf/qt5/QtGui -isystem /usr/include/arm-linux-gnueabihf/qt5/QtCore -I. -I. -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++
 QMAKE         = /usr/lib/qt5/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -38,7 +38,7 @@ DISTNAME      = helmUI1.0.0
 DISTDIR = /home/pi/Documents/seniordesigndatadriven/helmUI/.tmp/helmUI1.0.0
 LINK          = g++
 LFLAGS        = -Wl,-O1
-LIBS          = $(SUBLIBS) -lQt5Gui -lQt5Core -lGLESv2 -lpthread -latomic 
+LIBS          = $(SUBLIBS) -L/usr/lib/arm-linux-gnueabihf -lQt5Widgets -lQt5Gui -lQt5Core -lGLESv2 -lpthread -latomic 
 AR            = ar cqs
 RANLIB        = 
 SED           = sed
@@ -52,24 +52,11 @@ OBJECTS_DIR   = ./
 
 SOURCES       = main.cpp \
 		mainwindow.cpp \
-		secondwindow.cpp \
-		helmNewFeatures/mainwindow.cpp \
-		helmNewFeatures/secondwindow.cpp \
-		build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp \
-		build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp \
-		build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx moc_mainwindow.cpp \
+		secondwindow.cpp moc_mainwindow.cpp \
 		moc_secondwindow.cpp
 OBJECTS       = main.o \
 		mainwindow.o \
 		secondwindow.o \
-		mainwindow.o \
-		secondwindow.o \
-		main.o \
-		mainwindow.o \
-		secondwindow.o \
-		CMakeCXXCompilerId.o \
-		CMakeCXXCompilerId.o \
-		src.o \
 		moc_mainwindow.o \
 		moc_secondwindow.o
 DIST          = /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
@@ -127,6 +114,7 @@ DIST          = /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/default_pre.prf \
@@ -137,6 +125,7 @@ DIST          = /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/resources.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/moc.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/opengl.prf \
+		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/uic.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/thread.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qmake_use.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/file_copies.prf \
@@ -145,20 +134,9 @@ DIST          = /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/yacc.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/lex.prf \
 		helmUI.pro mainwindow.h \
-		secondwindow.h \
-		ui_mainwindow.h \
-		ui_secondwindow.h \
-		build/ui_mainwindow.h \
-		build/ui_secondwindow.h \
-		helmNewFeatures/mainwindow.h \
-		helmNewFeatures/secondwindow.h \
+		secondwindow.h main.cpp \
 		mainwindow.cpp \
-		secondwindow.cpp \
-		helmNewFeatures/mainwindow.cpp \
-		helmNewFeatures/secondwindow.cpp \
-		build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp \
-		build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp \
-		build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx
+		secondwindow.cpp
 QMAKE_TARGET  = helmUI
 DESTDIR       = 
 TARGET        = helmUI
@@ -167,7 +145,7 @@ TARGET        = helmUI
 first: all
 ####### Build rules
 
-$(TARGET):  $(OBJECTS)  
+$(TARGET): ui_mainwindow.h ui_secondwindow.h $(OBJECTS)  
 	$(LINK) $(LFLAGS) -o $(TARGET) $(OBJECTS) $(OBJCOMP) $(LIBS)
 
 Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.conf /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
@@ -225,6 +203,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/default_pre.prf \
@@ -235,6 +214,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/resources.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/moc.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/opengl.prf \
+		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/uic.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/thread.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qmake_use.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/file_copies.prf \
@@ -243,6 +223,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/yacc.prf \
 		/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/lex.prf \
 		helmUI.pro \
+		/usr/lib/arm-linux-gnueabihf/libQt5Widgets.prl \
 		/usr/lib/arm-linux-gnueabihf/libQt5Gui.prl \
 		/usr/lib/arm-linux-gnueabihf/libQt5Core.prl
 	$(QMAKE) -o Makefile helmUI.pro
@@ -301,6 +282,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qt_config.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.conf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/exclusive_builds.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/toolchain.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/default_pre.prf:
@@ -311,6 +293,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/resources.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/moc.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/opengl.prf:
+/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/uic.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/unix/thread.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/qmake_use.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/file_copies.prf:
@@ -319,6 +302,7 @@ Makefile: helmUI.pro /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++/qmake.co
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/yacc.prf:
 /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/lex.prf:
 helmUI.pro:
+/usr/lib/arm-linux-gnueabihf/libQt5Widgets.prl:
 /usr/lib/arm-linux-gnueabihf/libQt5Gui.prl:
 /usr/lib/arm-linux-gnueabihf/libQt5Core.prl:
 qmake: FORCE
@@ -333,11 +317,12 @@ dist: distdir FORCE
 	(cd `dirname $(DISTDIR)` && $(TAR) $(DISTNAME).tar $(DISTNAME) && $(COMPRESS) $(DISTNAME).tar) && $(MOVE) `dirname $(DISTDIR)`/$(DISTNAME).tar.gz . && $(DEL_FILE) -r $(DISTDIR)
 
 distdir: FORCE
-	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)helmUI/
+	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents mainwindow.h secondwindow.h ui_mainwindow.h ui_secondwindow.h build/ui_mainwindow.h build/ui_secondwindow.h helmNewFeatures/mainwindow.h helmNewFeatures/secondwindow.h mainwindow.h $(DISTDIR)/
-	$(COPY_FILE) --parents main.cpp mainwindow.cpp secondwindow.cpp helmNewFeatures/mainwindow.cpp helmNewFeatures/secondwindow.cpp build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx $(DISTDIR)/
+	$(COPY_FILE) --parents mainwindow.h secondwindow.h $(DISTDIR)/
+	$(COPY_FILE) --parents main.cpp mainwindow.cpp secondwindow.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents mainwindow.ui secondwindow.ui $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -369,53 +354,42 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -O2 -Wall -W -dM -E -o moc_predefs.h /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
+compiler_moc_header_make_all: moc_mainwindow.cpp moc_secondwindow.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp moc_mainwindow.cpp moc_secondwindow.cpp
+	-$(DEL_FILE) moc_mainwindow.cpp moc_secondwindow.cpp
 moc_mainwindow.cpp: mainwindow.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include mainwindow.h -o moc_mainwindow.cpp
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtWidgets -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/12 -I/usr/include/aarch64-linux-gnu/c++/12 -I/usr/include/c++/12/backward -I/usr/lib/gcc/aarch64-linux-gnu/12/include -I/usr/local/include -I/usr/include/aarch64-linux-gnu -I/usr/include mainwindow.h -o moc_mainwindow.cpp
 
 moc_secondwindow.cpp: mainwindow.h \
 		secondwindow.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include secondwindow.h -o moc_secondwindow.cpp
-
-moc_mainwindow.cpp: helmNewFeatures/mainwindow.h \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include helmNewFeatures/mainwindow.h -o moc_mainwindow.cpp
-
-moc_secondwindow.cpp: helmNewFeatures/mainwindow.h \
-		helmNewFeatures/secondwindow.h \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include helmNewFeatures/secondwindow.h -o moc_secondwindow.cpp
-
-moc_mainwindow.cpp: mainwindow.h \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include mainwindow.h -o moc_mainwindow.cpp
-
-moc_secondwindow.cpp: mainwindow.h \
-		secondwindow.h \
-		moc_predefs.h \
-		/usr/lib/qt5/bin/moc
-	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/8 -I/usr/include/arm-linux-gnueabihf/c++/8 -I/usr/include/c++/8/backward -I/usr/lib/gcc/arm-linux-gnueabihf/8/include -I/usr/local/include -I/usr/lib/gcc/arm-linux-gnueabihf/8/include-fixed -I/usr/include/arm-linux-gnueabihf -I/usr/include secondwindow.h -o moc_secondwindow.cpp
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/pi/Documents/seniordesigndatadriven/helmUI/moc_predefs.h -I/usr/lib/arm-linux-gnueabihf/qt5/mkspecs/linux-g++ -I/home/pi/Documents/seniordesigndatadriven/helmUI -I/usr/include/arm-linux-gnueabihf/qt5 -I/usr/include/arm-linux-gnueabihf/qt5/QtWidgets -I/usr/include/arm-linux-gnueabihf/qt5/QtGui -I/usr/include/arm-linux-gnueabihf/qt5/QtCore -I/usr/include/c++/12 -I/usr/include/aarch64-linux-gnu/c++/12 -I/usr/include/c++/12/backward -I/usr/lib/gcc/aarch64-linux-gnu/12/include -I/usr/local/include -I/usr/include/aarch64-linux-gnu -I/usr/include secondwindow.h -o moc_secondwindow.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
 compiler_moc_source_make_all:
 compiler_moc_source_clean:
+compiler_uic_make_all: ui_mainwindow.h ui_secondwindow.h
+compiler_uic_clean:
+	-$(DEL_FILE) ui_mainwindow.h ui_secondwindow.h
+ui_mainwindow.h: mainwindow.ui \
+		/usr/lib/qt5/bin/uic
+	/usr/lib/qt5/bin/uic mainwindow.ui -o ui_mainwindow.h
+
+ui_secondwindow.h: secondwindow.ui \
+		/usr/lib/qt5/bin/uic
+	/usr/lib/qt5/bin/uic secondwindow.ui -o ui_secondwindow.h
+
 compiler_yacc_decl_make_all:
 compiler_yacc_decl_clean:
 compiler_yacc_impl_make_all:
 compiler_yacc_impl_clean:
 compiler_lex_make_all:
 compiler_lex_clean:
-compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean 
+compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_uic_clean 
 
 ####### Compile
 
@@ -431,39 +405,6 @@ secondwindow.o: secondwindow.cpp secondwindow.h \
 		mainwindow.h \
 		ui_secondwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o secondwindow.cpp
-
-
-mainwindow.o: helmNewFeatures/mainwindow.cpp helmNewFeatures/mainwindow.h \
-		ui_mainwindow.h \
-		helmNewFeatures/secondwindow.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o helmNewFeatures/mainwindow.cpp
-
-secondwindow.o: helmNewFeatures/secondwindow.cpp helmNewFeatures/secondwindow.h \
-		helmNewFeatures/mainwindow.h \
-		ui_secondwindow.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o helmNewFeatures/secondwindow.cpp
-
-main.o: main.cpp mainwindow.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o main.cpp
-
-mainwindow.o: mainwindow.cpp mainwindow.h \
-		ui_mainwindow.h \
-		secondwindow.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o mainwindow.cpp
-
-secondwindow.o: secondwindow.cpp secondwindow.h \
-		mainwindow.h \
-		ui_secondwindow.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o secondwindow.cpp
-
-CMakeCXXCompilerId.o: build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CMakeCXXCompilerId.o build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp
-
-CMakeCXXCompilerId.o: build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CMakeCXXCompilerId.o build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp
-
-src.o: build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o src.o build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
