@@ -53,7 +53,6 @@ OBJECTS_DIR   = ./
 SOURCES       = main.cpp \
 		mainwindow.cpp \
 		secondwindow.cpp \
-		test_sql.cpp \
 		helmNewFeatures/mainwindow.cpp \
 		helmNewFeatures/secondwindow.cpp \
 		build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp \
@@ -63,7 +62,6 @@ SOURCES       = main.cpp \
 OBJECTS       = main.o \
 		mainwindow.o \
 		secondwindow.o \
-		test_sql.o \
 		mainwindow.o \
 		secondwindow.o \
 		main.o \
@@ -156,7 +154,6 @@ DIST          = /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/spec_pre.prf \
 		helmNewFeatures/secondwindow.h \
 		mainwindow.cpp \
 		secondwindow.cpp \
-		test_sql.cpp \
 		helmNewFeatures/mainwindow.cpp \
 		helmNewFeatures/secondwindow.cpp \
 		build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp \
@@ -340,7 +337,7 @@ distdir: FORCE
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/arm-linux-gnueabihf/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents mainwindow.h secondwindow.h ui_mainwindow.h ui_secondwindow.h build/ui_mainwindow.h build/ui_secondwindow.h helmNewFeatures/mainwindow.h helmNewFeatures/secondwindow.h mainwindow.h $(DISTDIR)/
-	$(COPY_FILE) --parents main.cpp mainwindow.cpp secondwindow.cpp test_sql.cpp helmNewFeatures/mainwindow.cpp helmNewFeatures/secondwindow.cpp build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx $(DISTDIR)/
+	$(COPY_FILE) --parents main.cpp mainwindow.cpp secondwindow.cpp helmNewFeatures/mainwindow.cpp helmNewFeatures/secondwindow.cpp build/CMakeFiles/3.31.1/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CompilerIdCXX/CMakeCXXCompilerId.cpp build/Desktop_Qt_6_8_0_MinGW_64_bit-Debug/CMakeFiles/CMakeScratch/TryCompile-cwmk2d/src.cxx $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -435,8 +432,6 @@ secondwindow.o: secondwindow.cpp secondwindow.h \
 		ui_secondwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o secondwindow.o secondwindow.cpp
 
-test_sql.o: test_sql.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o test_sql.o test_sql.cpp
 
 mainwindow.o: helmNewFeatures/mainwindow.cpp helmNewFeatures/mainwindow.h \
 		ui_mainwindow.h \
