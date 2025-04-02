@@ -2,6 +2,14 @@
 <ui version="4.0">
  <class>SecondWindow</class>
  <widget class="QDialog" name="SecondWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>350</width>
+    <height>289</height>
+   </rect>
+  </property>
   <property name="windowTitle">
    <string>Metadata Summary</string>
   </property>
@@ -105,6 +113,13 @@
       <widget class="QPushButton" name="uploadButton">
        <property name="text">
         <string>Upload</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="driveUploadButton">
+       <property name="text">
+        <string>Google Upload</string>
        </property>
       </widget>
      </item>
