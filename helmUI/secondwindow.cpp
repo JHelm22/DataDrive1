@@ -46,7 +46,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
-    connect(driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
+    connect(ui->driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
 
 }
 
