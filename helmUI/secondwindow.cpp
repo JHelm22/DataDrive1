@@ -39,11 +39,12 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     // You could add them to a dedicated QWidget with its own layout in the .ui file
     // For now, they remain dynamically added and connected
 
-    connect(approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
-    connect(endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
-    connect(checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
-    connect(mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
-    connect(uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+    connect(ui->approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
+    connect(ui->endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
+    connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
+    connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
+    connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+
 }
 
 SecondWindow::~SecondWindow()

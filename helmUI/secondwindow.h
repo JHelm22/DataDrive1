@@ -3,9 +3,8 @@
 
 #include <QDialog>
 #include <QMap>
-#include <QPushButton>
+#include <QVariant>
 #include <QProcess>
-#include <QLabel>
 #include "mainwindow.h"
 #include <QDebug>
 
@@ -22,24 +21,16 @@ public:
     ~SecondWindow();
 
 private slots:
-    void on_pushButton_clicked();  // Slot for returning to MainWindow
-    void onApproveAndRunClicked(); // Slot for running an executable
-    void onEndRunClicked();        // Slot for ending the process
-    void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
-    void onMergeClicked();         // Slot for merging CSV files
-    void onUploadClicked();        // Slot for uploading data
+    void on_pushButton_clicked();     // Return to MainWindow
+    void onApproveAndRunClicked();    // Start external app
+    void onEndRunClicked();           // Terminate process
+    void onCheckNetworkClicked();     // Connect to Wi-Fi
+    void onMergeClicked();            // Run merge script
+    void onUploadClicked();           // Upload data
 
 private:
     Ui::SecondWindow *ui;
     MainWindow *mainWindow;
-
-    QPushButton *approveAndRunButton;
-    QPushButton *endRunButton;
-    QPushButton *checkNetworkButton;
-    QPushButton *mergeButton;
-    QPushButton *uploadButton;
-
-    QLabel *networkStatusLabel;
 
     QProcess *process;
     QProcess *process2;
