@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 import logging
 import datetime
 import csv
-from PyQt5.QtCore import QVariant
+# from PyQt5.QtCore import QVariant
 
 """
 Output data format:
@@ -115,7 +115,9 @@ def insert_meta_data(meta_data, payload_list: list):
     :rtype: list
     """
     #Convert QVariant to python dictionary
-    meta_data = dict(QVariant(meta_data).value())
+    # meta_data = dict(QVariant(meta_data).value())
+
+    print(meta_data)
 
     for payload in payload_list:
         payload.update(meta_data)
@@ -641,7 +643,7 @@ class DB:
     def close_con(self):
         """
         Closes the database connection and cursor.
-        """
+    """
         if self.cur:
             self.cur.close()
             self.log.info("cursor closed")
