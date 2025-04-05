@@ -31,6 +31,7 @@ FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', '
 KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
 
 
+
 def get_sensors(payload):
     """
         Extracts and returns sensor names from a payload dictionary.
@@ -183,7 +184,7 @@ class DB:
             return None
 
         #TODO figure this out,  should it still be payload list or should it be dict? Do we still need it??
-        payload_list = insert_meta_data(meta_data, payload_list)
+        payload_list = self.add_meta_data(meta_data, payload_list)
 
         for payload in payload_list:
             for non_sensor in NON_SENSORS:
@@ -205,7 +206,7 @@ class DB:
 
                 run_num = self.retrieve_run_num(date)
 
-                self.add_meta_data(run_num)
+                self.insert_meta_data(run_num, payload)
 
                 sensor_data, keys_string, sensor_names = get_fields(payload)
 
@@ -382,7 +383,7 @@ class DB:
 
         self.cur.execute(f"UPDATE {TABLE_NAMES[0]} SET conditions = %s, driver = %s WHERE run_num = %s;", (conditions, driver, run_num))
 
-    def add_meta_data(self, meta_data: str | dict, payload_list: list):
+    def add_meta_data(self, meta_data: str | dict, payload_list: dict):
         """
         Updates the payload list with metadata information.
         :param meta_data: metadata information to be added to the payload
