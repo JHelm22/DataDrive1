@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 import logging
 import datetime
 import csv
-# from PyQt5.QtCore import QVariant
 
 """
 Output data format:
@@ -104,25 +103,7 @@ def parse_csv(fp: str):
 
     return payload
 
-def insert_meta_data(meta_data, payload_list: list):
-    """
-    Updates the payload list with metadata information.
-    :param meta_data: metadata information to be added to the payload in dict like Qt object
-    :type meta_data: QMap
-    :param payload_list: list of all the flexcase dictionaries to be inserted
-    :type payload_list: list
-    :return: list of all the flexcase dictionaries with metadata added
-    :rtype: list
-    """
-    #Convert QVariant to python dictionary
-    # meta_data = dict(QVariant(meta_data).value())
 
-    print(meta_data)
-
-    for payload in payload_list:
-        payload.update(meta_data)
-
-    return payload_list
 
 
 
@@ -224,7 +205,7 @@ class DB:
 
                 run_num = self.retrieve_run_num(date)
 
-                self.insert_meta_data(run_num, meta_data)
+                self.add_meta_data(run_num)
 
                 sensor_data, keys_string, sensor_names = get_fields(payload)
 
@@ -400,6 +381,26 @@ class DB:
         conditions = meta_data['conditions']
 
         self.cur.execute(f"UPDATE {TABLE_NAMES[0]} SET conditions = %s, driver = %s WHERE run_num = %s;", (conditions, driver, run_num))
+
+    def add_meta_data(self, meta_data: str | dict, payload_list: list):
+        """
+        Updates the payload list with metadata information.
+        :param meta_data: metadata information to be added to the payload
+        :type meta_data: string | dictionary
+        :param payload_list: list of all the flexcase dictionaries to be inserted
+        :type payload_list: list
+        :return: list of all the flexcase dictionaries with metadata added
+        :rtype: list
+        """
+        try:
+            meta_data = dict(meta_data)
+        except TypeError as err:
+            self.log.error(f"Error converting QVariant to dictionary: {err}")
+
+        for payload in payload_list:
+            payload.update(meta_data)
+
+        return payload_list
 
     def insert_into_units_table(self, payload: dict):
         """
