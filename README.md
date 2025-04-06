@@ -59,8 +59,8 @@ When searching and retrieving data, the program can be run on a separate compute
 
 2. **Clone the Repository**
    ```bash
-   git clone [repository-url]
-   cd [repository-name]
+   git clone https://gitlab.bucknell.edu/mkh016/seniordesigndatadriven.git
+   cd seniordesigndatadriven
    ```
 
 3. **Build the UI**
