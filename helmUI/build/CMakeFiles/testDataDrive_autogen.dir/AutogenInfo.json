@@ -269,21 +269,7 @@
 	"CROSS_CONFIG" : false,
 	"DEP_FILE" : "C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/testDataDrive_autogen/deps",
 	"DEP_FILE_RULE_NAME" : "testDataDrive_autogen/timestamp",
-	"HEADERS" : 
-	[
-		[
-			"C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/mainwindow.h",
-			"MU",
-			"EWIEGA46WW/moc_mainwindow.cpp",
-			null
-		],
-		[
-			"C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/secondwindow.h",
-			"MU",
-			"EWIEGA46WW/moc_secondwindow.cpp",
-			null
-		]
-	],
+	"HEADERS" : [],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/testDataDrive_autogen/include",
 	"MOC_COMPILATION_FILE" : "C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/testDataDrive_autogen/mocs_compilation.cpp",
@@ -353,24 +339,7 @@
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 8,
 	"SETTINGS_FILE" : "C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/build/CMakeFiles/testDataDrive_autogen.dir/AutogenUsed.txt",
-	"SOURCES" : 
-	[
-		[
-			"C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/main.cpp",
-			"MU",
-			null
-		],
-		[
-			"C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/mainwindow.cpp",
-			"MU",
-			null
-		],
-		[
-			"C:/Users/alecs/DataDrive/seniordesigndatadriven/helmUI/secondwindow.cpp",
-			"MU",
-			null
-		]
-	],
+	"SOURCES" : [],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
 	"UIC_SKIP" : [],

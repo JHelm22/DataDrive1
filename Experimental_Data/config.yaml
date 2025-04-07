@@ -1,0 +1,7 @@
+input_directory: 'watchDirectory'
+output_directory: 'convertedData'
+database:
+  user: 'datadrive'
+  password: 'oPheabiN3kaeselu'
+  host: 'dg.eg.bucknell.edu'
+  database: 'datadrive'

@@ -1,18 +1,30 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'mainwindow.h'
 **
+<<<<<<< HEAD
 ** Created by: The Qt Meta Object Compiler version 67 (Qt 5.11.3)
+=======
+** Created by: The Qt Meta Object Compiler version 67 (Qt 5.15.8)
+>>>>>>> main
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
+<<<<<<< HEAD
+=======
+#include <memory>
+>>>>>>> main
 #include "mainwindow.h"
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetatype.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'mainwindow.h' doesn't include <QObject>."
 #elif Q_MOC_OUTPUT_REVISION != 67
+<<<<<<< HEAD
 #error "This file was generated using the moc from 5.11.3. It"
+=======
+#error "This file was generated using the moc from 5.15.8. It"
+>>>>>>> main
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -45,7 +57,11 @@ QT_MOC_LITERAL(3, 34, 14) // "updateDateTime"
 static const uint qt_meta_data_MainWindow[] = {
 
  // content:
+<<<<<<< HEAD
        7,       // revision
+=======
+       8,       // revision
+>>>>>>> main
        0,       // classname
        0,    0, // classinfo
        2,   14, // methods
@@ -69,14 +85,20 @@ static const uint qt_meta_data_MainWindow[] = {
 void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     if (_c == QMetaObject::InvokeMetaMethod) {
+<<<<<<< HEAD
         MainWindow *_t = static_cast<MainWindow *>(_o);
         Q_UNUSED(_t)
+=======
+        auto *_t = static_cast<MainWindow *>(_o);
+        (void)_t;
+>>>>>>> main
         switch (_id) {
         case 0: _t->on_pushButton_clicked(); break;
         case 1: _t->updateDateTime(); break;
         default: ;
         }
     }
+<<<<<<< HEAD
     Q_UNUSED(_a);
 }
 
@@ -84,6 +106,19 @@ QT_INIT_METAOBJECT const QMetaObject MainWindow::staticMetaObject = {
     { &QMainWindow::staticMetaObject, qt_meta_stringdata_MainWindow.data,
       qt_meta_data_MainWindow,  qt_static_metacall, nullptr, nullptr}
 };
+=======
+    (void)_a;
+}
+
+QT_INIT_METAOBJECT const QMetaObject MainWindow::staticMetaObject = { {
+    QMetaObject::SuperData::link<QMainWindow::staticMetaObject>(),
+    qt_meta_stringdata_MainWindow.data,
+    qt_meta_data_MainWindow,
+    qt_static_metacall,
+    nullptr,
+    nullptr
+} };
+>>>>>>> main
 
 
 const QMetaObject *MainWindow::metaObject() const
