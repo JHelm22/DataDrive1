@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 import logging
 import datetime
 import csv
-from PyQt5.QtCore import QVariant
+#from PyQt5.QtCore import QVariant
 
 """
 Output data format:
@@ -95,8 +95,8 @@ def parse_csv(fp: str):
 
 def insert_meta_data(meta_data, payload_list: list):
     #Convert QVariant to python dictionary
-    meta_data = dict(QVariant(meta_data).value())
-
+    #meta_data = dict(QVariant(meta_data).value())
+    meta_data = dict(meta_data)
     #Update dictionary to contain meta data kv pairs
     for payload in payload_list:
         payload.update(meta_data)
