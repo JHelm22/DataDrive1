@@ -55,7 +55,7 @@ When searching and retrieving data, the program can be run on a separate compute
 ### Installation Steps
 
 1. **Connect to WiFi**
-   - Connect the Pi to the appropriate network (IOT or Bucknell.edu)
+   - Connect the Pi to Bucknell.edu
 
 2. **Clone the Repository**
    ```bash
@@ -130,7 +130,7 @@ If you encounter issues with Python or MariaDB dependencies, please see the full
 ## Contact Information
 
 For support, please contact our team members:
-- Alec Sanders (aws022@bucknell.edu)
+- Alec Sanders (aws022@bucknell.edu, asanders4205@gmail.com, or via LinkedIn): Raspberry Pi, User Interface
 - Harrison Halesworth (hrh004@bucknell.edu)
 - Hung Ngo (htn002@bucknell.edu)
 - Joseph Helm (jah085@bucknell.edu)
