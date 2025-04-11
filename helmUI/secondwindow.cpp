@@ -96,7 +96,6 @@ SecondWindow::~SecondWindow()
     delete ui;
 }
 
-<<<<<<< HEAD
 void SecondWindow::onApproveAndRunClicked()
 {
     if (mainWindow) {
@@ -106,7 +105,7 @@ void SecondWindow::onApproveAndRunClicked()
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
-        process->start("/usr/bin/gedit");
+        process->start("/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
         if (!process->waitForFinished()) {
             qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
         } else {
@@ -195,13 +194,6 @@ void SecondWindow::onDriveUploadClicked()
     } else {
         qDebug() << "Drive upload script executed successfully. Return code:" << process5->exitCode();
     }
-=======
-// Function to run executable and save metadata
-void SecondWindow::onApproveAndRunClicked()
-{
-    if (mainWindow) {
-        QMap<QString, QString> storedValues = mainWindow->getStoredValues();
->>>>>>> main
 
         // Save additional metadata
         storedValues["status"] = "Approved";
