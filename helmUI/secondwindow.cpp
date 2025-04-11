@@ -11,6 +11,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     , process2(new QProcess(this))
     , process3(new QProcess(this))
     , process4(new QProcess(this))
+    , process5(new QProcess(this))
     , wifiProcess(new QProcess(this))
 {
     ui->setupUi(this);
@@ -28,12 +29,15 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     connect(ui->pushButton, &QPushButton::clicked, this, &SecondWindow::on_pushButton_clicked);
 
     // Create and connect action buttons (defined dynamically, not in .ui)
+    /*
     approveAndRunButton = new QPushButton("Approve and Run", this);
     endRunButton = new QPushButton("End Run", this);
     checkNetworkButton = new QPushButton("Check Network", this);
     networkStatusLabel = new QLabel("Network Status: Unknown", this);
     mergeButton = new QPushButton("Merge", this);
     uploadButton = new QPushButton("Upload", this);
+    driveUploadButton = new QPushButton("Drive Upload", this);
+    */
 
     // Optional: arrange those extra buttons in a custom layout if desired
     // You could add them to a dedicated QWidget with its own layout in the .ui file
@@ -44,6 +48,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
+    connect(ui->driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
 
 }
 
@@ -85,6 +90,11 @@ void SecondWindow::onEndRunClicked()
 void SecondWindow::onMergeClicked()
 {
     process3->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/merge.py");
+    if (!process3->waitForFinished()) {
+        qDebug() << "Merge Failed. Return code:" << process3->exitCode();
+    } else {
+        qDebug() << "Merge script executed successfully. Return code:" << process3->exitCode();
+    }
 }
 
 void SecondWindow::onUploadClicked()
@@ -133,8 +143,29 @@ void SecondWindow::onCheckNetworkClicked()
     }
 }
 
+void SecondWindow::onDriveUploadClicked()
+{
+    QString scriptPath = "/C:/Users/josep/DataDrive/seniordesigndatadriven/helmUI/google_upload/upload.py";
+
+    QStringList arguments;
+    // Add any arguments your script requires here
+    // Example: arguments << "arg1" << "arg2";
+
+    process5->start("/usr/bin/python3", QStringList() << scriptPath << arguments);
+
+    if (!process5->waitForFinished()) {
+        qDebug() << "Drive upload failed. Return code:" << process5->exitCode();
+        qDebug() << "Standard Output:" << process5->readAllStandardOutput();
+        qDebug() << "Standard Error:" << process5->readAllStandardError();
+    } else {
+        qDebug() << "Drive upload script executed successfully. Return code:" << process5->exitCode();
+    }
+
+}
+
 void SecondWindow::on_pushButton_clicked()
 {
     if (mainWindow) mainWindow->show();
     this->close();
 }
+
