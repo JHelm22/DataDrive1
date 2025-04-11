@@ -84,12 +84,12 @@ void SecondWindow::onEndRunClicked()
         }
         qDebug() << "Process has been stopped.";
     }
-    process2->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
+    process2->start("/usr/bin/python3", QStringList() << "/Documents/seniordesigndatadriven/mat_to_csv_pi.py");
 }
 
 void SecondWindow::onMergeClicked()
 {
-    process3->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/merge.py");
+    process3->start("/usr/bin/python3", QStringList() << "/home/Documents/seniordesigndatadrivenhelmUI/merge.py");
     if (!process3->waitForFinished()) {
         qDebug() << "Merge Failed. Return code:" << process3->exitCode();
     } else {
@@ -116,8 +116,8 @@ void SecondWindow::onUploadClicked()
     qDebug() << "Uploading data:" << jsonString;
 
     process4->start("/usr/bin/python3", QStringList()
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py"
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
+        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/upload_script.py"
+        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/output_directory/test.csv"
         << jsonString);
 
     if (!process4->waitForFinished()) {
@@ -145,7 +145,7 @@ void SecondWindow::onCheckNetworkClicked()
 
 void SecondWindow::onDriveUploadClicked()
 {
-    QString scriptPath = "/C:/Users/josep/DataDrive/seniordesigndatadriven/helmUI/google_upload/upload.py";
+    QString scriptPath = "/Documents/seniordesigndatadriven/helmUI/google_upload/upload.py";
 
     QStringList arguments;
     // Add any arguments your script requires here
