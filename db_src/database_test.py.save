@@ -1,0 +1,29 @@
+import mariadb
+
+from random import randint
+from database import DB
+import datetime
+
+
+# Connect to MariaDB server (use correct IP address or localhost)
+db = DB()
+log = db.log
+    try:
+        # date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
+        # db.insert_sensor_data('output_directory/test.csv', {'driver': 'hurison hullswurth', 'date': date, 'conditions': 'rurney'})
+
+        # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
+        # print(db.retrieve_data(date))
+        # db.retrieve_se
+        run_num = db.filter_kpis(1, 4, driver='hurison hullswurth', weather="rurney")
+        run_info = db.get_run_info(run_num)
+        print(run_info)
+    except mariadb.Error as err:
+        log.error(f"{err}")
+        # db.clear_table()
+    # else:
+        # Commit the changes to the database
+        # log.info("Data has been uploaded to the MariaDB database.")
+        # db.clear_tables()
+    finally:
+        db.close_con()
