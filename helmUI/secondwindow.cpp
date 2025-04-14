@@ -99,12 +99,13 @@ void SecondWindow::onApproveAndRunClicked() {
 
         QString program = "sudo";
         QStringList arguments;
-        //arguments << "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf";
-        arguments << "ls /home/pi/MATLAB_ws/R2023a"; // Example command to list the file
+        //arguments << "-E" "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf";
+        arguments << "-E" << "ls" << "."; // Example command to list the file
 
 
         QProcess *process = new QProcess(this); // Allocate QProcess on the heap.
-        process->start(program, arguments);
+        process->setWorkingDirectory("/home/pi");
+	process->start(program, arguments);
 
         if (process->waitForFinished()) {
             qDebug() << "Process finished successfully. Return code:" << process->exitCode();
