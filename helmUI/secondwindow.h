@@ -29,6 +29,7 @@ private slots:
     void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
     void onMergeClicked();         // Slot for merging CSV files
     void onUploadClicked();        // Slot for uploading data
+    void onDriveUploadClicked();
 
 private:
     Ui::SecondWindow *ui;
@@ -39,6 +40,7 @@ private:
     QPushButton *checkNetworkButton;
     QPushButton *mergeButton;
     QPushButton *uploadButton;
+    QPushButton *driveUploadButton;
 
     QLabel *networkStatusLabel;
 
@@ -46,6 +48,7 @@ private:
     QProcess *process2;
     QProcess *process3;
     QProcess *process4;
+    QProcess *process5;
     QProcess *wifiProcess;
 
     QVariant storedData;
