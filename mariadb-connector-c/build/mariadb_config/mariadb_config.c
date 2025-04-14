@@ -34,8 +34,8 @@ static char *mariadb_progname;
 #define LIBS    "-L%s/lib/mariadb/ -lmariadb"
 #define LIBS_SYS "-ldl -lm -lpthread -lssl -lcrypto"
 #define CFLAGS  INCLUDE
-#define VERSION "10.8.4"
-#define CC_VERSION "3.3.3"
+#define VERSION "10.8.8"
+#define CC_VERSION "3.4.6"
 #define PLUGIN_DIR "%s/lib/mariadb/plugin"
 #define SOCKET  "/tmp/mysql.sock"
 #define PORT "3306"
@@ -49,7 +49,7 @@ static char *mariadb_progname;
 #define PKG_LIBDIR "%s/lib/mariadb"
 
 #ifdef HAVE_EMBEDDED
-#define EMBEDDED_LIBS "-L/usr/local/lib/mariadb/ -lmariadbd -ldl -lm -lpthread -lssl -lcrypto"
+#define EMBEDDED_LIBS "-L/usr/lib/mariadb/ -lmariadbd -ldl -lm -lpthread -lssl -lcrypto"
 #endif
 
 #if defined(SOLARIS) || defined(__sun)
@@ -175,7 +175,9 @@ static void mariadb_get_install_location()
     goto end;
   else {
 #if defined(__APPLE__)
-    unsigned int len= PATH_MAX;
+    // If reading the path was successful, then *bufsize is
+    // unchanged.
+    unsigned int len= PATH_MAX - 1;
     if (_NSGetExecutablePath(p, &len) != 0)
       *p= 0;
     else
@@ -225,7 +227,7 @@ end:
   }
   if (!p || !p[0])
   {
-    strncpy(installation_dir, "/usr/local", PATH_MAX - 1);
+    strncpy(installation_dir, "/usr", PATH_MAX - 1);
     return;
   }
 }

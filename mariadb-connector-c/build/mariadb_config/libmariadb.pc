@@ -6,12 +6,12 @@
 #  Dan Nicholson’s Guide to pkg-config (http://www.freedesktop.org/wiki/Software/pkg-config/)
 #
 
-prefix=/usr/local
+prefix=/usr
 includedir=${prefix}/include/mariadb/
 libdir=${prefix}/lib/mariadb/
 
 Name: libmariadb
-Version: 3.3.3
+Version: 3.4.6
 Description: MariaDB Connector/C dynamic library
 Cflags: -I${includedir}
 Libs: -L${libdir} -lmariadb

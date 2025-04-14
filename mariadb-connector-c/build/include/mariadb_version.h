@@ -10,9 +10,9 @@
 #include <custom_conf.h>
 #else
 #define PROTOCOL_VERSION		10
-#define MARIADB_CLIENT_VERSION_STR	"10.8.4"
+#define MARIADB_CLIENT_VERSION_STR	"10.8.8"
 #define MARIADB_BASE_VERSION		"mariadb-10.8"
-#define MARIADB_VERSION_ID		100804
+#define MARIADB_VERSION_ID		100808
 #define MARIADB_PORT	        	3306
 #define MARIADB_UNIX_ADDR               "/tmp/mysql.sock"
 #ifndef MYSQL_UNIX_ADDR
@@ -23,14 +23,14 @@
 #endif
 
 #define MYSQL_CONFIG_NAME               "my"
-#define MYSQL_VERSION_ID                100804
-#define MYSQL_SERVER_VERSION            "10.8.4-MariaDB"
+#define MYSQL_VERSION_ID                100808
+#define MYSQL_SERVER_VERSION            "10.8.8-MariaDB"
 
-#define MARIADB_PACKAGE_VERSION "3.3.3"
-#define MARIADB_PACKAGE_VERSION_ID 30303
+#define MARIADB_PACKAGE_VERSION "3.4.6"
+#define MARIADB_PACKAGE_VERSION_ID 30406
 #define MARIADB_SYSTEM_TYPE "Linux"
 #define MARIADB_MACHINE_TYPE "armv7l"
-#define MARIADB_PLUGINDIR "/usr/local/lib/mariadb/plugin"
+#define MARIADB_PLUGINDIR "/usr/lib/mariadb/plugin"
 
 /* mysqld compile time options */
 #ifndef MYSQL_CHARSET
@@ -39,6 +39,6 @@
 #endif
 
 /* Source information */
-#define CC_SOURCE_REVISION "d9af4fcbc6a7c0ab72b38bb47e0d4fa1f1f83316"
+#define CC_SOURCE_REVISION "b0e31d6f29ca5ec287be37a6aef0ebed47297773"
 
 #endif /* _mariadb_version_h_ */

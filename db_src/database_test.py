@@ -1,5 +1,5 @@
 import mariadb
-
+import faulthandler
 from random import randint
 from database import DB
 import datetime
@@ -28,6 +28,7 @@ def gen_rand_data(flexcase='test', date=datetime.datetime.now().strftime('%Y:%m:
 
 # Connect to MariaDB server (use correct IP address or localhost)
 try:
+    faulthandler.enable()
     db = DB()
     log = db.log
 except Exception as err:
@@ -38,8 +39,9 @@ else:
 
     try:
         date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
+        log.info("date")
         db.insert_sensor_data('output_directory/test.csv', {'driver': 'driver1', 'date': date, 'conditions': 'clear'})
-
+        log.info("past testfile insert call")
         # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
         # print(db.retrieve_data(date))
         # db.retrieve_sensor_data('test', )

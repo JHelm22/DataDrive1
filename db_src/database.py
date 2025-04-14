@@ -1,5 +1,5 @@
 import mariadb
-
+import faulthandler
 import os
 from dotenv import load_dotenv
 import logging
@@ -132,6 +132,7 @@ class DB:
         """
         initializes the logging configuration for the database operations.
         """
+        faulthandler.enable()
         logging.basicConfig(filename="./logs/database_script.log",
                             format='%(asctime)s %(lineno)d %(message)s',
                             filemode='w',
