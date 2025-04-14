@@ -105,10 +105,18 @@ void SecondWindow::onEndRunClicked()
     if (process->state() == QProcess::Running) {
         process->terminate();
         if (!process->waitForFinished(3000)) {
+            QProcess::execute("sudo", QStringList() << "pkill" << "-f" << "p1_MPU.elf");
+            qDebug() << "Sent pkill signal to p1_MPU.elf";
+        }
+    }
+
+    if (process) {
+        process->terminate();
+        if (!process->waitForFinished(2000)) {
             process->kill();
         }
-        qDebug() << "Process has been stopped.";
     }
+
     process2->start("/usr/bin/python3", QStringList() << "/Documents/seniordesigndatadriven/mat_to_csv_pi.py");
 }
 
