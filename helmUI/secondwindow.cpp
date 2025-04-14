@@ -9,6 +9,10 @@
 #include <sys/syscall.h>
 
 
+#include <QProcess>
+#include <QMessageBox>
+
+
 
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
@@ -65,8 +69,27 @@ SecondWindow::~SecondWindow()
     delete ui;
 }
 
-void SecondWindow::onApproveAndRunClicked()
-{
+// void SecondWindow::onApproveAndRunClicked()
+// {
+//     if (mainWindow) {
+//         storedValues = mainWindow->getStoredValues();
+//         storedValues["status"] = "Approved";
+//         storedValues["timestamp"] = QDateTime::currentDateTime().toString("yyyy:MM:dd HH:mm:ss");
+//         storedData = QVariant::fromValue(storedValues);
+//         qDebug() << "Metadata saved as QVariant: " << storedData;
+
+//         //process->start("/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");   
+//         system("sudo ./home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
+//         if (!process->waitForFinished()) {
+//             qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
+//         } else {
+//             qDebug() << "Process finished successfully. Return code:" << process->exitCode();
+//         }
+//     }
+// }
+
+
+void SecondWindow::onApproveAndRunClicked() {
     if (mainWindow) {
         storedValues = mainWindow->getStoredValues();
         storedValues["status"] = "Approved";
@@ -74,13 +97,27 @@ void SecondWindow::onApproveAndRunClicked()
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
-        //process->start("/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");   
-        system("sudo ./home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
-        if (!process->waitForFinished()) {
-            qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
-        } else {
+        QString program = "sudo";
+        QStringList arguments;
+        arguments << "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf";
+
+        QProcess *process = new QProcess(this); // Allocate QProcess on the heap.
+        process->start(program, arguments);
+
+        if (process->waitForFinished()) {
             qDebug() << "Process finished successfully. Return code:" << process->exitCode();
+            QByteArray output = process->readAllStandardOutput();
+            QByteArray errors = process->readAllStandardError();
+            qDebug() << "Standard Output:" << output;
+            qDebug() << "Standard Error:" << errors;
+            QMessageBox::information(this, "Success", "Process finished successfully.");
+        } else {
+            qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
+            QByteArray errors = process->readAllStandardError();
+            qDebug() << "Standard Error:" << errors;
+            QMessageBox::critical(this, "Error", "Process failed to finish.");
         }
+        process->deleteLater(); // Clean up the QProcess object.
     }
 }
 
