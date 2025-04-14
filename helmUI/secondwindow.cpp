@@ -66,7 +66,7 @@ void SecondWindow::onApproveAndRunClicked()
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
-        process->start("sudo", QStringList() << "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
+        process->start("sudo", QStringList() << "~/MATLAB_ws/R2023a/p1_MPU.elf");
         if (!process->waitForFinished()) {
             qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
         } else {
