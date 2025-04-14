@@ -66,22 +66,37 @@ void SecondWindow::onApproveAndRunClicked()
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
+        if (process) {
+            delete process;
+        }
+
+        process = new QProcess(this);
+
+        // Live stdout output
+        connect(process, &QProcess::readyReadStandardOutput, this, [=]() {
+            QString output = process->readAllStandardOutput();
+            qDebug() << "[STDOUT]" << output.trimmed();
+        });
+
+        // Live stderr output
+        connect(process, &QProcess::readyReadStandardError, this, [=]() {
+            QString error = process->readAllStandardError();
+            qDebug() << "[STDERR]" << error.trimmed();
+        });
+
+        // Process exited
+        connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                this, [](int exitCode, QProcess::ExitStatus exitStatus) {
+                    qDebug() << "Process finished. Exit code:" << exitCode
+                             << "Status:" << (exitStatus == QProcess::NormalExit ? "Normal" : "Crash");
+                });
+
+        // Start process with sudo (ensure sudoers config is set)
         process->start("sudo", QStringList() << "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
 
         if (!process->waitForStarted()) {
-            qDebug() << "Failed to start process.";
-            qDebug() << "Error:" << process->errorString();
-            return;
+            qDebug() << "Failed to start process:" << process->errorString();
         }
-
-        process->waitForFinished();
-
-        QString stdOut = process->readAllStandardOutput();
-        QString stdErr = process->readAllStandardError();
-
-        qDebug() << "STDOUT:\n" << stdOut;
-        qDebug() << "STDERR:\n" << stdErr;
-        qDebug() << "Exit Code:" << process->exitCode();
     }
 }
 
