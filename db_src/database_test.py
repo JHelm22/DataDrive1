@@ -1,5 +1,5 @@
-import mariadb
-
+# import mariadb
+import pymysql
 from random import randint
 from database import DB
 import datetime
@@ -48,7 +48,7 @@ else:
         run_num = db.filter_kpis(1, 4, driver='hurison hullswurth', weather="rurney")
         run_info = db.get_run_info(run_num)
         print(run_info)
-    except mariadb.Error as err:
+    except pymysql.Error as err:
         log.error(f"{err}")
         # db.clear_table()
     # else:
