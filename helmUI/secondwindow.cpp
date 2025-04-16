@@ -164,13 +164,38 @@ void SecondWindow::onUploadClicked()
 
 void SecondWindow::onCheckNetworkClicked()
 {
-    wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "list");
-    if (!wifiProcess->waitForFinished()) return;
+    wifiProcess->start("wpa_cli", QStringList() << "scan_results");
+    if (!wifiProcess->waitForFinished()) {
+        networkStatusLabel->setText("Failed to scan networks");
+        return;
+    }
 
     QString output = wifiProcess->readAllStandardOutput();
     if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
-        wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "connect" << "bucknell.edu");
-        networkStatusLabel->setText("Connected to bucknell.edu");
+        networkStatusLabel->setText("bucknell.edu network found");
+
+        // Now add and connect to network via wpa_cli
+        // These steps assume bucknell.edu is an open network or already configured
+
+        // Set network id (1 is an example; a real app should parse it properly)
+        wifiProcess->start("wpa_cli", QStringList() << "add_network");
+        if (!wifiProcess->waitForFinished()) return;
+        QString networkId = wifiProcess->readAllStandardOutput().trimmed();
+
+        wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "ssid" << "\"bucknell.edu\"");
+        wifiProcess->waitForFinished();
+
+        // Uncomment and set password if needed:
+        // wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "psk" << "\"yourpassword\"");
+        // wifiProcess->waitForFinished();
+
+        wifiProcess->start("wpa_cli", QStringList() << "enable_network" << networkId);
+        wifiProcess->waitForFinished();
+
+        wifiProcess->start("wpa_cli", QStringList() << "save_config");
+        wifiProcess->waitForFinished();
+
+        networkStatusLabel->setText("Attempted connection to bucknell.edu");
     } else {
         networkStatusLabel->setText("Network not found");
     }
