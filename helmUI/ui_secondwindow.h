@@ -37,11 +37,13 @@ public:
     QHBoxLayout *horizontalLayout_2;
     QPushButton *mergeButton;
     QPushButton *uploadButton;
+    QPushButton *driveUploadButton;
 
     void setupUi(QDialog *SecondWindow)
     {
         if (SecondWindow->objectName().isEmpty())
             SecondWindow->setObjectName(QStringLiteral("SecondWindow"));
+        SecondWindow->resize(350, 289);
         verticalLayout = new QVBoxLayout(SecondWindow);
         verticalLayout->setObjectName(QStringLiteral("verticalLayout"));
         label = new QLabel(SecondWindow);
@@ -115,6 +117,11 @@ public:
 
         horizontalLayout_2->addWidget(uploadButton);
 
+        driveUploadButton = new QPushButton(SecondWindow);
+        driveUploadButton->setObjectName(QStringLiteral("driveUploadButton"));
+
+        horizontalLayout_2->addWidget(driveUploadButton);
+
 
         verticalLayout->addLayout(horizontalLayout_2);
 
@@ -139,6 +146,7 @@ public:
         endRunButton->setText(QApplication::translate("SecondWindow", "End Run", nullptr));
         mergeButton->setText(QApplication::translate("SecondWindow", "Merge", nullptr));
         uploadButton->setText(QApplication::translate("SecondWindow", "Upload", nullptr));
+        driveUploadButton->setText(QApplication::translate("SecondWindow", "Google Upload", nullptr));
     } // retranslateUi
 
 };
