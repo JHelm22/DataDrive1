@@ -442,9 +442,21 @@ class DB:
             try:
                 if len(filtered_data.keys()) <= 1:
                     continue
-                self.cur.execute(
-                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%d;", [run_num]
-                )
+
+                # print(elements)
+                # print(table_name)
+                # print(key_strings)
+                # self.cur.execute(
+                #     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%d;", [run_num]
+                # )
+                values = tuple(elements) + (run_num,)
+                placeholders = ', '.join(['%s'] * len(values))
+
+                query = f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES ({placeholders})"
+                self.cur.execute(query, values)
+                # print(query)
+                # print(values)
+
             except:
                 missing_cols = [sensor for sensor in sensor_names if sensor not in self.get_existing_cols(table_name)]
                 self.add_col(table_name, missing_cols)

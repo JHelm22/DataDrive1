@@ -1,7 +1,7 @@
 # import mariadb
 import pymysql
 from random import randint
-from database import DB
+from pysql_database import DB
 import datetime
 
 def gen_rand_data(flexcase='test', date=datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S'), conditions='rainy', driver='harrison sanders halesworth 3rd', num_sensors=1):
