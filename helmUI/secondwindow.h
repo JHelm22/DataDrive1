@@ -20,7 +20,6 @@ class SecondWindow : public QDialog
 
 public:
     explicit SecondWindow(MainWindow *mainWin, QWidget *parent = nullptr);
-    explicit SecondWindow(MainWindow *mainWin, QWidget *parent = nullptr);
     ~SecondWindow();
 
 private slots:

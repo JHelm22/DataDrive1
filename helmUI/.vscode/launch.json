@@ -20,11 +20,7 @@
           }
         ],
         "preLaunchTask": "Build Qt Project",
-<<<<<<< HEAD
         "visualizerFile": "c:\\Users\\alecs\\AppData\\Roaming\\Code\\User\\workspaceStorage\\441750d2dbb0ff155f344272fac8cd9c\\tonka3000.qtvsctools\\qt.natvis.xml"
-=======
-        "visualizerFile": "c:\\Users\\alecs\\AppData\\Roaming\\Code\\User\\workspaceStorage\\ef432d9b49881ad4e502e0e4dad95e44\\tonka3000.qtvsctools\\qt.natvis.xml"
->>>>>>> main
       }
     ]
   }

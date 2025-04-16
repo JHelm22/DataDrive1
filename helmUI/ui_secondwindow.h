@@ -1,11 +1,7 @@
 /********************************************************************************
 ** Form generated from reading UI file 'secondwindow.ui'
 **
-<<<<<<< HEAD
 ** Created by: Qt User Interface Compiler version 5.11.3
-=======
-** Created by: Qt User Interface Compiler version 5.15.8
->>>>>>> main
 **
 ** WARNING! All changes made in this file will be lost when recompiling UI file!
 ********************************************************************************/
@@ -16,32 +12,23 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QDialog>
-<<<<<<< HEAD
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QVBoxLayout>
-=======
-#include <QtWidgets/QLabel>
-#include <QtWidgets/QPushButton>
->>>>>>> main
 
 QT_BEGIN_NAMESPACE
 
 class Ui_SecondWindow
 {
 public:
-<<<<<<< HEAD
     QVBoxLayout *verticalLayout;
-=======
->>>>>>> main
     QLabel *label;
     QPushButton *pushButton;
     QLabel *label_dateTime;
     QLabel *label_driver;
     QLabel *label_weather;
     QLabel *label_other;
-<<<<<<< HEAD
     QLabel *networkStatusLabel;
     QHBoxLayout *horizontalLayout;
     QPushButton *checkNetworkButton;
@@ -50,16 +37,11 @@ public:
     QHBoxLayout *horizontalLayout_2;
     QPushButton *mergeButton;
     QPushButton *uploadButton;
-    QPushButton *driveUploadButton;
-=======
->>>>>>> main
 
     void setupUi(QDialog *SecondWindow)
     {
         if (SecondWindow->objectName().isEmpty())
-<<<<<<< HEAD
             SecondWindow->setObjectName(QStringLiteral("SecondWindow"));
-        SecondWindow->resize(350, 289);
         verticalLayout = new QVBoxLayout(SecondWindow);
         verticalLayout->setObjectName(QStringLiteral("verticalLayout"));
         label = new QLabel(SecondWindow);
@@ -133,36 +115,9 @@ public:
 
         horizontalLayout_2->addWidget(uploadButton);
 
-        driveUploadButton = new QPushButton(SecondWindow);
-        driveUploadButton->setObjectName(QStringLiteral("driveUploadButton"));
-
-        horizontalLayout_2->addWidget(driveUploadButton);
-
 
         verticalLayout->addLayout(horizontalLayout_2);
 
-=======
-            SecondWindow->setObjectName(QString::fromUtf8("SecondWindow"));
-        SecondWindow->resize(873, 599);
-        label = new QLabel(SecondWindow);
-        label->setObjectName(QString::fromUtf8("label"));
-        label->setGeometry(QRect(90, 10, 271, 71));
-        pushButton = new QPushButton(SecondWindow);
-        pushButton->setObjectName(QString::fromUtf8("pushButton"));
-        pushButton->setGeometry(QRect(100, 100, 111, 29));
-        label_dateTime = new QLabel(SecondWindow);
-        label_dateTime->setObjectName(QString::fromUtf8("label_dateTime"));
-        label_dateTime->setGeometry(QRect(110, 160, 621, 61));
-        label_driver = new QLabel(SecondWindow);
-        label_driver->setObjectName(QString::fromUtf8("label_driver"));
-        label_driver->setGeometry(QRect(110, 230, 621, 71));
-        label_weather = new QLabel(SecondWindow);
-        label_weather->setObjectName(QString::fromUtf8("label_weather"));
-        label_weather->setGeometry(QRect(110, 330, 621, 71));
-        label_other = new QLabel(SecondWindow);
-        label_other->setObjectName(QString::fromUtf8("label_other"));
-        label_other->setGeometry(QRect(110, 420, 601, 101));
->>>>>>> main
 
         retranslateUi(SecondWindow);
 
@@ -171,7 +126,6 @@ public:
 
     void retranslateUi(QDialog *SecondWindow)
     {
-<<<<<<< HEAD
         SecondWindow->setWindowTitle(QApplication::translate("SecondWindow", "Metadata Summary", nullptr));
         label->setText(QApplication::translate("SecondWindow", "Data Recorded", nullptr));
         pushButton->setText(QApplication::translate("SecondWindow", "Edit Metadata", nullptr));
@@ -185,17 +139,6 @@ public:
         endRunButton->setText(QApplication::translate("SecondWindow", "End Run", nullptr));
         mergeButton->setText(QApplication::translate("SecondWindow", "Merge", nullptr));
         uploadButton->setText(QApplication::translate("SecondWindow", "Upload", nullptr));
-        driveUploadButton->setText(QApplication::translate("SecondWindow", "Google Upload", nullptr));
-=======
-        SecondWindow->setWindowTitle(QCoreApplication::translate("SecondWindow", "Dialog", nullptr));
-        SecondWindow->setProperty("message", QVariant(QCoreApplication::translate("SecondWindow", "Second screen", nullptr)));
-        label->setText(QCoreApplication::translate("SecondWindow", "Data Recorded", nullptr));
-        pushButton->setText(QCoreApplication::translate("SecondWindow", "Edit metadata", nullptr));
-        label_dateTime->setText(QCoreApplication::translate("SecondWindow", "Date, Time: Updated live", nullptr));
-        label_driver->setText(QCoreApplication::translate("SecondWindow", "Driver", nullptr));
-        label_weather->setText(QCoreApplication::translate("SecondWindow", "Weather", nullptr));
-        label_other->setText(QCoreApplication::translate("SecondWindow", "Other", nullptr));
->>>>>>> main
     } // retranslateUi
 
 };
