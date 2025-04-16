@@ -95,11 +95,12 @@ def parse_csv(fp: str):
                     name = dictionary['flexcase']
                     if sensor.__contains__(name):
                         if row[sensor] == '':
-                            dictionary[sensor].append('NULL')
+                            dictionary[sensor].append(None)
                         else:
                             dictionary[sensor].append(float(row[sensor]))
                 if row['rt_tout'] == '':
-                    dictionary['off_set'].append('NULL')
+                    # dictionary['off_set'].append(None)
+                    continue
                 else:
                     dictionary['off_set'].append(float(row['rt_tout']))
 
@@ -443,14 +444,11 @@ class DB:
                 if len(filtered_data.keys()) <= 1:
                     continue
 
-                # print(elements)
-                # print(table_name)
-                # print(key_strings)
-                # self.cur.execute(
-                #     f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements)},%d;", [run_num]
-                # )
                 values = tuple(elements) + (run_num,)
                 placeholders = ', '.join(['%s'] * len(values))
+                print(key_strings)
+                print(placeholders)
+                print(values)
 
                 query = f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES ({placeholders})"
                 self.cur.execute(query, values)
