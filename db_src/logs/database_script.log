@@ -1,0 +1,5 @@
+2025-04-16 10:14:03,507 142 logger successfully initialized
+2025-04-16 10:14:03,536 156 connection established
+2025-04-16 10:14:03,539 37 created cursor
+2025-04-16 10:14:03,574 651 cursor closed
+2025-04-16 10:14:03,574 654 connection terminated
