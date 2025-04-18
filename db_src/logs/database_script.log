@@ -1,5 +1,8 @@
-2025-04-16 10:14:03,507 142 logger successfully initialized
-2025-04-16 10:14:03,536 156 connection established
-2025-04-16 10:14:03,539 37 created cursor
-2025-04-16 10:14:03,574 651 cursor closed
-2025-04-16 10:14:03,574 654 connection terminated
+2025-04-18 10:43:28,309 143 logger successfully initialized
+2025-04-18 10:43:28,348 157 connection established
+2025-04-18 10:43:28,350 37 created cursor
+2025-04-18 10:43:47,469 222 Successfully inserted!!!
+2025-04-18 10:43:47,706 252 successfully retrieved data
+2025-04-18 10:43:47,732 286 successfully wrote to ./retrieved_data/2025:04:18 10:43:28_data.csv
+2025-04-18 10:43:47,738 661 cursor closed
+2025-04-18 10:43:47,739 664 connection terminated
