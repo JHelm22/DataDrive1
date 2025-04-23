@@ -4,8 +4,8 @@ from datetime import datetime
 import natsort
 
 # Define input and output directories
-input_directory = "~/Documents/seniordesigndatadriven/helmUI/output_directory"
-output_directory = "~/Documents/seniordesigndatadriven/helmUI/need_upload"
+input_directory = "./output_directory"
+output_directory = "./need_upload"
 
 # Ensure the output directory exists
 os.makedirs(output_directory, exist_ok=True)
