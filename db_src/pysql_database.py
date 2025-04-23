@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 import logging
 import datetime
 import csv
+import hashlib
 
 """
 Output data format:
@@ -23,11 +24,11 @@ dictionary_sensor_data = {
 }
 """
 
-TABLE_NAMES = ['run_table', 'unit_table']
+TABLE_NAMES = ['run_table', 'unit_table', 'data_upload_log']
 
 NON_SENSORS = ['flexcase', 'date', 'off_set', 'conditions', 'driver']
 
-FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU']
+FLEX_CASES = ['Steering', 'Motor', 'IMU', 'Wheel', 'ControlPanel', 'Ignition', 'spi', 'GPS', 'MPU', 'DriverInput']
 
 KPI_SENSORS = [('rt_IMUaY', 'IMU'), ('GPS_HorSpd', 'GPS')]
 
@@ -44,6 +45,20 @@ def get_sensors(payload):
     keys = payload.keys()
     sensors = [sensor for sensor in keys if sensor not in NON_SENSORS]
     return sensors
+
+def compute_file_checksum(filepath):
+    """
+    Compute the SHA-256 checksum of a file.
+    :param filepath: Path to the file.
+    :type filepath: str
+    :return: SHA-256 checksum of the file.
+    :rtype: str
+    """
+    sha256 = hashlib.sha256()
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(4096), b""):
+            sha256.update(chunk)
+    return sha256.hexdigest()
 
 def get_fields(payload: dict):
     """
@@ -104,11 +119,7 @@ def parse_csv(fp: str):
                 else:
                     dictionary['off_set'].append(float(row['rt_tout']))
 
-    return payload
-
-
-
-
+    return payload, sensors
 
 class DB:
     """
@@ -179,13 +190,12 @@ class DB:
         :type meta_data: QMap | dictionary
         """
 
-        payload_list = parse_csv(fp)
+        payload_list, original_sensor_order = parse_csv(fp)
 
         if payload_list is None:
             self.log.error("csv not found")
             return None
 
-        #TODO figure this out,  should it still be payload list or should it be dict? Do we still need it??
         payload_list = self.add_meta_data(meta_data, payload_list)
 
         for payload in payload_list:
@@ -219,6 +229,18 @@ class DB:
             except pymysql.Error as err:
                 self.log.error(f"Error inserting: {err}")
 
+        checksum = compute_file_checksum(fp)
+
+        self.cur.execute("""
+            INSERT INTO data_upload_log (filename, run_id, checksum, status)
+            VALUES (%s, %s, %s, %s)
+            """, (os.path.basename(fp), payload_list[0]['date'], checksum, 'success')
+                         )
+
+        self.dict_to_csv(date, original_sensor_order, fp)
+
+        self.log.info(f"Checksum logged: {checksum}")
+
         self.log.info("Successfully inserted!!!")
 
 
@@ -239,7 +261,7 @@ class DB:
             off_set = []
 
             for table in TABLE_NAMES:
-                if table == 'run_table' or table == 'unit_table':
+                if table == "data_upload_log" or table == 'run_table' or table == 'unit_table':
                     continue
                 if data := self.retrieve_sensor_data(table, run_number):
                     # data_dictionaries_list.append(data)
@@ -249,41 +271,62 @@ class DB:
 
             data_dictionary.update({'run_num': run_num, 'off_set': off_set})
 
-            self.log.info("successfully retrieved data")
-
             return data_dictionary
 
         except pymysql.Error as err:
             self.log.error(f"Error retrieving data: {err}")
 
 
-    def dict_to_csv(self, date: str):
+    def dict_to_csv(self, date: str, custom_order: list = None, original_fp: str = None):
         """
         Converts the retrieved data into a CSV file format and save it to ./retrieved_data/
         :param date: date string in the format %Y:%m:%d %H:%M:%S of the run
         :type date: string
+        :param custom_order: list of sensor names in the order they should be written to the CSV file
+        :type custom_order: list
+        :param original_fp: filepath to the original CSV file
+        :type original_fp: string
         :return: csv_file: filepath to the CSV file
         :rtype: string
         """
         payload = self.retrieve_data(date)
 
+        payload['rt_tout'] = payload.pop('off_set')
+        print(payload)
+
         csv_file = f"./retrieved_data/{date}_data.csv"
 
-        with open(csv_file, mode="w", newline="") as file:
-            fieldnames = list(payload.keys())
 
-            writer = csv.DictWriter(file, fieldnames=fieldnames)
+        with open(csv_file, mode="w+", newline="") as file:
+            # fieldnames = list(payload.keys())
+
+            #transpose rows
+            rows = zip(*[payload[key] for key in custom_order])
+
+            writer = csv.DictWriter(file, fieldnames=custom_order, lineterminator='\n')
 
             writer.writeheader()
 
-            #transpose rows
-            rows = zip(*[payload[key] for key in fieldnames])
-
             for row_values in rows:
-                row_dict = dict(zip(fieldnames, row_values))
+                row_dict = dict(zip(custom_order, row_values))
                 writer.writerow(row_dict)
 
+            # remove last newline character
+            file.seek(file.tell() - 1)
+            file.truncate()
+
             self.log.info(f"successfully wrote to {csv_file}")
+
+        verify = self.verify_data_integrity(csv_file, date)
+
+        if not verify:
+            self.log.error("Data integrity check failed. Check raw data csv file for malformed data, missing columns, or other issues.")
+            return None
+        else:
+            # self.remove_file(original_fp)
+            self.remove_file(csv_file)
+
+        self.log.info("successfully retrieved data")
 
         return csv_file
 
@@ -348,6 +391,8 @@ class DB:
         self.cur.execute(f"SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = %s AND TABLE_SCHEMA = %s;", strings)
         existing_cols = self.cur.fetchall()
         existing_cols = [col[0] for col in existing_cols]
+        if 'other' in existing_cols:
+            existing_cols.remove('other')
         return existing_cols
 
     def clear_tables(self):
@@ -446,14 +491,9 @@ class DB:
 
                 values = tuple(elements) + (run_num,)
                 placeholders = ', '.join(['%s'] * len(values))
-                print(key_strings)
-                print(placeholders)
-                print(values)
 
                 query = f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES ({placeholders})"
                 self.cur.execute(query, values)
-                # print(query)
-                # print(values)
 
             except:
                 missing_cols = [sensor for sensor in sensor_names if sensor not in self.get_existing_cols(table_name)]
@@ -626,7 +666,6 @@ class DB:
         formated_payload = {key: None for key in cols}
         payload = list(zip(*payload))
         for index in range(num_cols):
-
             formated_payload[str(cols[index])] = list(payload[index])
 
         #TODO uncomment
@@ -651,6 +690,33 @@ class DB:
             self.cur.execute(f"SELECT * FROM {TABLE_NAMES[1]}")
 
         return self.cur.fetchall()
+
+    def verify_data_integrity(self, filepath, run_id):
+        """
+        Verifies the integrity of uploaded data by comparing checksums.
+        """
+        expected_checksum = None
+        self.cur.execute("SELECT checksum FROM data_upload_log WHERE run_id = %s;", (run_id,))
+        result = self.cur.fetchone()
+        if result:
+            expected_checksum = result[0]
+
+        actual_checksum = compute_file_checksum(filepath)
+
+        if expected_checksum == actual_checksum:
+            self.log.info("Data integrity check PASSED.")
+            return True
+        else:
+            self.log.warning(f"Data integrity check FAILED. Retrieved checksum = {actual_checksum}, expected checksum = {expected_checksum}")
+            return False
+
+    def remove_file(self, fp):
+        try:
+            os.remove(fp)
+            self.log.info(f"removed {fp}")
+        except OSError as err:
+            self.log.error(f"Error removing file {fp}: {err}")
+            return None
 
     def close_con(self):
         """
