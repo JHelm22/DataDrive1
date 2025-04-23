@@ -25,7 +25,7 @@ for file in files:
         with open(file_path, 'r', newline='') as csvfile:
             reader = csv.reader(csvfile)
             current_headers = next(reader)  # Read headers
-            
+
             # Store headers from first file
             if headers is None:
                 headers = current_headers
@@ -33,7 +33,7 @@ for file in files:
             elif current_headers != headers:
                 print(f"Warning: Headers in {file} don't match previous files")
                 continue
-                
+
             # Add all rows from current file
             for row in reader:
                 all_rows.append(row)
@@ -53,5 +53,13 @@ if all_rows:
         writer.writerow(headers)  # Write headers
         writer.writerows(all_rows)  # Write all rows
     print(f"Concatenation complete. Saved to {output_file}.")
+
+    for file in files:
+        try:
+            os.remove(os.path.join(input_directory, file))
+            print(f"Deleted {file} from input directory.")
+        except Exception as e:
+            print(f"Error deleting {file}: {e}")
+
 else:
     print("No valid files found to concatenate.")
