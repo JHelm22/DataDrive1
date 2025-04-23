@@ -4,24 +4,21 @@ import time
 import logging
 import signal
 import yaml
-import pandas as pd
-import scipy.io
-from sqlalchemy import create_engine
+import csv
 from threading import Thread
+import struct
+import array
 
 # Load configuration
 with open('config.yaml', 'r') as file:
     config = yaml.safe_load(file)
 
-input_directory = config['input_directory']
-output_directory = config['output_directory']
-db_config = config['database']
+# Use relative paths like in merge.py
+input_directory = "./input_directory"  # Directory for incoming .mat files
+output_directory = "./output_directory"  # Directory for output CSV files (which will be input for merge.py)
 
 # Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-
-# Set up database engine
-#engine = create_engine(f"mysql+mysqlconnector://{db_config['user']}:{db_config['password']}@{db_config['host']}/{db_config['database']}")
 
 def signal_handler(sig, frame):
     logging.info('Program terminated by user.')
@@ -45,35 +42,108 @@ keys_to_extract = [
     "rt_IMUaX", "rt_IMUaY", "rt_IMUaZ", "rt_IMUgX", "rt_IMUgY", "rt_IMUgZ"
 ]
 
-def extract_data(mat_data):
-    extracted_data = {}
-    for key in keys_to_extract:
-        if key in mat_data:
-            extracted_data[key] = mat_data[key].flatten()  # Flatten arrays for CSV compatibility
-        else:
-            logging.warning(f"Key '{key}' not found in .mat file.")
-            extracted_data[key] = None  # Placeholder for missing data
-    return extracted_data
+def read_mat_file(file_path):
+    """Read a .mat file and return its contents as a dictionary"""
+    data = {}
+    try:
+        with open(file_path, 'rb') as f:
+            # Skip header (116 bytes)
+            f.seek(116)
+            
+            # Read data elements
+            while True:
+                try:
+                    # Read element tag
+                    tag = f.read(8)
+                    if not tag or len(tag) < 8:
+                        break
+                    
+                    # Parse tag
+                    data_type = struct.unpack('I', tag[4:8])[0]
+                    size = struct.unpack('I', tag[0:4])[0]
+                    
+                    # Read data
+                    if data_type == 14:  # miMATRIX
+                        # Read array flags
+                        flags = f.read(8)
+                        array_class = struct.unpack('I', flags[4:8])[0]
+                        
+                        # Read dimensions
+                        dims = f.read(8)
+                        num_dims = struct.unpack('I', dims[4:8])[0]
+                        dim_array = f.read(num_dims * 4)
+                        
+                        # Read name
+                        name_tag = f.read(8)
+                        name_size = struct.unpack('I', name_tag[0:4])[0]
+                        name = f.read(name_size).decode('utf-8').strip('\x00')
+                        
+                        # Align to 8-byte boundary
+                        if name_size % 8:
+                            f.seek((8 - (name_size % 8)), 1)
+                        
+                        # Read data
+                        data_tag = f.read(8)
+                        data_size = struct.unpack('I', data_tag[0:4])[0]
+                        
+                        if name in keys_to_extract:
+                            values = array.array('d')
+                            values.frombytes(f.read(data_size))
+                            data[name] = values.tolist()
+                        else:
+                            f.seek(data_size, 1)
+                            
+                        # Align to 8-byte boundary
+                        if data_size % 8:
+                            f.seek((8 - (data_size % 8)), 1)
+                    else:
+                        # Skip unknown data type
+                        f.seek(size, 1)
+                        
+                except (struct.error, EOFError):
+                    break
+    except Exception as e:
+        logging.error(f"Error reading .mat file: {e}")
+    return data
 
 def process_file(filename):
     mat_file_path = os.path.join(input_directory, filename)
     try:
         logging.info(f"Processing '{mat_file_path}'")
-        mat_data = scipy.io.loadmat(mat_file_path)
-        extracted_data = extract_data(mat_data)
-        df = pd.DataFrame.from_dict(extracted_data, orient='index').transpose()  # Transpose for correct format
+        mat_data = read_mat_file(mat_file_path)
+        
+        # Create CSV file
         csv_filename = os.path.join(output_directory, f"{os.path.splitext(filename)[0]}.csv")
         
-        # Save DataFrame to CSV (correcting the erroneous 'tolist' call)
-        df.to_csv(csv_filename, index=False)
+        # Write to CSV
+        with open(csv_filename, 'w', newline='') as csvfile:
+            writer = csv.writer(csvfile)
+            
+            # Write headers
+            writer.writerow(keys_to_extract)
+            
+            # Find the maximum length of all arrays
+            max_length = max(len(mat_data.get(key, [])) for key in keys_to_extract if key in mat_data)
+            
+            # Write data rows
+            for i in range(max_length):
+                row = []
+                for key in keys_to_extract:
+                    values = mat_data.get(key, [])
+                    row.append(values[i] if i < len(values) else None)
+                writer.writerow(row)
         
         logging.info(f"Saved CSV '{csv_filename}'")
-        # Optional: display DataFrame head (for debugging)
-        logging.info(f"Data preview:\n{df.head()}")
         
-        # Insert into database (currently commented out)
-        # df.to_sql(name='sensor_data', con=engine, if_exists='append', index=False)
-        # logging.info("Inserted data into database.")
+        # Display data preview
+        logging.info("Data preview (first 5 rows):")
+        with open(csv_filename, 'r', newline='') as csvfile:
+            reader = csv.reader(csvfile)
+            headers = next(reader)
+            for i, row in enumerate(reader):
+                if i >= 5:
+                    break
+                logging.info(row)
         
         os.remove(mat_file_path)
         logging.info(f"Deleted original file '{mat_file_path}'.")
