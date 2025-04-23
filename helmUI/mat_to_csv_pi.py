@@ -112,6 +112,11 @@ def process_file(filename):
         logging.info(f"Processing '{mat_file_path}'")
         mat_data = read_mat_file(mat_file_path)
         
+        # Check if we got any valid data
+        if not mat_data:
+            logging.error(f"No valid data found in {filename}")
+            return
+            
         # Create CSV file
         csv_filename = os.path.join(output_directory, f"{os.path.splitext(filename)[0]}.csv")
         
@@ -123,14 +128,22 @@ def process_file(filename):
             writer.writerow(keys_to_extract)
             
             # Find the maximum length of all arrays
-            max_length = max(len(mat_data.get(key, [])) for key in keys_to_extract if key in mat_data)
+            valid_lengths = [len(mat_data[key]) for key in keys_to_extract if key in mat_data and mat_data[key]]
+            if not valid_lengths:
+                logging.error(f"No valid arrays found in {filename}")
+                return
+                
+            max_length = max(valid_lengths)
             
             # Write data rows
             for i in range(max_length):
                 row = []
                 for key in keys_to_extract:
                     values = mat_data.get(key, [])
-                    row.append(values[i] if i < len(values) else None)
+                    if values and i < len(values):
+                        row.append(values[i])
+                    else:
+                        row.append(None)
                 writer.writerow(row)
         
         logging.info(f"Saved CSV '{csv_filename}'")
