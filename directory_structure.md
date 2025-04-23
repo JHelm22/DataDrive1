@@ -4,27 +4,48 @@
 
 ### `helmUI/`
 - Contains the Helm chart configuration files for deploying the application
-- Used for Kubernetes deployment management
+- Key files:
+  - `mainwindow.cpp/h` - Main application window implementation
+  - `secondwindow.cpp/h` - Secondary window implementation
+  - `main.cpp` - Application entry point
+  - `helmUI.pro` - Qt project configuration file
+  - `CMakeLists.txt` - CMake build configuration
+  - `config.yaml` - Helm chart configuration
+  - `mat_to_csv_pi.py` - MATLAB to CSV conversion script
+  - `merge.py` - Data merging utility
+  - `readingCSV.py` - CSV file reading utility
+  - `test_sql.cpp` - SQL database testing code
+  - `merged_20250302_170652.csv` - Example merged data file
 
 ### `db_src/`
 - Contains database source code and configuration files
 - Likely includes database schema definitions and initialization scripts
+- Key files:
+  - `database.py` - Main database interface implementation
+  - `pysql_database.py` - Python SQL database wrapper
+  - `database_test.py` - Database testing utilities
+  - `checkMariadb.py` - MariaDB connection verification tool
+  - `logs/` - Database operation logs
+  - `output_directory/` - Database output files
 
 ### `mariadb-connector-c/`
 - Contains MariaDB connector library files
 - Used for database connectivity in the application
 
 ### `digital_twin/`
-- Contains digital twin implementation code
-- Likely includes simulation and modeling components
+- Contains Beal's digital twin implementation code
+- Includes simulation and modeling components
+- Key files:
+  - `README.md` - Digital twin documentation
+  - `p1_digital_twin/` - Phase 1 digital twin implementation
+  - `p1_data_files/` - Phase 1 data files
+  - `p1/` - Phase 1 implementation files
 
 ### `Experimental_Data/`
+- Store output from Digital Twin
 - Storage for experimental data files
 - Used for storing test results and experimental datasets
 
-### `moveToCompUI/`
-- Contains UI components for the computer interface
-- Likely includes frontend code for the computer-based interface
 
 ### `google_drive_upload/`
 - Contains code for Google Drive integration
@@ -41,16 +62,18 @@
 ### `debug/`
 - Contains debug builds and debugging tools
 - Used for development and troubleshooting
+- Includes debug versions of compiled binaries
 
 ### `release/`
 - Contains release builds and deployment files
 - Production-ready versions of the application
+- Includes optimized release versions of compiled binaries
 
 ### `input_directory/`
 - Directory for input files and data
 - Used for storing input data for processing
 
-## Important Files
+## Important Python scripts
 
 ### `uploadData.py`
 - Python script for uploading data
