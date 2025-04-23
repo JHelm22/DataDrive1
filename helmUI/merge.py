@@ -4,8 +4,8 @@ import natsort
 from datetime import datetime
 
 # Define input and output directories
-input_directory = "C://Users//josep//DataDrive//seniordesigndatadriven//helmUI//output_directory"  # input is output because it is tking from the output of mat_to_csv_pi.py
-output_directory = "C://Users//josep//DataDrive//seniordesigndatadriven//helmUI//need_upload"  # Directory to store merged files
+input_directory = "~/Documents/seniordesigndatadriven/helmUI/output_directory"  # input is output because it is tking from the output of mat_to_csv_pi.py
+output_directory = "~/Documents/seniordesigndatadriven/helmUI/need_upload"  # Directory to store merged files
 
 # Ensure the output directory exists
 os.makedirs(output_directory, exist_ok=True)
