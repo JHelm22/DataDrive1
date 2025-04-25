@@ -22,7 +22,6 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_dateTime->setText("Date & Time: " + values["dateTime"]);
         ui->label_driver->setText("Driver: " + values["driver"]);
         ui->label_weather->setText("Weather: " + values["weather"]);
-        ui->label_other->setText("Other: " + values["other"]);
     }
 
     // Add functionality for the UI pushButton (Edit Metadata / Go Back)
@@ -45,7 +44,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
     connect(ui->approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(ui->endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
-    connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
+    // connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
     connect(ui->driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
@@ -162,44 +161,44 @@ void SecondWindow::onUploadClicked()
     }
 }
 
-void SecondWindow::onCheckNetworkClicked()
-{
-    wifiProcess->start("wpa_cli", QStringList() << "scan_results");
-    if (!wifiProcess->waitForFinished()) {
-        networkStatusLabel->setText("Failed to scan networks");
-        return;
-    }
+// void SecondWindow::onCheckNetworkClicked()
+// {
+//     wifiProcess->start("wpa_cli", QStringList() << "scan_results");
+//     if (!wifiProcess->waitForFinished()) {
+//         networkStatusLabel->setText("Failed to scan networks");
+//         return;
+//     }
 
-    QString output = wifiProcess->readAllStandardOutput();
-    if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
-        networkStatusLabel->setText("bucknell.edu network found");
+//     QString output = wifiProcess->readAllStandardOutput();
+//     if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
+//         networkStatusLabel->setText("bucknell.edu network found");
 
-        // Now add and connect to network via wpa_cli
-        // These steps assume bucknell.edu is an open network or already configured
+//         // Now add and connect to network via wpa_cli
+//         // These steps assume bucknell.edu is an open network or already configured
 
-        // Set network id (1 is an example; a real app should parse it properly)
-        wifiProcess->start("wpa_cli", QStringList() << "add_network");
-        if (!wifiProcess->waitForFinished()) return;
-        QString networkId = wifiProcess->readAllStandardOutput().trimmed();
+//         // Set network id (1 is an example; a real app should parse it properly)
+//         wifiProcess->start("wpa_cli", QStringList() << "add_network");
+//         if (!wifiProcess->waitForFinished()) return;
+//         QString networkId = wifiProcess->readAllStandardOutput().trimmed();
 
-        wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "ssid" << "\"bucknell.edu\"");
-        wifiProcess->waitForFinished();
+//         wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "ssid" << "\"bucknell.edu\"");
+//         wifiProcess->waitForFinished();
 
-        // Uncomment and set password if needed:
-        // wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "psk" << "\"yourpassword\"");
-        // wifiProcess->waitForFinished();
+//         // Uncomment and set password if needed:
+//         // wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "psk" << "\"yourpassword\"");
+//         // wifiProcess->waitForFinished();
 
-        wifiProcess->start("wpa_cli", QStringList() << "enable_network" << networkId);
-        wifiProcess->waitForFinished();
+//         wifiProcess->start("wpa_cli", QStringList() << "enable_network" << networkId);
+//         wifiProcess->waitForFinished();
 
-        wifiProcess->start("wpa_cli", QStringList() << "save_config");
-        wifiProcess->waitForFinished();
+//         wifiProcess->start("wpa_cli", QStringList() << "save_config");
+//         wifiProcess->waitForFinished();
 
-        networkStatusLabel->setText("Attempted connection to bucknell.edu");
-    } else {
-        networkStatusLabel->setText("Network not found");
-    }
-}
+//         networkStatusLabel->setText("Attempted connection to bucknell.edu");
+//     } else {
+//         networkStatusLabel->setText("Network not found");
+//     }
+// }
 
 void SecondWindow::onDriveUploadClicked()
 {

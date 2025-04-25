@@ -68,13 +68,6 @@
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
-      <widget class="QPushButton" name="checkNetworkButton">
-       <property name="text">
-        <string>Check Network</string>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QPushButton" name="approveAndRunButton">
        <property name="text">
         <string>Approve and Run</string>

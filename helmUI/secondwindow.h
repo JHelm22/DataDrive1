@@ -26,7 +26,7 @@ private slots:
     void on_pushButton_clicked();  // Slot for returning to MainWindow
     void onApproveAndRunClicked(); // Slot for running an executable
     void onEndRunClicked();        // Slot for ending the process
-    void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
+    // void onCheckNetworkClicked();  // Slot for checking and connecting to Wi-Fi
     void onMergeClicked();         // Slot for merging CSV files
     void onUploadClicked();        // Slot for uploading data
     void onDriveUploadClicked();
@@ -37,7 +37,7 @@ private:
 
     QPushButton *approveAndRunButton;
     QPushButton *endRunButton;
-    QPushButton *checkNetworkButton;
+    // QPushButton *checkNetworkButton;
     QPushButton *mergeButton;
     QPushButton *uploadButton;
     QPushButton *driveUploadButton;
