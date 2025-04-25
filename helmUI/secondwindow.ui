@@ -59,31 +59,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="label_other">
-     <property name="text">
-      <string>Other</string>
-     </property>
-     <property name="wordWrap">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QLabel" name="networkStatusLabel">
-     <property name="text">
-      <string>Network Status: Unknown</string>
-     </property>
-    </widget>
-   </item>
-   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QPushButton" name="checkNetworkButton">
-       <property name="text">
-        <string>Check Network</string>
-       </property>
-      </widget>
-     </item>
      <item>
       <widget class="QPushButton" name="approveAndRunButton">
        <property name="text">

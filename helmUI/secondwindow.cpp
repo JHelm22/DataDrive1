@@ -22,13 +22,13 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
         ui->label_dateTime->setText("Date & Time: " + values["dateTime"]);
         ui->label_driver->setText("Driver: " + values["driver"]);
         ui->label_weather->setText("Weather: " + values["weather"]);
-        ui->label_other->setText("Other: " + values["other"]);
     }
 
     // Add functionality for the UI pushButton (Edit Metadata / Go Back)
     connect(ui->pushButton, &QPushButton::clicked, this, &SecondWindow::on_pushButton_clicked);
 
     // Create and connect action buttons (defined dynamically, not in .ui)
+    /*
     approveAndRunButton = new QPushButton("Approve and Run", this);
     endRunButton = new QPushButton("End Run", this);
     checkNetworkButton = new QPushButton("Check Network", this);
@@ -36,6 +36,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     mergeButton = new QPushButton("Merge", this);
     uploadButton = new QPushButton("Upload", this);
     driveUploadButton = new QPushButton("Drive Upload", this);
+    */
 
     // Optional: arrange those extra buttons in a custom layout if desired
     // You could add them to a dedicated QWidget with its own layout in the .ui file
@@ -43,7 +44,7 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 
     connect(ui->approveAndRunButton, &QPushButton::clicked, this, &SecondWindow::onApproveAndRunClicked);
     connect(ui->endRunButton, &QPushButton::clicked, this, &SecondWindow::onEndRunClicked);
-    connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
+    // connect(ui->checkNetworkButton, &QPushButton::clicked, this, &SecondWindow::onCheckNetworkClicked);
     connect(ui->mergeButton, &QPushButton::clicked, this, &SecondWindow::onMergeClicked);
     connect(ui->uploadButton, &QPushButton::clicked, this, &SecondWindow::onUploadClicked);
     connect(ui->driveUploadButton, &QPushButton::clicked, this, &SecondWindow::onDriveUploadClicked);
@@ -64,11 +65,36 @@ void SecondWindow::onApproveAndRunClicked()
         storedData = QVariant::fromValue(storedValues);
         qDebug() << "Metadata saved as QVariant: " << storedData;
 
-        process->start("/usr/bin/gedit");
-        if (!process->waitForFinished()) {
-            qDebug() << "Error: Process did not finish successfully. Return code:" << process->exitCode();
-        } else {
-            qDebug() << "Process finished successfully. Return code:" << process->exitCode();
+        if (process) {
+            delete process;
+        }
+
+        process = new QProcess(this);
+
+        // Live stdout output
+        connect(process, &QProcess::readyReadStandardOutput, this, [=]() {
+            QString output = process->readAllStandardOutput();
+            qDebug() << "[STDOUT]" << output.trimmed();
+        });
+
+        // Live stderr output
+        connect(process, &QProcess::readyReadStandardError, this, [=]() {
+            QString error = process->readAllStandardError();
+            qDebug() << "[STDERR]" << error.trimmed();
+        });
+
+        // Process exited
+        connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
+                this, [](int exitCode, QProcess::ExitStatus exitStatus) {
+                    qDebug() << "Process finished. Exit code:" << exitCode
+                             << "Status:" << (exitStatus == QProcess::NormalExit ? "Normal" : "Crash");
+                });
+
+        // Start process with sudo (ensure sudoers config is set)
+        process->start("sudo", QStringList() << "/home/pi/MATLAB_ws/R2023a/p1_MPU.elf");
+
+        if (!process->waitForStarted()) {
+            qDebug() << "Failed to start process:" << process->errorString();
         }
     }
 }
@@ -78,16 +104,29 @@ void SecondWindow::onEndRunClicked()
     if (process->state() == QProcess::Running) {
         process->terminate();
         if (!process->waitForFinished(3000)) {
+            QProcess::execute("sudo", QStringList() << "pkill" << "-f" << "p1_MPU.elf");
+            qDebug() << "Sent pkill signal to p1_MPU.elf";
+        }
+    }
+
+    if (process) {
+        process->terminate();
+        if (!process->waitForFinished(2000)) {
             process->kill();
         }
-        qDebug() << "Process has been stopped.";
     }
-    process2->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
+
+    process2->start("/usr/bin/python3", QStringList() << "/Documents/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
 
 void SecondWindow::onMergeClicked()
 {
-    process3->start("/usr/bin/python3", QStringList() << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/merge.py");
+    process3->start("/usr/local/bin/python3.11", QStringList() << "/home/Documents/seniordesigndatadriven/helmUI/merge.py");
+    if (!process3->waitForFinished()) {
+        qDebug() << "Merge Failed. Return code:" << process3->exitCode();
+    } else {
+        qDebug() << "Merge script executed successfully. Return code:" << process3->exitCode();
+    }
 }
 
 void SecondWindow::onUploadClicked()
@@ -109,8 +148,8 @@ void SecondWindow::onUploadClicked()
     qDebug() << "Uploading data:" << jsonString;
 
     process4->start("/usr/bin/python3", QStringList()
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/upload_script.py"
-        << "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
+        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/upload_script.py"
+        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/output_directory/test.csv"
         << jsonString);
 
     if (!process4->waitForFinished()) {
@@ -122,23 +161,48 @@ void SecondWindow::onUploadClicked()
     }
 }
 
-void SecondWindow::onCheckNetworkClicked()
-{
-    wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "list");
-    if (!wifiProcess->waitForFinished()) return;
+// void SecondWindow::onCheckNetworkClicked()
+// {
+//     wifiProcess->start("wpa_cli", QStringList() << "scan_results");
+//     if (!wifiProcess->waitForFinished()) {
+//         networkStatusLabel->setText("Failed to scan networks");
+//         return;
+//     }
 
-    QString output = wifiProcess->readAllStandardOutput();
-    if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
-        wifiProcess->start("/usr/bin/nmcli", QStringList() << "dev" << "wifi" << "connect" << "bucknell.edu");
-        networkStatusLabel->setText("Connected to bucknell.edu");
-    } else {
-        networkStatusLabel->setText("Network not found");
-    }
-}
+//     QString output = wifiProcess->readAllStandardOutput();
+//     if (output.contains("bucknell.edu", Qt::CaseInsensitive)) {
+//         networkStatusLabel->setText("bucknell.edu network found");
+
+//         // Now add and connect to network via wpa_cli
+//         // These steps assume bucknell.edu is an open network or already configured
+
+//         // Set network id (1 is an example; a real app should parse it properly)
+//         wifiProcess->start("wpa_cli", QStringList() << "add_network");
+//         if (!wifiProcess->waitForFinished()) return;
+//         QString networkId = wifiProcess->readAllStandardOutput().trimmed();
+
+//         wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "ssid" << "\"bucknell.edu\"");
+//         wifiProcess->waitForFinished();
+
+//         // Uncomment and set password if needed:
+//         // wifiProcess->start("wpa_cli", QStringList() << "set_network" << networkId << "psk" << "\"yourpassword\"");
+//         // wifiProcess->waitForFinished();
+
+//         wifiProcess->start("wpa_cli", QStringList() << "enable_network" << networkId);
+//         wifiProcess->waitForFinished();
+
+//         wifiProcess->start("wpa_cli", QStringList() << "save_config");
+//         wifiProcess->waitForFinished();
+
+//         networkStatusLabel->setText("Attempted connection to bucknell.edu");
+//     } else {
+//         networkStatusLabel->setText("Network not found");
+//     }
+// }
 
 void SecondWindow::onDriveUploadClicked()
 {
-    QString scriptPath = "/home/aws022/DataDrive/seniordesigndatadriven/helmUI/google_upload/upload.py";
+    QString scriptPath = "/Documents/seniordesigndatadriven/helmUI/google_upload/upload.py";
 
     QStringList arguments;
     // Add any arguments your script requires here
