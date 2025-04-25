@@ -16,6 +16,21 @@ SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
 {
     ui->setupUi(this);
 
+    // Set tab order for buttons
+    setTabOrder(ui->pushButton, ui->approveAndRunButton);
+    setTabOrder(ui->approveAndRunButton, ui->endRunButton);
+    setTabOrder(ui->endRunButton, ui->mergeButton);
+    setTabOrder(ui->mergeButton, ui->uploadButton);
+    setTabOrder(ui->uploadButton, ui->driveUploadButton);
+
+    // Make all buttons focusable
+    ui->pushButton->setFocusPolicy(Qt::StrongFocus);
+    ui->approveAndRunButton->setFocusPolicy(Qt::StrongFocus);
+    ui->endRunButton->setFocusPolicy(Qt::StrongFocus);
+    ui->mergeButton->setFocusPolicy(Qt::StrongFocus);
+    ui->uploadButton->setFocusPolicy(Qt::StrongFocus);
+    ui->driveUploadButton->setFocusPolicy(Qt::StrongFocus);
+
     // Fill the static labels using stored values
     if (mainWindow) {
         auto values = mainWindow->getStoredValues();

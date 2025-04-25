@@ -13,6 +13,16 @@ MainWindow::MainWindow(QWidget *parent)
     // Set central widget for proper layout scaling
     this->setCentralWidget(ui->centralwidget);
 
+    // Set tab order
+    setTabOrder(ui->lineEdit_dateTime, ui->textEdit_driver);
+    setTabOrder(ui->textEdit_driver, ui->textEdit_weather);
+    setTabOrder(ui->textEdit_weather, ui->pushButton);
+
+    // Make text edits focusable
+    ui->lineEdit_dateTime->setFocusPolicy(Qt::StrongFocus);
+    ui->textEdit_driver->setFocusPolicy(Qt::StrongFocus);
+    ui->textEdit_weather->setFocusPolicy(Qt::StrongFocus);
+
     // Optional: scrollbars in case text gets long
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
