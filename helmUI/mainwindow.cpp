@@ -16,11 +16,11 @@ MainWindow::MainWindow(QWidget *parent)
     // Optional: scrollbars in case text gets long
     ui->textEdit_driver->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    // ui->textEdit_other->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
     ui->textEdit_driver->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     ui->textEdit_weather->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-    ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    // ui->textEdit_other->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 
     updateDateTime();
 
@@ -45,7 +45,7 @@ void MainWindow::storeValues()
     storedValues["dateTime"] = ui->lineEdit_dateTime->toPlainText();
     storedValues["driver"] = ui->textEdit_driver->toPlainText();
     storedValues["weather"] = ui->textEdit_weather->toPlainText();
-    storedValues["other"] = ui->textEdit_other->toPlainText();
+    // storedValues["other"] = ui->textEdit_other->toPlainText();
 
     QByteArray binaryData;
     QDataStream out(&binaryData, QIODevice::WriteOnly);
