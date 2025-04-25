@@ -1,4 +1,3 @@
-# import pymysql
 import pymysql
 
 import os
@@ -292,13 +291,11 @@ class DB:
         payload = self.retrieve_data(date)
 
         payload['rt_tout'] = payload.pop('off_set')
-        print(payload)
 
         csv_file = f"./retrieved_data/{date}_data.csv"
 
 
         with open(csv_file, mode="w+", newline="") as file:
-            # fieldnames = list(payload.keys())
 
             #transpose rows
             rows = zip(*[payload[key] for key in custom_order])
@@ -694,6 +691,12 @@ class DB:
     def verify_data_integrity(self, filepath, run_id):
         """
         Verifies the integrity of uploaded data by comparing checksums.
+        :param filepath: Path to the file to verify.
+        :type filepath: str
+        :param run_id: Run ID to compare against.
+        :type run_id: str
+        :return: True if the checksum matches, False otherwise.
+        :rtype: bool
         """
         expected_checksum = None
         self.cur.execute("SELECT checksum FROM data_upload_log WHERE run_id = %s;", (run_id,))
@@ -711,6 +714,11 @@ class DB:
             return False
 
     def remove_file(self, fp):
+        """
+        Removes a file from the filesystem.
+        :param fp: filepath to the file to be removed
+        :type fp: string
+        """
         try:
             os.remove(fp)
             self.log.info(f"removed {fp}")
