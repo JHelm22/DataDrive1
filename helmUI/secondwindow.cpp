@@ -143,21 +143,13 @@ void SecondWindow::onMergeClicked()
         qDebug() << "Standard Error:" << process3->readAllStandardError();
     });
 
-    connect(process3, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
-            [this](int exitCode, QProcess::ExitStatus exitStatus){
-                qDebug() << "Process finished with exitCode:" << exitCode << ", exitStatus:" << exitStatus;
-            });
+    process3->start("/usr/local/bin/python3.11", QStringList() << "/home/Documents/seniordesigndatadriven/helmUI/merge.py");
 
-    // Optional: Fix PATH if needed
-    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    env.insert("PATH", env.value("PATH") + ":/usr/local/bin");
-    process3->setProcessEnvironment(env);
-
-    // Set the working directory to the folder where merge.py exists
-    process3->setWorkingDirectory("/home/Documents/seniordesigndatadriven/helmUI");
-
-    // Start the process
-    process3->start("/usr/local/bin/python3.11", QStringList() << "merge.py");
+    if (!process3->waitForFinished()) {
+        qDebug() << "Merge Failed. Return code:" << process3->exitCode();
+    } else {
+        qDebug() << "Merge script executed successfully. Return code:" << process3->exitCode();
+    }
 }
 
 void SecondWindow::onUploadClicked()
