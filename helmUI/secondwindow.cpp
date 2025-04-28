@@ -187,8 +187,8 @@ void SecondWindow::onUploadClicked()
     });
 
     process4->start("/usr/bin/python3", QStringList()
-        << "/home/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
-        << "/home/Documents/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
+        << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
+        << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
         << jsonString);
 
     if (!process4->waitForFinished()) {
