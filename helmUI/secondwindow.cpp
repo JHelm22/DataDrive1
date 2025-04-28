@@ -136,7 +136,15 @@ void SecondWindow::onEndRunClicked()
 
 void SecondWindow::onMergeClicked()
 {
+    connect(process3, &QProcess::readyReadStandardOutput, [this]() {
+        qDebug() << "Standard Output:" << process3->readAllStandardOutput();
+    });
+    connect(process3, &QProcess::readyReadStandardError, [this]() {
+        qDebug() << "Standard Error:" << process3->readAllStandardError();
+    });
+
     process3->start("/usr/local/bin/python3.11", QStringList() << "/home/Documents/seniordesigndatadriven/helmUI/merge.py");
+
     if (!process3->waitForFinished()) {
         qDebug() << "Merge Failed. Return code:" << process3->exitCode();
     } else {
