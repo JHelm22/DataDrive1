@@ -186,7 +186,7 @@ void SecondWindow::onUploadClicked()
         qDebug() << "Standard Error:" << process4->readAllStandardError();
     });
 
-    process4->start("/usr/bin/python3", QStringList()
+    process4->start("/usr/local/bin/python3.11", QStringList()
         << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
         << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
         << jsonString);
