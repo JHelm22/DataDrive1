@@ -131,7 +131,7 @@ void SecondWindow::onEndRunClicked()
         }
     }
 
-    process2->start("/usr/bin/python3", QStringList() << "/Documents/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
+    process2->start("/usr/bin/python3", QStringList() << "/home/pi/Documents/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
 
 void SecondWindow::onMergeClicked()
