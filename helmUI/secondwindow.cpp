@@ -179,9 +179,16 @@ void SecondWindow::onUploadClicked()
 
     qDebug() << "Uploading data:" << jsonString;
 
+    connect(process4, &QProcess::readyReadStandardOutput, [this]() {
+        qDebug() << "Standard Output:" << process4->readAllStandardOutput();
+    });
+    connect(process4, &QProcess::readyReadStandardError, [this]() {
+        qDebug() << "Standard Error:" << process4->readAllStandardError();
+    });
+
     process4->start("/usr/bin/python3", QStringList()
-        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/upload_script.py"
-        << "/home/Documents/seniordesigndatadrivenhelmUI/db_src/output_directory/test.csv"
+        << "/home/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
+        << "/home/Documents/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
         << jsonString);
 
     if (!process4->waitForFinished()) {
