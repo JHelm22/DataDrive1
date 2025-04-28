@@ -136,6 +136,8 @@ void SecondWindow::onEndRunClicked()
 
 void SecondWindow::onMergeClicked()
 {
+    process3 = new QProcess(this);
+
     connect(process3, &QProcess::readyReadStandardOutput, [this]() {
         qDebug() << "Standard Output:" << process3->readAllStandardOutput();
     });
