@@ -131,6 +131,13 @@ void SecondWindow::onEndRunClicked()
         }
     }
 
+    connect(process2, &QProcess::readyReadStandardOutput, [this]() {
+        qDebug() << "Standard Output:" << process2->readAllStandardOutput();
+    });
+    connect(process2, &QProcess::readyReadStandardError, [this]() {
+        qDebug() << "Standard Error:" << process2->readAllStandardError();
+    });
+
     process2->start("/usr/bin/python3", QStringList() << "/home/pi/Documents/seniordesigndatadriven/helmUI/mat_to_csv_pi.py");
 }
 
