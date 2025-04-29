@@ -28,10 +28,7 @@ public:
     QLabel *label_dateTime;
     QLabel *label_driver;
     QLabel *label_weather;
-    QLabel *label_other;
-    QLabel *networkStatusLabel;
     QHBoxLayout *horizontalLayout;
-    QPushButton *checkNetworkButton;
     QPushButton *approveAndRunButton;
     QPushButton *endRunButton;
     QHBoxLayout *horizontalLayout_2;
@@ -74,24 +71,8 @@ public:
 
         verticalLayout->addWidget(label_weather);
 
-        label_other = new QLabel(SecondWindow);
-        label_other->setObjectName(QStringLiteral("label_other"));
-        label_other->setWordWrap(true);
-
-        verticalLayout->addWidget(label_other);
-
-        networkStatusLabel = new QLabel(SecondWindow);
-        networkStatusLabel->setObjectName(QStringLiteral("networkStatusLabel"));
-
-        verticalLayout->addWidget(networkStatusLabel);
-
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName(QStringLiteral("horizontalLayout"));
-        checkNetworkButton = new QPushButton(SecondWindow);
-        checkNetworkButton->setObjectName(QStringLiteral("checkNetworkButton"));
-
-        horizontalLayout->addWidget(checkNetworkButton);
-
         approveAndRunButton = new QPushButton(SecondWindow);
         approveAndRunButton->setObjectName(QStringLiteral("approveAndRunButton"));
 
@@ -139,9 +120,6 @@ public:
         label_dateTime->setText(QApplication::translate("SecondWindow", "Date, Time: Updated live", nullptr));
         label_driver->setText(QApplication::translate("SecondWindow", "Driver", nullptr));
         label_weather->setText(QApplication::translate("SecondWindow", "Weather", nullptr));
-        label_other->setText(QApplication::translate("SecondWindow", "Other", nullptr));
-        networkStatusLabel->setText(QApplication::translate("SecondWindow", "Network Status: Unknown", nullptr));
-        checkNetworkButton->setText(QApplication::translate("SecondWindow", "Check Network", nullptr));
         approveAndRunButton->setText(QApplication::translate("SecondWindow", "Approve and Run", nullptr));
         endRunButton->setText(QApplication::translate("SecondWindow", "End Run", nullptr));
         mergeButton->setText(QApplication::translate("SecondWindow", "Merge", nullptr));

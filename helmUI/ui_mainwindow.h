@@ -36,9 +36,6 @@ public:
     QVBoxLayout *layout_weather;
     QLabel *label_6;
     QTextEdit *textEdit_weather;
-    QVBoxLayout *layout_other;
-    QLabel *label_7;
-    QTextEdit *textEdit_other;
     QPushButton *pushButton;
     QMenuBar *menubar;
     QStatusBar *statusbar;
@@ -96,21 +93,6 @@ public:
 
         verticalLayout->addLayout(layout_weather);
 
-        layout_other = new QVBoxLayout();
-        layout_other->setObjectName(QStringLiteral("layout_other"));
-        label_7 = new QLabel(centralwidget);
-        label_7->setObjectName(QStringLiteral("label_7"));
-
-        layout_other->addWidget(label_7);
-
-        textEdit_other = new QTextEdit(centralwidget);
-        textEdit_other->setObjectName(QStringLiteral("textEdit_other"));
-
-        layout_other->addWidget(textEdit_other);
-
-
-        verticalLayout->addLayout(layout_other);
-
         pushButton = new QPushButton(centralwidget);
         pushButton->setObjectName(QStringLiteral("pushButton"));
 
@@ -136,7 +118,6 @@ public:
         label->setText(QApplication::translate("MainWindow", "Date & Time", nullptr));
         label_5->setText(QApplication::translate("MainWindow", "Driver", nullptr));
         label_6->setText(QApplication::translate("MainWindow", "Weather Conditions", nullptr));
-        label_7->setText(QApplication::translate("MainWindow", "Other", nullptr));
         pushButton->setText(QApplication::translate("MainWindow", "Next >", nullptr));
     } // retranslateUi
 

@@ -4,6 +4,7 @@ from datetime import datetime
 import natsort
 
 # Define input and output directories
+#input_directory = "./output_directory"
 input_directory = "./output_directory"
 output_directory = "./need_upload"
 
@@ -11,7 +12,7 @@ output_directory = "./need_upload"
 os.makedirs(output_directory, exist_ok=True)
 
 # Get a sorted list of all files in the directory
-files = [f for f in os.listdir(input_directory) if f.endswith(".csv")]
+files = [f for f in os.listdir(input_directory) if f.endswith(".csv")] #Change to .csv
 files = natsort.natsorted(files)  # Sort files naturally
 
 # Initialize an empty list to store all rows

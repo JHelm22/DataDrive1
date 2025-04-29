@@ -145,7 +145,7 @@ class DB:
         """
         initializes the logging configuration for the database operations.
         """
-        logging.basicConfig(filename="./db_src/logs/database_script.log",
+        logging.basicConfig(filename="/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/logs/database_script.log",
                             format='%(asctime)s %(lineno)d %(message)s',
                             filemode='w',
                             level=logging.DEBUG
@@ -295,7 +295,7 @@ class DB:
 
         payload['rt_tout'] = payload.pop('off_set')
 
-        csv_file = f"./db_src/retrieved_data/{date}_data.csv"
+        csv_file = f"/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/retrieved_data/{date}_data.csv"
 
 
         with open(csv_file, mode="w+", newline="") as file:

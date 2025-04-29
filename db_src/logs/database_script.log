@@ -1,11 +1,11 @@
-2025-04-25 10:26:20,604 153 logger successfully initialized
-2025-04-25 10:26:20,631 167 connection established
-2025-04-25 10:26:20,633 37 created cursor
-2025-04-25 10:26:20,909 315 successfully wrote to ./retrieved_data/2025:04:25 10:26:20_data.csv
-2025-04-25 10:26:20,912 710 Data integrity check PASSED.
-2025-04-25 10:26:20,912 724 removed ./retrieved_data/2025:04:25 10:26:20_data.csv
-2025-04-25 10:26:20,912 326 successfully retrieved data
-2025-04-25 10:26:20,912 241 Checksum logged: eb1fcadb3add4143768b3d2f7f54f08c7eba5fd74216bb8d68414f74a473b474
-2025-04-25 10:26:20,912 243 Successfully inserted!!!
-2025-04-25 10:26:20,913 735 cursor closed
-2025-04-25 10:26:20,913 738 connection terminated
+2025-04-29 09:43:21,814 153 logger successfully initialized
+2025-04-29 09:43:21,843 167 connection established
+2025-04-29 09:43:21,846 37 created cursor
+2025-04-29 09:43:22,152 315 successfully wrote to ./retrieved_data/2025:04:29 09:43:21_data.csv
+2025-04-29 09:43:22,155 710 Data integrity check PASSED.
+2025-04-29 09:43:22,156 724 removed ./retrieved_data/2025:04:29 09:43:21_data.csv
+2025-04-29 09:43:22,156 326 successfully retrieved data
+2025-04-29 09:43:22,156 241 Checksum logged: eb1fcadb3add4143768b3d2f7f54f08c7eba5fd74216bb8d68414f74a473b474
+2025-04-29 09:43:22,156 243 Successfully inserted!!!
+2025-04-29 09:43:22,156 735 cursor closed
+2025-04-29 09:43:22,157 738 connection terminated
