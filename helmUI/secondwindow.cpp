@@ -2,6 +2,9 @@
 #include "ui_secondwindow.h"
 #include <QDateTime>
 #include <QDebug>
+#include <QDir>
+#include <QJsonObject>
+#include <QJsonDocument>
 
 SecondWindow::SecondWindow(MainWindow *mainWin, QWidget *parent)
     : QDialog(parent)
@@ -179,6 +182,19 @@ void SecondWindow::onUploadClicked()
 
     qDebug() << "Uploading data:" << jsonString;
 
+    // Get the most recent merged file
+    QDir uploadDir("/home/pi/Documents/seniordesigndatadriven/helmUI/need_upload");
+    QStringList files = uploadDir.entryList(QStringList() << "merged_*.csv", QDir::Files, QDir::Time);
+    
+    if (files.isEmpty()) {
+        qDebug() << "No merged files found in need_upload directory";
+        return;
+    }
+
+    QString latestFile = uploadDir.absoluteFilePath(files.first());
+    qDebug() << "Using file for upload:" << latestFile;
+
+    // Set up process connections
     connect(process4, &QProcess::readyReadStandardOutput, [this]() {
         qDebug() << "Standard Output:" << process4->readAllStandardOutput();
     });
@@ -186,9 +202,10 @@ void SecondWindow::onUploadClicked()
         qDebug() << "Standard Error:" << process4->readAllStandardError();
     });
 
-    process4->start("/usr/local/bin/python3.11", QStringList()
+    // Start the upload process
+    process4->start("/usr/bin/python3", QStringList()
         << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
-        << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/output_directory/test.csv"
+        << latestFile
         << jsonString);
 
     if (!process4->waitForFinished()) {
