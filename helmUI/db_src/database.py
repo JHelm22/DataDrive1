@@ -145,7 +145,7 @@ class DB:
         """
         initializes the logging configuration for the database operations.
         """
-        logging.basicConfig(filename="./logs/database_script.log",
+        logging.basicConfig(filename="./db_src/logs/database_script.log",
                             format='%(asctime)s %(lineno)d %(message)s',
                             filemode='w',
                             level=logging.DEBUG
