@@ -107,6 +107,66 @@ When searching and retrieving data, the program can be run on a separate compute
    - At the end of the run, click 'End Run'
    - When finished, click 'Upload' to store in the database or 'Upload to Drive' for Google Drive
 
+
+
+## File Directory Structure & Important Files
+
+This section outlines the organization of the project files and directories. It is intended to help developers and technical users quickly locate and understand key components of the system.
+helmUI/
+- Primary application source directory. Contains UI logic, deployment scripts, and key build configurations.
+  - mainwindow.cpp/h — Main application window
+  - secondwindow.cpp/h — Secondary window
+  - main.cpp — Application entry point
+  - helmUI.pro — Qt project file
+  - CMakeLists.txt — CMake configuration
+  - config.yaml — Helm chart config
+  - mat_to_csv_pi.py — MATLAB to CSV
+  - merge.py — Merging utility
+  - readingCSV.py — CSV reading utility
+  - test_sql.cpp — SQL test code
+  - merged_*.csv — Sample merged data
+db_src/
+- Database-related source and utilities.
+  - database.py — Database interface using MariaDB (Deprecated)
+  - pysql_database.py — SQL wrapper 
+  - database_test.py — DB tests
+  - checkMariadb.py — MariaDB checker
+  - logs/ — Log directory
+  - output_directory/ — Output data
+mariadb-connector-c/
+- MariaDB client libraries.
+digital_twin/
+- Digital twin codebase.
+  - README.md — Docs
+  - p1_digital_twin/ — Phase 1 implementation
+  - p1_data_files/ — Data files
+  - p1/ — Additional phase files
+
+Experimental_Data/
+- Stores digital twin output and datasets.
+google_drive_upload/
+- Scripts for Google Drive uploads.
+p1_digital_twin/, p1/
+- Professor Beal’s data collection file, output storage, and digital twin
+debug/
+- Debug builds and tools
+release/
+- Production-ready binaries and configs.
+input_directory/
+- Input data storage.
+Important Python Scripts
+------------------------
+uploadData.py — Data upload handler  
+checkMariadb.py — MariaDB connection checker  
+checkDBwithMysql.py — MySQL DB test tool  
+Project Metadata & Configuration
+README.md — Project documentation  
+.env — Environment variables and config  
+Version Control
+---------------
+.git/ — Git repository and metadata
+
+
 ## Database Schema
 
 The database is organized around a central run table that stores metadata about each test run, including:
