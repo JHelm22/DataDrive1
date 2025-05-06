@@ -2,7 +2,7 @@ import json
 import sys
 import os
 
-from database import DB
+from database import *
 
 if len(sys.argv) < 3:
     print("Error: Missing required arguments.")

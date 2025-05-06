@@ -1,3 +1,30 @@
-2025-04-29 15:12:46,128 154 logger successfully initialized
-2025-04-29 15:12:46,156 168 connection established
-2025-04-29 15:12:46,159 193 /home/pi/Documents/seniordesigndatadriven/helmUI/need_upload/merged_20250428_130039.csv
+2025-05-06 14:02:20,752 155 logger successfully initialized
+2025-05-06 14:02:20,778 169 connection established
+2025-05-06 14:02:20,781 194 need_upload/merged_20250428_130039.csv
+2025-05-06 14:02:20,781 97 cur_dir: /home/pi/Documents/seniordesigndatadriven/helmUI
+2025-05-06 14:07:01,097 200 here
+2025-05-06 14:07:01,097 214 2025:05:06 14:02:17
+2025-05-06 14:07:13,432 237 Error inserting: (1062, "Duplicate entry '310-0' for key 'PRIMARY'")
+2025-05-06 14:07:13,432 214 2025:05:06 14:02:17
+2025-05-06 14:07:26,273 237 Error inserting: (1054, "Unknown column 'None' in 'field list'")
+2025-05-06 14:07:26,273 214 2025:05:06 14:02:17
+2025-05-06 14:07:38,089 237 Error inserting: (1054, "Unknown column 'None' in 'field list'")
+2025-05-06 14:07:38,090 214 2025:05:06 14:02:17
+2025-05-06 14:07:50,964 237 Error inserting: (1062, "Duplicate entry '310-0' for key 'PRIMARY'")
+2025-05-06 14:07:50,964 214 2025:05:06 14:02:17
+2025-05-06 14:08:02,436 237 Error inserting: (1054, "Unknown column 'None' in 'field list'")
+2025-05-06 14:08:02,437 214 2025:05:06 14:02:17
+2025-05-06 14:08:15,249 237 Error inserting: (1054, "Unknown column 'None' in 'field list'")
+2025-05-06 14:08:15,249 214 2025:05:06 14:02:17
+2025-05-06 14:08:26,667 237 Error inserting: (1062, "Duplicate entry '310-0' for key 'PRIMARY'")
+2025-05-06 14:08:26,667 214 2025:05:06 14:02:17
+2025-05-06 14:08:26,695 214 2025:05:06 14:02:17
+2025-05-06 14:08:26,722 214 2025:05:06 14:02:17
+2025-05-06 14:08:38,838 237 Error inserting: (1054, "Unknown column 'None' in 'field list'")
+2025-05-06 14:08:42,258 323 successfully wrote to /home/pi/Documents/seniordesigndatadriven/helmUI/db_src/retrieved_data/2025:05:06 14:02:17_data.csv
+2025-05-06 14:08:42,266 721 Data integrity check FAILED. Retrieved checksum = 43a0e914683b41c6ac4de0f7d9049973f52ee4b7cf9c2368adda32feb73770b6, expected checksum = 18924e3108def15cdf36e6f35fd95ac3add850f327f0124990ebfd4e294d3409
+2025-05-06 14:08:42,266 328 Data integrity check failed. Check raw data csv file for malformed data, missing columns, or other issues.
+2025-05-06 14:08:42,270 249 Checksum logged: 18924e3108def15cdf36e6f35fd95ac3add850f327f0124990ebfd4e294d3409
+2025-05-06 14:08:42,270 251 Successfully inserted!!!
+2025-05-06 14:08:42,984 743 cursor closed
+2025-05-06 14:08:42,985 746 connection terminated

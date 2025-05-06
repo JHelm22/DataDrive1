@@ -39,7 +39,7 @@ else:
     try:
         date = datetime.datetime.now().strftime('%Y:%m:%d %H:%M:%S')
         db.insert_sensor_data('output_directory/p1_MPU_2_10.csv', {'driver': 'driver1', 'date': date, 'conditions': 'clear'})
-
+        print(date)
         # db.insert_sensor_data(gen_rand_data(flexcase='test2', date=date))
         # print(db.retrieve_data(date))
         # db.retrieve_sensor_data('test', )

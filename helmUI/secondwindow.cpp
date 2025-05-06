@@ -188,10 +188,10 @@ void SecondWindow::onUploadClicked()
 
     process4->start("/usr/local/bin/python3.11", QStringList()
         << "/home/pi/Documents/seniordesigndatadriven/helmUI/db_src/upload_script.py"
-        << "/home/pi/Documents/seniordesigndatadriven/helmUI/need_upload/merged_20250428_130039.csv"
+        << "need_upload/merged_20250428_130039.csv"
         << jsonString);
 
-    if (!process4->waitForFinished()) {
+    if (!process4->waitForFinished(-1)) {
         qDebug() << "Upload script failed. Return code:" << process4->exitCode();
 	
 	} else {

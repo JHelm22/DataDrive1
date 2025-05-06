@@ -84,7 +84,7 @@ def get_fields(payload: dict):
 
 
 
-def parse_csv(fp: str):
+def parse_csv(fp: str, log=None):
     """
     Parses a CSV file containing the sensor data and returns a list of dictionaries containing sensor data.
     :param fp: filepath to the CSV file
@@ -93,7 +93,8 @@ def parse_csv(fp: str):
     :rtype: dictionary
     """
     #TODO delete .csv files after parsing
-    print(fp)
+    if log is not None:
+        log.info(f"cur_dir: {os.getcwd()}")
     with (open(fp, mode='r', newline='', encoding='utf-8') as file):
         reader = csv.DictReader(file)
 
@@ -191,7 +192,10 @@ class DB:
         """
 
         self.log.info(fp)
-        payload_list, original_sensor_order = parse_csv(fp)
+        try:
+            payload_list, original_sensor_order = parse_csv(fp, self.log)
+        except Error as err:
+            self.log.info(err)
 
         self.log.info("here")
         if payload_list is None:
@@ -207,6 +211,7 @@ class DB:
                     return None
 
             date = payload['date']
+            self.log.info(date)
             table_name = payload['flexcase']
 
             try:
@@ -500,7 +505,7 @@ class DB:
                 self.add_col(table_name, missing_cols)
 
                 self.cur.execute(
-                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},%d);", [run_num]
+                    f"INSERT INTO {table_name} ({key_strings}, run_num) VALUES {str(elements).rstrip(')')},{run_num});"
                 )
 
     def _set_kpis(self, run_num: str|int):

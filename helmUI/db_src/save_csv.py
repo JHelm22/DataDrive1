@@ -1,6 +1,6 @@
 import sys
 
-from database import DB
+from database import *
 
 
 date = str(sys.argv[1])
